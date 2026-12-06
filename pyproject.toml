@@ -1,0 +1,22 @@
+[project]
+name = "financial-risk-intelligence"
+version = "0.1.0"
+description = "Local financial research data foundation"
+requires-python = ">=3.12,<3.13"
+dependencies = ["duckdb>=1.4,<2", "numpy>=2,<3", "pandas>=2.2,<4", "pyarrow>=18,<26", "pydantic>=2,<3", "httpx>=0.28,<1", "matplotlib>=3.9,<4"]
+
+[project.scripts]
+fri = "financial_risk_intelligence.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs" = "financial_risk_intelligence/default_config"

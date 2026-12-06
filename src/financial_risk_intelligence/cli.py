@@ -1,0 +1,140 @@
+"""Local command-line entry points."""
+
+import argparse
+import json
+import logging
+import os
+import tomllib
+from contextlib import closing
+from datetime import date
+from pathlib import Path
+from time import perf_counter
+
+from .profiling import profile
+from .public import fetch, load_public
+from .synthetic import Profile, generate
+from .warehouse import connect, load_synthetic
+
+LOG = logging.getLogger("fri")
+
+
+def config_path(name):
+    local = Path("configs") / name
+    return (
+        local if local.is_file() else Path(__file__).with_name("default_config") / name
+    )
+
+
+def parse_config(path):
+    with path.open("rb") as stream:
+        return tomllib.load(stream)
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="fri", description=__doc__)
+    parser.add_argument("--database", type=Path, default=Path("data/warehouse.duckdb"))
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("init")
+    for name in ("workflow", "generate"):
+        sub = commands.add_parser(name)
+        sub.add_argument(
+            "--profile", choices=["small", "development", "research"], default="small"
+        )
+        sub.add_argument(
+            "--profiles-config", type=Path, default=config_path("profiles.toml")
+        )
+        sub.add_argument("--seed", type=int)
+        sub.add_argument("--snapshot", type=Path, required=True)
+        if name == "workflow":
+            sub.add_argument("--report", type=Path, required=True)
+            sub.add_argument(
+                "--cutoff", type=date.fromisoformat, default=date(2017, 1, 1)
+            )
+    for name in ("validate", "load"):
+        commands.add_parser(name).add_argument("snapshot", type=Path)
+    acquire = commands.add_parser("acquire")
+    acquire.add_argument("provider", choices=["FRED", "ALFRED", "SEC", "FRENCH"])
+    acquire.add_argument("snapshot", type=Path)
+    acquire.add_argument("--since", type=date.fromisoformat, default=date(2006, 1, 1))
+    acquire.add_argument("--full-universe", action="store_true")
+    acquire.add_argument("--confirm-storage-rights", action="store_true")
+    acquire.add_argument(
+        "--providers-config", type=Path, default=config_path("providers.toml")
+    )
+    public = commands.add_parser("load-public")
+    public.add_argument("snapshot", type=Path)
+    public.add_argument(
+        "--providers-config", type=Path, default=config_path("providers.toml")
+    )
+    report = commands.add_parser("profile")
+    report.add_argument("report", type=Path)
+    report.add_argument("--cutoff", type=date.fromisoformat, required=True)
+    args = parser.parse_args()
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
+    )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    started = perf_counter()
+    try:
+        if args.command in {"workflow", "generate"}:
+            values = parse_config(args.profiles_config)[args.profile]
+            if args.seed is not None:
+                values["seed"] = args.seed
+            manifest = generate(args.snapshot.resolve(), Profile(**values))
+            LOG.info(
+                "event=generated profile=%s parts=%d seconds=%.3f",
+                args.profile,
+                len(manifest["files"]),
+                perf_counter() - started,
+            )
+            if args.command == "generate":
+                return
+        if args.command == "acquire":
+            fetch(
+                args.snapshot,
+                args.provider,
+                parse_config(args.providers_config),
+                args.since,
+                full_universe=args.full_universe,
+                rights_confirmed=args.confirm_storage_rights,
+            )
+            LOG.info(
+                "event=acquired provider=%s snapshot=%s", args.provider, args.snapshot
+            )
+            return
+        database = ":memory:" if args.command == "validate" else args.database
+        os.environ.setdefault(
+            "MPLCONFIGDIR", str(args.database.absolute().parent / ".matplotlib")
+        )
+        with closing(connect(database)) as db:
+            if args.command in {"load", "validate", "workflow"}:
+                checks = load_synthetic(
+                    db,
+                    args.snapshot.resolve(),
+                    validate_only=args.command == "validate",
+                )
+                LOG.info(
+                    "event=validated checks=%d seconds=%.3f",
+                    len(checks),
+                    perf_counter() - started,
+                )
+            if args.command == "load-public":
+                load_public(
+                    db,
+                    args.snapshot.resolve(),
+                    parse_config(args.providers_config)["source"],
+                )
+            if args.command in {"profile", "workflow"}:
+                print(json.dumps(profile(db, args.report, args.cutoff), indent=2))
+        LOG.info(
+            "event=finished command=%s seconds=%.3f",
+            args.command,
+            perf_counter() - started,
+        )
+    except Exception as error:
+        LOG.error("event=failed command=%s error=%s", args.command, error)
+        raise SystemExit(1) from None
+
+
+if __name__ == "__main__":
+    main()

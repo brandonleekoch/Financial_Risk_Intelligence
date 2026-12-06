@@ -1,0 +1,9 @@
+# Warehouse design
+
+The catalog uses `main` for validated financial dimensions, measurements and operational metadata, `simulation` for latent fields and scenario labels, and `research` for availability-aware query inputs. The [data dictionary](financial_data_dictionary.md) defines row grain, keys, units and roles. Research schema separation is a modeling convention in a local database. Use a field allowlist for training data.
+
+Synthetic partitions are ordered by borrower batch, with loan, event and transaction partitions co-located by borrower range. Synthetic datasets are Parquet-backed views and are checked transactionally when registered. Treat registered snapshots as immutable. A moved directory needs a fresh `load` to repair absolute file paths. Public facts are typed DuckDB tables with key, missing-value and period constraints. SEC has one issuer to many filings and reporting facts. Market and economic observations reference dimensions populated by the same transactional loader.
+
+The manifest records provenance, file checksums, synthetic row counts or public byte counts, and run information. For public facts, trace the provider, series or CIK and the retrieval time to a payload manifest. Log output includes run type, progress and failure diagnostics. A completed refresh records the file fingerprint and first load. Exact public snapshot reloads are idempotent. Later snapshots replace only the included provider/series, dataset or issuer windows at or after `since`. Keep raw snapshots for older source-aligned states and forensic comparison. A single DuckDB writer is the supported local workflow.
+
+The two macro bounds represent source vintage intervals. The two corporate dates represent observation context and filing-derived availability. In market snapshots, period-end and retrieval timestamps serve different purposes and historical publication time remains unknown.

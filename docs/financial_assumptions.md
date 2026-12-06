@@ -1,0 +1,9 @@
+# Financial assumptions
+
+Let `B` be the opening principal in cents, `r = APR / 12`, and `n` the contractual month count. The fixed payment is `round(P × r / (1 - (1+r)^(-n)))`. Scheduled interest is `round(B × r)` and scheduled principal is the payment less interest, capped at `B`. At maturity the final installment calls the entire remaining balance. The simulation assumes no fees, capitalization of unpaid interest or penalty APR. A later successful payment pays current and accumulated unpaid interest, alongside that month's scheduled principal. The final payment can therefore differ from the original fixed installment.
+
+The identity `opening principal = ending principal + principal paid + charge-off` holds exactly in USD cents. `Actual payment = principal paid + interest paid`. Recoveries are separate post-default cash flows and are capped by exposure. Observed net charge-off is exposure minus cash recovered during observation. Compare recovered amounts with censoring in mind.
+
+DTI divides existing monthly obligations by monthly gross income. LTV divides original loan principal by initial collateral value for autos and mortgages. Rates are nominal decimal APRs. Revolving credit uses a simplified fixed-paydown draw with no subsequent draws or credit limit changes. Mortgages omit escrow, refinancing chains and servicing transfers. The borrower economy is simulated. Profile-level default rates divide events by originations over different origination cohorts and observation lengths.
+
+Corporate USD statements use exact integer-dollar storage. Each source concept, unit and period is retained. Cash flow durations and fiscal year-to-date data remain separate from quarterly-duration and annual values. Return percentages from French are divided by 100. A factor spread, excess return, portfolio total return, Treasury yield and price series have different economic meanings.
