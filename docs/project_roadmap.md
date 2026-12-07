@@ -5,7 +5,7 @@
 | 1. Financial Data Foundation | Source registry, Parquet snapshots, DuckDB, simulation, control checks, descriptive profiles |
 | 2. Credit Risk Intelligence | Point-in-time origination and behavioral cohorts, temporal PD/scorecard benchmarks, competing-risk hazards, LGD, EAD, ECL and migration reports |
 | 3. Market Risk Intelligence | Synthetic daily and retrospective monthly research, ARCH/GARCH, factor analysis, covariance attribution, VaR/ES and walk-forward validation |
-| 4. Portfolio Optimization | Documented factor exposures and a future investable instrument universe |
+| 4. Portfolio Optimization | Constrained allocation and efficient frontiers, self-financing rebalancing, transaction costs and synthetic walk-forward benchmarks |
 | 5. Economic Forecasting and Stress Testing | Mixed-frequency vintage data and synthetic credit sensitivity |
 | 6. Financial Anomaly Detection and MLOps | Transaction histories, isolated scenarios, manifests and audit records |
 | 7. Financial Risk Terminal | Validated warehouse access and date-aware query contracts |
