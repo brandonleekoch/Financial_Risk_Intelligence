@@ -162,6 +162,45 @@ def main():
     portfolio.add_argument("--strategies", nargs="+")
     portfolio.add_argument("--fixed-design", action="store_true")
     portfolio.add_argument("--skip-robustness", action="store_true")
+    macro_gen = commands.add_parser("macro-generate")
+    macro_gen.add_argument("--snapshot", type=Path, required=True)
+    macro_gen.add_argument(
+        "--profile", choices=["small", "development", "research"], default="small"
+    )
+    macro_gen.add_argument("--seed", type=int, default=127)
+    macro_gen.add_argument(
+        "--profiles-config", type=Path, default=config_path("macro_profiles.toml")
+    )
+    macro_acquire = commands.add_parser("macro-acquire")
+    macro_acquire.add_argument("--snapshot", type=Path, required=True)
+    macro_acquire.add_argument(
+        "--providers",
+        nargs="+",
+        choices=["BLS", "TREASURY", "FED_BOARD"],
+        required=True,
+    )
+    macro_acquire.add_argument("--start-year", type=int, required=True)
+    macro_acquire.add_argument("--end-year", type=int, required=True)
+    macro_fit = commands.add_parser("macro-forecast")
+    macro_fit.add_argument("--snapshot", type=Path, required=True)
+    macro_fit.add_argument("--report", type=Path, required=True)
+    macro_fit.add_argument("--stride", type=int, default=6)
+    macro_fit.add_argument("--window", type=int, default=180)
+    macro_fit.add_argument("--seed", type=int, default=127)
+    macro_fit.add_argument("--threads", type=int, default=2)
+    macro_describe = commands.add_parser("macro-government")
+    macro_describe.add_argument("--snapshot", type=Path, required=True)
+    macro_describe.add_argument("--report", type=Path, required=True)
+    stress = commands.add_parser("stress-test")
+    stress.add_argument("--macro-snapshot", type=Path, required=True)
+    stress.add_argument("--credit-snapshot", type=Path, required=True)
+    stress.add_argument("--market-snapshot", type=Path, required=True)
+    stress.add_argument("--report", type=Path, required=True)
+    stress.add_argument("--horizon", type=int, default=12)
+    stress.add_argument("--draws", type=int, default=600)
+    stress.add_argument("--seed", type=int, default=127)
+    stress.add_argument("--threads", type=int, default=2)
+    stress.add_argument("--notional", type=float, default=1_000_000)
     args = parser.parse_args()
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -169,6 +208,17 @@ def main():
     logging.getLogger("httpx").setLevel(logging.WARNING)
     started = perf_counter()
     try:
+        if args.command == "macro-generate":
+            from .macro.data import generate as generate_macro
+
+            config = parse_config(args.profiles_config)[args.profile]
+            generate_macro(args.snapshot, config["months"], args.seed)
+            return
+        if args.command == "macro-acquire":
+            from .macro.government import acquire as acquire_macro
+
+            acquire_macro(args.snapshot, args.providers, args.start_year, args.end_year)
+            return
         if args.command == "market-generate":
             from .market_risk.data import generate as generate_market
 
@@ -318,6 +368,35 @@ def main():
                     training=args.train_days,
                     validation=args.validation_days,
                 )
+                print(json.dumps(result, indent=2))
+            if args.command in {"macro-forecast", "macro-government", "stress-test"}:
+                from .macro.report import forecasting, government_report, stress_test
+
+                if args.command == "macro-forecast":
+                    result = forecasting(
+                        db,
+                        args.snapshot,
+                        args.report,
+                        stride=args.stride,
+                        window=args.window,
+                        seed=args.seed,
+                        threads=args.threads,
+                    )
+                elif args.command == "macro-government":
+                    result = government_report(db, args.report, args.snapshot)
+                else:
+                    result = stress_test(
+                        db,
+                        args.macro_snapshot,
+                        args.credit_snapshot,
+                        args.market_snapshot,
+                        args.report,
+                        horizon=args.horizon,
+                        draws=args.draws,
+                        seed=args.seed,
+                        threads=args.threads,
+                        notional=args.notional,
+                    )
                 print(json.dumps(result, indent=2))
             if args.command == "credit":
                 from .credit.report import experiment
