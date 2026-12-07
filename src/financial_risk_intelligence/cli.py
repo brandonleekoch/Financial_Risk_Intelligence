@@ -95,6 +95,55 @@ def main():
     credit.add_argument("--stride", type=int, default=3)
     credit.add_argument("--seed", type=int, default=127)
     credit.add_argument("--threads", type=int, default=2)
+    market_generate = commands.add_parser("market-generate")
+    market_generate.add_argument("--snapshot", type=Path, required=True)
+    market_generate.add_argument(
+        "--profile", choices=["small", "development", "research"], default="small"
+    )
+    market_generate.add_argument(
+        "--profiles-config", type=Path, default=config_path("market_profiles.toml")
+    )
+    market_generate.add_argument("--seed", type=int, default=127)
+    market_generate.add_argument("--scenario", choices=["normal", "clustered"])
+    market_risk = commands.add_parser("market-risk")
+    market_risk.add_argument("--snapshot", type=Path, required=True)
+    market_risk.add_argument("--report", type=Path, required=True)
+    market_risk.add_argument("--seed", type=int, default=127)
+    market_risk.add_argument(
+        "--confidence", type=float, nargs="+", default=[0.95, 0.99]
+    )
+    market_risk.add_argument(
+        "--window", type=int, default=750, help="Set zero for expanding history"
+    )
+    market_risk.add_argument("--refit", type=int, default=126)
+    market_risk.add_argument("--draws", type=int, default=2048)
+    market_risk.add_argument("--notional", type=float, default=1_000_000)
+    market_risk.add_argument(
+        "--weights", type=Path, help="JSON mapping from synthetic asset to weight"
+    )
+    market_risk.add_argument(
+        "--horizon",
+        type=int,
+        default=1,
+        help="Simulated weekdays per nonoverlapping block",
+    )
+    market_risk.add_argument(
+        "--train-days",
+        "--train-periods",
+        type=int,
+        help="Number of training horizon blocks",
+    )
+    market_risk.add_argument(
+        "--validation-days",
+        "--validation-periods",
+        type=int,
+        help="Number of validation horizon blocks",
+    )
+    market_risk.add_argument("--threads", type=int, default=2)
+    archive = commands.add_parser("market-archive")
+    archive.add_argument("--report", type=Path, required=True)
+    archive.add_argument("--since", type=date.fromisoformat, default=date(2006, 1, 1))
+    archive.add_argument("--until", type=date.fromisoformat, default=date.max)
     args = parser.parse_args()
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -102,6 +151,19 @@ def main():
     logging.getLogger("httpx").setLevel(logging.WARNING)
     started = perf_counter()
     try:
+        if args.command == "market-generate":
+            from .market_risk.data import generate as generate_market
+
+            config = parse_config(args.profiles_config)[args.profile]
+            if args.scenario:
+                config["scenario"] = args.scenario
+            generate_market(args.snapshot, seed=args.seed, **config)
+            LOG.info(
+                "event=generated profile=%s seconds=%.3f",
+                args.profile,
+                perf_counter() - started,
+            )
+            return
         if args.command in {"workflow", "generate"}:
             values = parse_config(args.profiles_config)[args.profile]
             if args.seed is not None:
@@ -166,6 +228,32 @@ def main():
                     args.snapshot.resolve(),
                     parse_config(args.providers_config)["source"],
                 )
+            if args.command in {"market-risk", "market-archive"}:
+                from .market_risk.report import archive_report
+                from .market_risk.report import experiment as market_experiment
+
+                if args.command == "market-risk":
+                    result = market_experiment(
+                        db,
+                        args.snapshot,
+                        args.report,
+                        seed=args.seed,
+                        levels=args.confidence,
+                        window=args.window,
+                        refit=args.refit,
+                        draws=args.draws,
+                        notional=args.notional,
+                        custom=json.loads(args.weights.read_text())
+                        if args.weights
+                        else None,
+                        train_days=args.train_days,
+                        validation_days=args.validation_days,
+                        threads=args.threads,
+                        horizon=args.horizon,
+                    )
+                else:
+                    result = archive_report(db, args.report, args.since, args.until)
+                print(json.dumps(result, indent=2))
             if args.command == "credit":
                 from .credit.report import experiment
 
