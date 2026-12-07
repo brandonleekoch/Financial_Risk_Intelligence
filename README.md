@@ -54,6 +54,18 @@ uv run --locked fri --database data/market-development.duckdb market-risk --snap
 
 The separate `market-archive` command profiles authorized local French monthly returns retrospectively. [Methodology](docs/market_risk_methodology.md) · [Learning curriculum](docs/learning/market_risk.md) · [Measured validation](reports/milestone_3_validation.md)
 
+## Reproduce Milestone 4
+
+The portfolio workflow evaluates constrained allocations, efficient frontiers and trading costs on the existing synthetic market snapshots.
+
+```sh
+uv sync --locked
+uv run --locked fri market-generate --profile development --snapshot data/market-development
+uv run --locked fri --database data/portfolio-development.duckdb portfolio-optimize --snapshot data/market-development --report artifacts/portfolio-development
+```
+
+[Methodology](docs/portfolio_optimization_methodology.md) · [Learning curriculum](docs/learning/portfolio_optimization.md) · [Measured validation](reports/milestone_4_validation.md)
+
 ## Milestone 1 closeout
 
 The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.

@@ -1,0 +1,11 @@
+{
+  "limits": {
+    "minimum": 0.02,
+    "maximum": 0.5,
+    "groups": {"first_pair": {"assets": ["SYN01", "SYN02"], "min": 0.18, "max": 0.45}},
+    "factors": {"Mkt-RF": {"target": 1.0, "tolerance": 0.22}},
+    "turnover": 0.12,
+    "target_return": -0.002,
+    "max_volatility": 0.06
+  }
+}
