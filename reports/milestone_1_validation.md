@@ -42,3 +42,11 @@ The offline data contracts support Milestone 2 cohort construction and synthetic
 ## Public-data follow-up
 
 The proxy status above describes the initial run. On the follow-up environment, the small workflow again passed all 20 synthetic checks in 3.86 seconds end to end with the same row and event counts. The combined catalog preserved the 5,000 loans and 76,379 loan-months when the French snapshot added 14,940 factor and portfolio records. The acquisition report describes the live results, controlled fixture checks, and current owner dependencies. [Public-data acquisition report](public_data_integration_validation.md)
+
+## Final closeout
+
+The December 6, 2026 Cloud closeout reran the small workflow in 6.76 seconds, including Parquet generation, all 20 quality checks, DuckDB registration and profiling. It reproduced the small-profile counts above. Before and after the SEC load, row counts and row-content hashes matched across all six synthetic datasets and both French return tables.
+
+The combined catalog contained 100,426 actual SEC filing facts across 48 of 50 acquired issuers and 14,940 actual French monthly factor and industry returns. SEC point-in-time eligibility and accession-specific formulas passed independent checks against the acquired records. The French snapshot has unknown historical release dates. Controlled provider fixtures remain test data. FRED and ALFRED, actual mortgage data, and instrument-level prices are deferred under the milestone scope. [Final provider validation](public_data_integration_validation.md)
+
+The locked Python environment passed 26 tests in 8.01 seconds, along with Ruff lint and formatting. The reproducible synthetic Parquet and DuckDB workflows, actual French returns for descriptive research, and SEC observations with filing-date controls support subsequent milestones. PR #1 is ready for final review and merge under the revised scope.

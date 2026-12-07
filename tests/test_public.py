@@ -182,7 +182,7 @@ def test_fed_native_units_missing_vintages_and_asof(tmp_path):
         parse_fed(dict(META, frequency_short="A"), ROWS, "ALFRED", OBSERVED_AT)
 
 
-def test_sec_filing_cutoff_distinct_periods_and_amendments(tmp_path):
+def test_sec_filing_cutoff_distinct_periods_and_amendments(tmp_path, caplog):
     root = snapshot(
         tmp_path / "sec", "SEC", {"CIK0000000001.json": sec_payload(SEC_ROWS)}
     )
@@ -202,10 +202,19 @@ def test_sec_filing_cutoff_distinct_periods_and_amendments(tmp_path):
         )
     with pytest.raises(ValueError, match="malformed SEC period"):
         parse_sec(
-            sec_payload([dict(SEC_ROWS[0], filed="2014-12-01")]),
+            sec_payload([dict(SEC_ROWS[0], start="2015-01-01")]),
             OBSERVED_AT,
             date(2014, 1, 1),
         )
+
+    _, facts = parse_sec(
+        sec_payload([dict(SEC_ROWS[0], filed="2014-12-01"), SEC_ROWS[1]]),
+        OBSERVED_AT,
+        date(2014, 1, 1),
+    )
+    assert {fact[1] for fact in facts} == {"fixture-001", "fixture-002"}
+    assert [fact[1] for fact in facts if fact[2] == "NetIncomeLoss"] == ["fixture-002"]
+    assert "period end after filing" in caplog.text
 
 
 def test_french_monthly_only_normalization_and_unknown_availability(tmp_path):

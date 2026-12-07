@@ -25,6 +25,8 @@ from .market import URL as ALPHA_URL
 from .market import US_SYMBOLS, create_market_table, parse_monthly
 from .warehouse import record_snapshot, verified_manifest
 
+LOG = logging.getLogger(__name__)
+
 FED = "https://api.stlouisfed.org/fred"
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_FILES = {
@@ -215,11 +217,23 @@ def parse_sec(payload, retrieved_at, since):
             if (
                 not value.is_finite()
                 or value != value.to_integral_value()
-                or not start <= end <= filed
+                or start > end
             ):
                 raise ValueError(
                     f"malformed SEC period or USD amount: {cik}/{row['accn']}/{concept}"
                 )
+            # A filing can contain a fact dated after the filing itself. Keep the
+            # source snapshot intact and exclude that fact from historical use.
+            if end > filed:
+                LOG.warning(
+                    "skipping SEC fact with period end after filing: %s/%s/%s (%s > %s)",
+                    cik,
+                    row["accn"],
+                    concept,
+                    end,
+                    filed,
+                )
+                continue
             key = (cik, row["accn"], concept, "us-gaap", "USD", start, end)
             normalized = (
                 *key,
