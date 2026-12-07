@@ -42,6 +42,18 @@ uv run --locked fri --database data/development.duckdb credit \
 
 The experiment writes separate origination and behavioral results, scorecards, a competing-risk backtest, severity and exposure comparisons, expected-loss portfolios, and migration matrices. See the [methodology](docs/credit_risk_methodology.md), [learning curriculum](docs/learning/credit_risk.md) and [measured validation](reports/milestone_2_validation.md).
 
+## Reproduce Milestone 3
+
+The market workflow compares historical, volatility-based and Monte Carlo VaR and Expected Shortfall, factor models, covariance and drawdowns with strict walk-forward scoring on synthetic data.
+
+```sh
+uv sync --locked
+uv run --locked fri market-generate --profile development --snapshot data/market-development
+uv run --locked fri --database data/market-development.duckdb market-risk --snapshot data/market-development --report artifacts/market-development
+```
+
+The separate `market-archive` command profiles authorized local French monthly returns retrospectively. [Methodology](docs/market_risk_methodology.md) · [Learning curriculum](docs/learning/market_risk.md) · [Measured validation](reports/milestone_3_validation.md)
+
 ## Milestone 1 closeout
 
 The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.

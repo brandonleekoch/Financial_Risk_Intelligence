@@ -1,0 +1,14 @@
+[small]
+days = 1260
+assets = 4
+scenario = "normal"
+
+[development]
+days = 2520
+assets = 8
+scenario = "clustered"
+
+[research]
+days = 5040
+assets = 12
+scenario = "clustered"
