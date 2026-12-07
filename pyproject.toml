@@ -17,6 +17,7 @@ dependencies = [
     "arch>=7,<9",
     "statsmodels>=0.14,<1",
     "cvxpy>=1.6,<2",
+    "mlflow>=3.4,<4",
 ]
 
 [project.scripts]
