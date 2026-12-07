@@ -144,6 +144,24 @@ def main():
     archive.add_argument("--report", type=Path, required=True)
     archive.add_argument("--since", type=date.fromisoformat, default=date(2006, 1, 1))
     archive.add_argument("--until", type=date.fromisoformat, default=date.max)
+    portfolio = commands.add_parser("portfolio-optimize")
+    portfolio.add_argument("--snapshot", type=Path, required=True)
+    portfolio.add_argument("--report", type=Path, required=True)
+    portfolio.add_argument(
+        "--config", type=Path, help="JSON with design, execution and limits objects"
+    )
+    portfolio.add_argument("--capital", type=float)
+    portfolio.add_argument("--cost-bps", type=float)
+    portfolio.add_argument("--window", type=int)
+    portfolio.add_argument("--rebalance")
+    portfolio.add_argument("--confidence", type=float)
+    portfolio.add_argument("--seed", type=int, default=127)
+    portfolio.add_argument("--threads", type=int, default=2)
+    portfolio.add_argument("--train-days", type=int)
+    portfolio.add_argument("--validation-days", type=int)
+    portfolio.add_argument("--strategies", nargs="+")
+    portfolio.add_argument("--fixed-design", action="store_true")
+    portfolio.add_argument("--skip-robustness", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -253,6 +271,53 @@ def main():
                     )
                 else:
                     result = archive_report(db, args.report, args.since, args.until)
+                print(json.dumps(result, indent=2))
+            if args.command == "portfolio-optimize":
+                from .portfolio.optimize import Limits
+                from .portfolio.report import experiment as portfolio_experiment
+                from .portfolio.research import Design, Execution
+
+                config = json.loads(args.config.read_text()) if args.config else {}
+                if set(config) - {"design", "execution", "limits"}:
+                    raise ValueError("unknown portfolio configuration section")
+                design = config.get("design", {})
+                execution = config.get("execution", {})
+                design.update(
+                    {
+                        k: v
+                        for k, v in {
+                            "window": args.window,
+                            "frequency": args.rebalance,
+                        }.items()
+                        if v is not None
+                    }
+                )
+                execution.update(
+                    {
+                        k: v
+                        for k, v in {
+                            "capital": args.capital,
+                            "cost_bps": args.cost_bps,
+                            "confidence": args.confidence,
+                        }.items()
+                        if v is not None
+                    }
+                )
+                result = portfolio_experiment(
+                    db,
+                    args.snapshot,
+                    args.report,
+                    design=Design(**design),
+                    execution=Execution(**execution),
+                    limits=Limits(**config.get("limits", {"maximum": 0.7})),
+                    threads=args.threads,
+                    seed=args.seed,
+                    tune=not args.fixed_design,
+                    stress=not args.skip_robustness,
+                    strategies=args.strategies,
+                    training=args.train_days,
+                    validation=args.validation_days,
+                )
                 print(json.dumps(result, indent=2))
             if args.command == "credit":
                 from .credit.report import experiment
