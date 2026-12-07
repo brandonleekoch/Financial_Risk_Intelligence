@@ -6,7 +6,7 @@
 | 2. Credit Risk Intelligence | Point-in-time origination and behavioral cohorts, temporal PD/scorecard benchmarks, competing-risk hazards, LGD, EAD, ECL and migration reports |
 | 3. Market Risk Intelligence | Synthetic daily and retrospective monthly research, ARCH/GARCH, factor analysis, covariance attribution, VaR/ES and walk-forward validation |
 | 4. Portfolio Optimization | Constrained allocation and efficient frontiers, self-financing rebalancing, transaction costs and synthetic walk-forward benchmarks |
-| 5. Economic Forecasting and Stress Testing | Mixed-frequency vintage data and synthetic credit sensitivity |
+| 5. Economic Forecasting and Stress Testing | Direct government snapshots, release-aware forecasting, recession onset, yield and bond analytics, and integrated synthetic stress scenarios |
 | 6. Financial Anomaly Detection and MLOps | Transaction histories, isolated scenarios, manifests and audit records |
 | 7. Financial Risk Terminal | Validated warehouse access and date-aware query contracts |
 | 8. Portfolio Publication | Reproducible scripts, licensing decisions and measured reports |

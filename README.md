@@ -66,6 +66,18 @@ uv run --locked fri --database data/portfolio-development.duckdb portfolio-optim
 
 [Methodology](docs/portfolio_optimization_methodology.md) · [Learning curriculum](docs/learning/portfolio_optimization.md) · [Measured validation](reports/milestone_4_validation.md)
 
+## Reproduce Milestone 5
+
+Generate a dated synthetic macro snapshot, then run the economic forecasts. The linked credit research experiment is generated within the forecast workflow.
+
+```sh
+uv sync --locked
+uv run --locked fri macro-generate --profile small --snapshot data/macro-small
+uv run --locked fri --database data/macro-small.duckdb macro-forecast --snapshot data/macro-small --report artifacts/macro-small --stride 12
+```
+
+Use `macro-acquire` and `macro-government` for direct agency snapshots. Use `stress-test` with existing synthetic credit and market snapshots to produce separate credit, investment and bond sensitivities on shared paths. [Methodology](docs/economic_forecasting_methodology.md) · [Learning curriculum](docs/learning/economic_forecasting.md) · [Validation and commands](reports/milestone_5_validation.md)
+
 ## Milestone 1 closeout
 
 The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.
