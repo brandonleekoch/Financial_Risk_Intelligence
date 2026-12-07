@@ -228,7 +228,9 @@ def calibrate(raw, y):
 
 
 def convert_score(raw, transform):
-    return expit(raw * transform[0] + transform[1]) if transform is not None else raw
+    if transform is None:
+        return raw
+    return np.clip(expit(raw * transform[0] + transform[1]), 1e-15, 1 - 1e-15)
 
 
 def artifact(model, calibration, threshold):

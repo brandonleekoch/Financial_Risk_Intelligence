@@ -48,7 +48,9 @@ def measures(reference, comparison, limits):
             bins = np.r_[
                 -np.inf, np.unique(np.quantile(ref, np.arange(0.1, 1, 0.1))), np.inf
             ]
-            ks = ks_2samp(ref, cur, method="asymp")
+            ks = ks_2samp(
+                ref, cur, method="exact" if min(len(ref), len(cur)) < 10 else "asymp"
+            )
             row.update(
                 reference_mean=float(ref.mean()),
                 comparison_mean=float(cur.mean()),
@@ -365,7 +367,7 @@ def drift_demo(store, selector, raw, root, *, since, asof, seed=127):
             raw=source,
             asof=asof,
             label_delay=30,
-            compare="challenger",
+            compare="challenger" if selector == "champion" else "champion",
         )
         rows.append({"mode": mode, "rejected": False, **result})
     dump(root / "comparison.json", rows)
