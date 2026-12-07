@@ -3,7 +3,7 @@
 | Milestone | Foundation carried forward |
 | --- | --- |
 | 1. Financial Data Foundation | Source registry, Parquet snapshots, DuckDB, simulation, control checks, descriptive profiles |
-| 2. Credit Risk Intelligence | Open-loan cohorts, point-in-time predictors, competing outcomes and censored forward labels |
+| 2. Credit Risk Intelligence | Point-in-time origination and behavioral cohorts, temporal PD/scorecard benchmarks, competing-risk hazards, LGD, EAD, ECL and migration reports |
 | 3. Market Risk Intelligence | Factor and portfolio returns with native return types plus yields and credit spreads |
 | 4. Portfolio Optimization | Documented factor exposures and a future investable instrument universe |
 | 5. Economic Forecasting and Stress Testing | Mixed-frequency vintage data and synthetic credit sensitivity |
