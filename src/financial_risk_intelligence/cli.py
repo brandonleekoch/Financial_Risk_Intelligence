@@ -81,6 +81,20 @@ def main():
     report = commands.add_parser("profile")
     report.add_argument("report", type=Path)
     report.add_argument("--cutoff", type=date.fromisoformat, required=True)
+    credit = commands.add_parser("credit")
+    credit.add_argument("--snapshot", type=Path, required=True)
+    credit.add_argument("--report", type=Path, required=True)
+    credit.add_argument("--horizon", type=int, default=12)
+    credit.add_argument(
+        "--boundaries",
+        type=date.fromisoformat,
+        nargs=3,
+        required=True,
+        metavar=("TRAIN_END", "VALIDATION_END", "TEST_END"),
+    )
+    credit.add_argument("--stride", type=int, default=3)
+    credit.add_argument("--seed", type=int, default=127)
+    credit.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -151,6 +165,24 @@ def main():
                     db,
                     args.snapshot.resolve(),
                     parse_config(args.providers_config)["source"],
+                )
+            if args.command == "credit":
+                from .credit.report import experiment
+
+                print(
+                    json.dumps(
+                        experiment(
+                            db,
+                            args.snapshot,
+                            args.report,
+                            months=args.horizon,
+                            boundaries=args.boundaries,
+                            stride=args.stride,
+                            seed=args.seed,
+                            threads=args.threads,
+                        ),
+                        indent=2,
+                    )
                 )
             if args.command in {"profile", "workflow"}:
                 print(json.dumps(profile(db, args.report, args.cutoff), indent=2))

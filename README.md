@@ -28,6 +28,20 @@ The first sync may download dependencies. The workflow then requires no network 
 
 The [MIT license](LICENSE) covers original code. See [Data licensing](docs/data_licensing.md) for external datasets and output handling.
 
+## Reproduce Milestone 2
+
+Run the credit workflow from a new snapshot and output directory. Development provides the 12-month benchmark.
+
+```sh
+uv sync --locked
+uv run --locked fri generate --profile development --snapshot data/development
+uv run --locked fri --database data/development.duckdb credit \
+  --snapshot data/development --report artifacts/credit-development \
+  --boundaries 2016-09-01 2018-04-01 2020-01-01
+```
+
+The experiment writes separate origination and behavioral results, scorecards, a competing-risk backtest, severity and exposure comparisons, expected-loss portfolios, and migration matrices. See the [methodology](docs/credit_risk_methodology.md), [learning curriculum](docs/learning/credit_risk.md) and [measured validation](reports/milestone_2_validation.md).
+
 ## Milestone 1 closeout
 
 The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.
