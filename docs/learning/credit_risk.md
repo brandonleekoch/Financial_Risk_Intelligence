@@ -35,8 +35,11 @@ odds_twice = 2 * p / (1 - p)
 print(odds_twice / (1 + odds_twice))
 s = pd.read_parquet("artifacts/credit-development/origination/scores.parquet")
 for name in ["pd_overall", "pd_ridge_logistic", "pd_selected"]:
-    print(name, average_precision_score(s["default"], s[name]),
-          brier_score_loss(s["default"], s[name]))
+    print(
+        name,
+        average_precision_score(s["default"], s[name]),
+        brier_score_loss(s["default"], s[name]),
+    )
 ```
 
 Interview prompt. Explain why changing the prevalence can change average precision even if ranking quality is similar.
