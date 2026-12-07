@@ -1,0 +1,17 @@
+[small]
+borrowers = 2000
+loans = 5000
+months = 36
+transactions = 25000
+
+[development]
+borrowers = 20000
+loans = 50000
+months = 60
+transactions = 500000
+
+[research]
+borrowers = 100000
+loans = 250000
+months = 120
+transactions = 5000000

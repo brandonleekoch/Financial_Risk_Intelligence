@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local financial data and research outputs
+/data/
+/artifacts/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.zip
+*.log
+.env.*
+
+# Public example with empty credential slots
+!.env.example

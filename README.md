@@ -1,2 +1,39 @@
-# Financial_Risk_Intelligence
-Quantitative financial risk platform featuring credit risk modeling, portfolio optimization, econometrics, stress testing, machine learning, and MLOps.
+# Financial Risk Intelligence
+
+A local Python, Parquet and DuckDB research project for quantitative financial risk. Milestone 1 builds an offline credit and transaction simulation, a validated analytical warehouse, and separate adapters for official public sources. The project is educational and supports reproducible research.
+
+## Reproduce Milestone 1
+
+Install [uv](https://docs.astral.sh/uv/) and Python 3.12, then run from the checkout.
+
+```sh
+uv sync --locked
+uv run --offline --locked fri workflow --snapshot data/processed/small --report artifacts/small
+uv run --offline --locked pytest -q
+uv run --offline --locked ruff check .
+uv run --offline --locked ruff format --check .
+```
+
+The first sync may download dependencies. The workflow then requires no network access or credentials. It writes six Parquet datasets, a checksum manifest, the DuckDB catalog, and CSV/PNG profiles. Use a fresh snapshot directory for another generation. The catalog refers to Parquet files by absolute path. Keep them in place or reload after moving them.
+
+| Topic | Guide |
+| --- | --- |
+| Setup and CLI | [Local setup](docs/local_setup.md) |
+| Data sources and acquisition status | [Source registry](docs/data_sources.md), [Live acquisition report](reports/public_data_integration_validation.md) |
+| Schemas and accounting | [Financial data dictionary](docs/financial_data_dictionary.md), [Warehouse design](docs/warehouse_design.md) |
+| Simulation | [Methodology](docs/synthetic_generation_methodology.md), [Financial assumptions](docs/financial_assumptions.md) |
+| Historical research | [Point-in-time controls](docs/point_in_time_research.md), [Research integrity](docs/research_integrity.md) |
+| Validation | [Quality controls](docs/data_quality.md), [Measured validation report](reports/milestone_1_validation.md) |
+| Project direction | [Architecture](docs/architecture.md), [Roadmap](docs/project_roadmap.md), [Hands-on learning](docs/learning/README.md) |
+
+The [MIT license](LICENSE) covers original code. See [Data licensing](docs/data_licensing.md) for external datasets and output handling.
+
+## Milestone 1 closeout
+
+The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.
+
+- SEC EDGAR Companyfacts returned all 50 configured issuers. The existing US-GAAP/USD scope loaded 100,426 filing facts from 48 issuers. The two IFRS filers contributed company metadata. Filing-date cutoffs, amendments, and eight derived measures were validated. [SEC acquisition](docs/sec_edgar_integration.md)
+- The Kenneth French Data Library supplied 14,940 monthly factor and industry portfolio returns from January 2006 through September 2026. Historical availability is unknown, so these observations support descriptive research. [Public-data validation](reports/public_data_integration_validation.md)
+- The small synthetic workflow passed all 20 quality checks. Its 5,000 loans, 76,379 loan-months, and 25,000 transactions remained unchanged after SEC loading. [Milestone validation](reports/milestone_1_validation.md)
+
+FRED and ALFRED are deferred pending usage authorization. Freddie Mac remains fixture-validated, with actual mortgage acquisition optional for Milestone 2 and subject to authorized access and usage rights. The Alpha Vantage adapter remains in place and live instrument acquisition is deferred until Milestone 4.

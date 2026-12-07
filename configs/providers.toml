@@ -1,0 +1,107 @@
+[fed]
+series = ["GDPC1", "A191RL1Q225SBEA", "CPIAUCSL", "CPILFESL", "PCE", "PCEPI",
+          "PCEPILFE", "FEDFUNDS", "DFF", "DGS2", "DGS10", "T10Y2Y", "UNRATE",
+          "ICSA", "INDPRO", "RSAFS", "UMCSENT", "HOUST", "MORTGAGE30US",
+          "BAMLC0A0CM", "BAMLH0A0HYM2", "NFCI", "USREC", "PAYEMS", "GDPPOT"]
+
+vintage_series = ["GDPC1", "A191RL1Q225SBEA", "CPIAUCSL", "UNRATE", "PAYEMS",
+                  "INDPRO", "RSAFS", "HOUST"]
+
+[sec]
+validation_ciks = [320193, 789019, 1652044]
+# Contemporary convenience universe across industries. Contains selection survivorship.
+universe_ciks = [
+    320193, 789019, 1652044, 1018724, 1045810, 1326801, 1318605, 1067983, 19617, 59478,
+    909832, 80424, 21344, 1108524, 77476, 200406, 1551152, 310158, 313616, 78003,
+    34088, 93410, 70858, 72971, 831001, 1403161, 1141391, 354950, 60667, 18230,
+    66740, 731766, 104169, 4977, 50863, 51143, 1730168, 2488, 804328, 796343,
+    1000184, 6951, 6281, 318154, 879764, 732712, 1166691, 723125, 1744489, 1113169,
+]
+
+[market]
+symbols = ["SPY", "AGG", "GLD", "VNQ"]
+
+[source.FRED]
+dataset = "US macroeconomic series, current snapshot"
+url = "https://fred.stlouisfed.org/docs/api/terms_of_use.html"
+authentication = "Personal API key"
+frequency = "Daily, weekly, monthly, quarterly"
+coverage = "Series-specific, returned by metadata endpoint"
+units = "Native units, currency varies by series"
+availability = "Current snapshot only. Historical availability unknown."
+retrieval = "Official series and observations API"
+restrictions = "Check API terms, general legal notices and underlying series rights before storage."
+redistribution = "Review each rights holder. Keep local by default."
+reliability = "Official aggregator, revisions and third-party coverage differ"
+application = "Descriptive macro research and rates"
+
+[source.ALFRED]
+dataset = "US macroeconomic vintage history"
+url = "https://fred.stlouisfed.org/docs/api/fred/series_observations.html"
+authentication = "Personal API key"
+frequency = "Daily, weekly, monthly, quarterly"
+coverage = "Observation coverage is separate from archival vintage coverage"
+units = "Native units, currency varies"
+availability = "Real-time intervals when archived; no historical use for sentinel start dates."
+retrieval = "Official observations API, output type 1 and full real-time interval"
+restrictions = "Same rights review as FRED"
+redistribution = "Review each rights holder. Keep local by default."
+reliability = "Official archive, vintage coverage varies by series"
+application = "Release-aware macro backtests"
+
+[source.SEC]
+dataset = "EDGAR Companyfacts US GAAP USD facts"
+url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+authentication = "No key, declare application and email in User-Agent"
+frequency = "Quarterly and annual filings plus amendments"
+coverage = "Company and concept dependent; XBRL filings began in 2009"
+units = "Whole USD, unscaled"
+availability = "Filing date retained, next calendar date used as conservative lower-resolution availability."
+retrieval = "Official companyfacts JSON, sequential at no more than four requests per second"
+restrictions = "Follow SEC fair access and review incorporated third-party content before reuse"
+redistribution = "SEC permits reuse of public filing content. Keep acquired payloads local."
+reliability = "Official filing-derived facts; issuer reporting and tags vary"
+application = "Financial ratios and corporate risk research"
+
+[source.FRENCH]
+dataset = "US monthly three and five factors, momentum, value-weighted 49 industry portfolios"
+url = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+authentication = "No credentials"
+frequency = "Monthly"
+coverage = "Five factors from July 1963, industries from July 1926, momentum from January 1927"
+units = "Percent converted to decimal returns, USD basis"
+availability = "Latest historical files. Publication dates unverified and return facts excluded from PIT use."
+retrieval = "Provider CSV ZIPs"
+restrictions = "Copyright notice on library. Review permissions before persisting outputs."
+redistribution = "No general redistribution grant identified. Keep local."
+reliability = "Academic reference based on CRSP inputs, construction and source files change"
+application = "Factor exposure and descriptive return research"
+
+[source.FREDDIE]
+dataset = "Single-Family Loan-Level Dataset, Standard dataset"
+url = "https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset"
+authentication = "Clarity registration and applicable terms"
+frequency = "Origination records, monthly performance and actual loss"
+coverage = "Selected Freddie Mac acquisitions from 1999, extended in releases"
+units = "USD balances, rates, status codes"
+availability = "Release-based retrospective files; publication calendar and lag require independent validation."
+retrieval = "Authorized manual download followed by local import"
+restrictions = "Free for covered non-commercial research under applicable terms"
+redistribution = "Commercial redistribution requires licensing. No data included."
+reliability = "Official GSE dataset subject to selection, censoring and revisions"
+application = "Later mortgage-specific benchmarking subject to access"
+
+
+[source.ALPHA_VANTAGE]
+dataset = "US-listed monthly adjusted instrument prices"
+url = "https://www.alphavantage.co/documentation/#monthlyadj"
+authentication = "Owner API key and applicable terms"
+frequency = "Monthly"
+coverage = "Symbol dependent; provider advertises up to 20+ years"
+units = "USD prices and distributions; decimal adjusted-price changes"
+availability = "Latest adjusted snapshot; unknown historical availability"
+retrieval = "Bounded official API, at most four verified US listings per run"
+restrictions = "Private individual noncommercial use where eligible; verify storage rights"
+redistribution = "No redistribution rights assumed"
+reliability = "Provider adjustments, no archived vintages or full delisting return coverage"
+application = "Descriptive instrument research"
