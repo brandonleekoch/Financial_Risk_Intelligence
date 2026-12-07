@@ -4,6 +4,9 @@ series = ["GDPC1", "A191RL1Q225SBEA", "CPIAUCSL", "CPILFESL", "PCE", "PCEPI",
           "ICSA", "INDPRO", "RSAFS", "UMCSENT", "HOUST", "MORTGAGE30US",
           "BAMLC0A0CM", "BAMLH0A0HYM2", "NFCI", "USREC", "PAYEMS", "GDPPOT"]
 
+vintage_series = ["GDPC1", "A191RL1Q225SBEA", "CPIAUCSL", "UNRATE", "PAYEMS",
+                  "INDPRO", "RSAFS", "HOUST"]
+
 [sec]
 validation_ciks = [320193, 789019, 165204]
 # Contemporary convenience universe across industries. Contains selection survivorship.
@@ -14,6 +17,9 @@ universe_ciks = [
     66740, 731766, 104169, 4977, 50863, 51143, 1730168, 2488, 804328, 796343,
     1000184, 6951, 6281, 318154, 879764, 732712, 1166691, 723125, 1744489, 1113169,
 ]
+
+[market]
+symbols = ["SPY", "AGG", "GLD", "VNQ"]
 
 [source.FRED]
 dataset = "US macroeconomic series, current snapshot"
@@ -58,7 +64,7 @@ reliability = "Official filing-derived facts; issuer reporting and tags vary"
 application = "Financial ratios and corporate risk research"
 
 [source.FRENCH]
-dataset = "US monthly five factors, momentum, value-weighted 49 industry portfolios"
+dataset = "US monthly three and five factors, momentum, value-weighted 49 industry portfolios"
 url = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
 authentication = "No credentials"
 frequency = "Monthly"
@@ -79,8 +85,23 @@ frequency = "Origination records, monthly performance and actual loss"
 coverage = "Selected Freddie Mac acquisitions from 1999, extended in releases"
 units = "USD balances, rates, status codes"
 availability = "Release-based retrospective files; publication calendar and lag require independent validation."
-retrieval = "Authorized manual download only; no automated adapter"
+retrieval = "Authorized manual download followed by local import"
 restrictions = "Free for covered non-commercial research under applicable terms"
 redistribution = "Commercial redistribution requires licensing. No data included."
 reliability = "Official GSE dataset subject to selection, censoring and revisions"
 application = "Later mortgage-specific benchmarking subject to access"
+
+
+[source.ALPHA_VANTAGE]
+dataset = "US-listed monthly adjusted instrument prices"
+url = "https://www.alphavantage.co/documentation/#monthlyadj"
+authentication = "Owner API key and applicable terms"
+frequency = "Monthly"
+coverage = "Symbol dependent; provider advertises up to 20+ years"
+units = "USD prices and distributions; decimal adjusted-price changes"
+availability = "Latest adjusted snapshot; unknown historical availability"
+retrieval = "Bounded official API, at most four verified US listings per run"
+restrictions = "Private individual noncommercial use where eligible; verify storage rights"
+redistribution = "No redistribution rights assumed"
+reliability = "Provider adjustments, no archived vintages or full delisting return coverage"
+application = "Descriptive instrument research"

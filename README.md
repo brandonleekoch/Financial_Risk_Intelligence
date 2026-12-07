@@ -18,7 +18,7 @@ The first sync may download dependencies. The workflow then requires no network 
 | Topic | Guide |
 | --- | --- |
 | Setup and CLI | [Local setup](docs/local_setup.md) |
-| Data sources and acquisition status | [Source registry](docs/data_sources.md) |
+| Data sources and acquisition status | [Source registry](docs/data_sources.md), [Live acquisition report](reports/public_data_integration_validation.md) |
 | Schemas and accounting | [Financial data dictionary](docs/financial_data_dictionary.md), [Warehouse design](docs/warehouse_design.md) |
 | Simulation | [Methodology](docs/synthetic_generation_methodology.md), [Financial assumptions](docs/financial_assumptions.md) |
 | Historical research | [Point-in-time controls](docs/point_in_time_research.md), [Research integrity](docs/research_integrity.md) |
@@ -26,3 +26,5 @@ The first sync may download dependencies. The workflow then requires no network 
 | Project direction | [Architecture](docs/architecture.md), [Roadmap](docs/project_roadmap.md), [Hands-on learning](docs/learning/README.md) |
 
 The [MIT license](LICENSE) covers original code. See [Data licensing](docs/data_licensing.md) for external datasets and output handling.
+
+The follow-up run loaded 14,940 local French factor and portfolio records with unknown historical release dates. See the [acquisition report](reports/public_data_integration_validation.md) for the remaining source dependencies and the fixture-validated local mortgage importer.

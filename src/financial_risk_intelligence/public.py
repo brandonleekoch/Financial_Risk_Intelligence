@@ -5,8 +5,13 @@ import csv
 import hashlib
 import io
 import json
+import logging
 import math
 import os
+import re
+import shutil
+import socket
+import tempfile
 import time
 import zipfile
 from datetime import UTC, date, datetime, timedelta
@@ -16,16 +21,20 @@ from pathlib import Path
 import httpx
 import pyarrow as pa
 
+from .market import URL as ALPHA_URL
+from .market import US_SYMBOLS, create_market_table, parse_monthly
 from .warehouse import record_snapshot, verified_manifest
 
 FED = "https://api.stlouisfed.org/fred"
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_FILES = {
+    "three_factors": "F-F_Research_Data_Factors_CSV.zip",
     "five_factors": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
     "momentum": "F-F_Momentum_Factor_CSV.zip",
     "industry_49": "49_Industry_Portfolios_CSV.zip",
 }
 SEC = "https://data.sec.gov/api/xbrl/companyfacts"
+SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 FORMS = {"10-K", "10-Q", "10-K/A", "10-Q/A"}
 CONCEPTS = {
     "RevenueFromContractWithCustomerExcludingAssessedTax": "revenue",
@@ -39,6 +48,7 @@ CONCEPTS = {
     "CashAndCashEquivalentsAtCarryingValue": "cash",
     "AssetsCurrent": "current_assets",
     "LiabilitiesCurrent": "current_liabilities",
+    "ShortTermBorrowings": "short_term_borrowings",
     "LongTermDebtCurrent": "current_long_term_debt",
     "LongTermDebtNoncurrent": "noncurrent_long_term_debt",
     "NetCashProvidedByUsedInOperatingActivities": "operating_cash_flow",
@@ -238,6 +248,36 @@ def parse_sec(payload, retrieved_at, since):
     return (cik, payload["entityName"]), list(facts.values())
 
 
+def fed_api_key():
+    """Prefer the configured runtime credential, with a legacy fallback."""
+    return os.getenv("FRED_API") or os.getenv("FRED_API_KEY")
+
+
+def connection_failure(error):
+    cause = error
+    while cause:
+        if isinstance(cause, socket.gaierror):
+            return "DNS resolution failed"
+        cause = cause.__cause__
+    if isinstance(error, httpx.ProxyError):
+        return "proxy connection rejected or unavailable"
+    if isinstance(error, httpx.TimeoutException):
+        return "request timed out"
+    return type(error).__name__
+
+
+class _CredentialLogFilter(logging.Filter):
+    def filter(self, record):
+        message = record.getMessage()
+        clean = re.sub(r"(?i)([?&]api_?key=)[^&\s\\'\"]+", r"\1[REDACTED]", message)
+        if clean != message:
+            record.msg, record.args = clean, ()
+        return True
+
+
+logging.getLogger("httpx").addFilter(_CredentialLogFilter())
+
+
 class Downloader:
     def __init__(self, root, client):
         self.root = root
@@ -252,9 +292,9 @@ class Downloader:
             try:
                 response = self.client.get(url, params=params)
             except httpx.RequestError as error:
-                if attempt == 3:
+                if attempt == 3 or isinstance(error, httpx.ProxyError):
                     raise RuntimeError(
-                        f"{name}: {type(error).__name__} accessing {url}"
+                        f"{name}: {connection_failure(error)} accessing {url}"
                     ) from None
             else:
                 if response.status_code == 200:
@@ -293,13 +333,38 @@ class Downloader:
 
 
 def fetch(
-    root, provider, config, since, *, full_universe=False, rights_confirmed=False
+    root,
+    provider,
+    config,
+    since,
+    *,
+    full_universe=False,
+    rights_confirmed=False,
+    series_ids=None,
 ):
-    key = os.getenv("FRED_API_KEY")
+    root = Path(root)
+    if root.exists():
+        raise FileExistsError("snapshot already exists")
+    root.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=f".{root.name}-", dir=root.parent))
+    try:
+        _fetch(
+            stage, provider, config, since, full_universe, rights_confirmed, series_ids
+        )
+        stage.rename(root)
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
+
+
+def _fetch(root, provider, config, since, full_universe, rights_confirmed, series_ids):
+    if series_ids and provider not in {"FRED", "ALFRED"}:
+        raise ValueError("--series applies to FRED and ALFRED only")
+    key = fed_api_key()
     agent = os.getenv("SEC_USER_AGENT", "")
     if provider in {"FRED", "ALFRED"}:
         if not key:
-            raise ValueError("set FRED_API_KEY to a personal API key")
+            raise ValueError("set FRED_API (or FRED_API_KEY) to a personal API key")
         if not rights_confirmed:
             raise ValueError(
                 "review FRED API and series storage rights before confirming acquisition"
@@ -308,20 +373,44 @@ def fetch(
         raise ValueError(
             "review French library reuse rights before confirming acquisition"
         )
-    if provider == "SEC" and "@" not in agent:
+    if provider == "ALPHA_VANTAGE":
+        market_key = os.getenv("ALPHA_VANTAGE_API_KEY")
+        if not market_key:
+            raise ValueError("set ALPHA_VANTAGE_API_KEY to an authorized personal key")
+        if not rights_confirmed:
+            raise ValueError(
+                "confirm Alpha Vantage terms, access and private storage rights"
+            )
+    if provider == "SEC" and not re.fullmatch(r".+\s[^\s@]+@[^\s@]+\.[^\s@]+", agent):
         raise ValueError(
             "set SEC_USER_AGENT to your application name and contact email"
         )
 
-    root.mkdir(parents=True, exist_ok=False)
     with httpx.Client(
-        timeout=30, headers={"User-Agent": agent or "Financial Risk Intelligence/0.1"}
+        timeout=30,
+        headers={
+            "User-Agent": agent
+            if provider == "SEC"
+            else "Financial Risk Intelligence/0.1"
+        },
     ) as client:
         download = Downloader(root, client)
         if provider in {"FRED", "ALFRED"}:
-            for series in config["fed"]["series"]:
+            fed = config["fed"]
+            series_selection = (
+                series_ids or fed["series" if provider == "FRED" else "vintage_series"]
+            )
+            if len(set(series_selection)) != len(series_selection) or not set(
+                series_selection
+            ) <= set(fed["series"]):
+                raise ValueError("select unique configured Fed series")
+            for series in series_selection:
                 common = {"series_id": series, "api_key": key, "file_type": "json"}
-                download.download(f"{series}-meta.json", f"{FED}/series", common)
+                metadata = json.loads(
+                    download.download(f"{series}-meta.json", f"{FED}/series", common)
+                )["seriess"]
+                if len(metadata) != 1 or metadata[0]["id"] != series:
+                    raise ValueError(f"unexpected series metadata for {series}")
                 params = {
                     **common,
                     "observation_start": since.isoformat(),
@@ -334,6 +423,7 @@ def fetch(
                         output_type=1,
                     )
                 offset = 0
+                expected_count = None
                 while True:
                     body = json.loads(
                         download.download(
@@ -343,15 +433,52 @@ def fetch(
                         )
                     )
                     rows = len(body["observations"])
-                    if offset + rows >= body["count"]:
+                    count = body["count"]
+                    if expected_count is None:
+                        expected_count = count
+                    if (
+                        body["offset"] != offset
+                        or count != expected_count
+                        or offset + rows > count
+                    ):
+                        raise ValueError(f"inconsistent pagination for {series}")
+                    if offset + rows == count:
                         break
                     if rows == 0:
                         raise ValueError(f"empty page before end of {series}")
                     offset += rows
         elif provider == "SEC":
+            download.download("company-tickers.json", SEC_TICKERS)
             selection = "universe_ciks" if full_universe else "validation_ciks"
             for cik in config["sec"][selection]:
-                download.download(f"CIK{cik:010}.json", f"{SEC}/CIK{cik:010}.json")
+                payload = json.loads(
+                    download.download(f"CIK{cik:010}.json", f"{SEC}/CIK{cik:010}.json")
+                )
+                if payload["cik"] != cik:
+                    raise ValueError(f"unexpected Companyfacts CIK for {cik:010}")
+        elif provider == "ALPHA_VANTAGE":
+            symbols = config["market"]["symbols"]
+            if (
+                not 0 < len(set(symbols)) == len(symbols)
+                or not set(symbols) <= US_SYMBOLS
+            ):
+                raise ValueError(
+                    "select unique symbols from the verified US-listed pilot"
+                )
+            for symbol in symbols:
+                name = f"{symbol}.json"
+                body = download.download(
+                    name,
+                    ALPHA_URL,
+                    {
+                        "function": "TIME_SERIES_MONTHLY_ADJUSTED",
+                        "symbol": symbol,
+                        "apikey": market_key,
+                    },
+                )
+                parse_monthly(
+                    json.loads(body), symbol, since, download.files[-1]["retrieved_at"]
+                )
         elif provider == "FRENCH":
             for dataset, filename in FRENCH_FILES.items():
                 download.download(f"{dataset}.zip", FRENCH + filename)
@@ -363,12 +490,14 @@ def fetch(
         "since": since.isoformat(),
         "version": "1",
         "files": download.files,
+        "licensing": "provider terms apply; local use only",
+        "storage_rights_confirmed": rights_confirmed,
         "created_at": datetime.now(UTC).isoformat(),
     }
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-def insert_rows(db, table, rows, key_length):
+def insert_rows(db, table, rows, key_length, *, replace=False):
     # Collapse byte-equivalent normalized records. A conflicting source key aborts refresh.
     unique = {}
     for row in rows:
@@ -381,7 +510,8 @@ def insert_rows(db, table, rows, key_length):
         batch = pa.table({f"field_{i}": values for i, values in enumerate(columns)})
         db.register("_normalized_batch", batch)
         try:
-            db.execute(f"insert into {table} select * from _normalized_batch")
+            action = "insert or replace" if replace else "insert"
+            db.execute(f"{action} into {table} select * from _normalized_batch")
         finally:
             db.unregister("_normalized_batch")
 
@@ -411,6 +541,8 @@ def load_public(db, root: Path, registry):
                 pages = [p for p in files if p.startswith(f"{series}-") and p != name]
                 if not pages:
                     raise ValueError(f"missing observation payload for {series}")
+                if name != f"{series}-meta.json":
+                    raise ValueError("Fed series metadata does not match manifest file")
                 dimension, _ = parse_fed(
                     metadata, [], provider, files[name]["retrieved_at"]
                 )
@@ -426,28 +558,83 @@ def load_public(db, root: Path, registry):
                     if row[2] >= since
                 ]
                 db.execute(
-                    "delete from fact_economic_observation where provider=? and series_id=? and observation_date>=?",
-                    [provider, series, since],
-                )
-                db.execute(
                     "delete from dim_economic_series where provider=? and series_id=?",
                     [provider, series],
                 )
                 insert_rows(db, "dim_economic_series", [dimension], 2)
                 # Economic key includes vintage start as the fourth column.
-                insert_rows(db, "fact_economic_observation", rows, 4)
+                insert_rows(db, "fact_economic_observation", rows, 4, replace=True)
+                if provider == "ALFRED":
+                    db.execute("""
+                        create table if not exists archived_economic_vintage as
+                        select ''::varchar as fingerprint, *
+                        from fact_economic_observation where false
+                    """)
+                    insert_rows(
+                        db,
+                        "archived_economic_vintage",
+                        [(fingerprint, *row) for row in rows],
+                        5,
+                    )
         elif provider == "SEC":
+            db.execute("""
+                create table if not exists dim_company_ticker (
+                    cik varchar, ticker varchar, retrieved_at timestamptz,
+                    primary key (cik, ticker, retrieved_at)
+                )
+            """)
+            tickers = {}
+            if "company-tickers.json" in files:
+                for entry in json.loads(read("company-tickers.json")).values():
+                    tickers.setdefault(str(entry["cik_str"]).zfill(10), set()).add(
+                        entry["ticker"]
+                    )
             for name, file in files.items():
+                if name == "company-tickers.json":
+                    continue
                 company, facts = parse_sec(
                     json.loads(read(name)), file["retrieved_at"], since
                 )
-                db.execute(
-                    "delete from fact_corporate_financial_statement where cik=? and filed>=?",
-                    [company[0], since],
-                )
+                if name != f"CIK{company[0]}.json":
+                    raise ValueError("Companyfacts CIK does not match manifest file")
                 db.execute("delete from dim_company where cik=?", [company[0]])
                 insert_rows(db, "dim_company", [company], 1)
-                insert_rows(db, "fact_corporate_financial_statement", facts, 7)
+                if company[0] in tickers:
+                    insert_rows(
+                        db,
+                        "dim_company_ticker",
+                        [
+                            (
+                                company[0],
+                                ticker,
+                                files["company-tickers.json"]["retrieved_at"],
+                            )
+                            for ticker in sorted(tickers[company[0]])
+                        ],
+                        3,
+                        replace=True,
+                    )
+                insert_rows(
+                    db, "fact_corporate_financial_statement", facts, 7, replace=True
+                )
+        elif provider == "ALPHA_VANTAGE":
+            create_market_table(db)
+            if len(files) > 5 or not manifest.get("storage_rights_confirmed"):
+                raise ValueError("expected bounded authorized market snapshot")
+            for name, file in files.items():
+                symbol = Path(name).stem
+                if symbol not in US_SYMBOLS:
+                    raise ValueError("invalid instrument snapshot filename")
+                rows = parse_monthly(
+                    json.loads(read(name)), symbol, since, file["retrieved_at"]
+                )
+                # The API can restate adjusted prices after splits or dividends. Keep the
+                # raw snapshot for each retrieval and update the current instrument window.
+                db.execute(
+                    "delete from fact_instrument_monthly where provider=? and symbol=? and observation_date>=?",
+                    [provider, symbol, since],
+                )
+                insert_rows(db, "fact_instrument_monthly", rows, 3)
         elif provider == "FRENCH":
             for name, file in files.items():
                 dataset = Path(name).stem

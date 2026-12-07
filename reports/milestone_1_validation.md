@@ -27,14 +27,18 @@ Targets for borrower, loan and transaction counts were generated, validated and 
 
 The measurement uses a single local run per profile and should not be interpreted as a benchmark distribution. Default rates vary with exposure length, the simulated economy and censoring. Delinquent loan-months count positive DPD and are distinct from unique delinquent loans. Recoveries count cash events observed by the panel close.
 
-## External data
+## External data in the initial run
 
 Live acquisitions were zero economic series, zero market and factor series, zero SEC issuers and zero corporate financial facts. Endpoint probes to `api.stlouisfed.org`, `data.sec.gov` and `mba.tuck.dartmouth.edu` failed during proxy CONNECT with HTTP 403. The environment also lacked `FRED_API_KEY` and a declared `SEC_USER_AGENT`. Official documentation and source metadata were reviewed independently. Freddie Mac was evaluated for later authorized manual access through Clarity. No live payloads were substituted.
 
 Controlled fixtures exercised FRED/ALFRED revision and missing-data parsing, SEC filings and amendments, French monthly factor ingestion, redacted retry errors, and public refresh and rollback. These rows existed only in test catalogs.
 
-## Tests and remaining work
+## Initial automated validation
 
 All 17 pytest tests passed in 7.54 seconds on the final offline run. The suite covers deterministic fingerprints, accounting, lifecycle, identifier and manifest failures, warehouse reopens, CLI execution, public parser and load behavior, cutoff availability, anomaly separation and censored labels. Ruff lint and formatting were verified locally. No paid services or CI runners were used.
 
 The offline data contracts support Milestone 2 cohort construction and synthetic model experimentation. Live source compatibility and coverage remain to be validated on a permitted network with the required credentials and rights. The project has no live market instrument universe or external credit benchmark. Simulation simplifications are documented in the [financial assumptions](../docs/financial_assumptions.md).
+
+## Public-data follow-up
+
+The proxy status above describes the initial run. On the follow-up environment, the small workflow again passed all 20 synthetic checks in 3.86 seconds end to end with the same row and event counts. The combined catalog preserved the 5,000 loans and 76,379 loan-months when the French snapshot added 14,940 factor and portfolio records. The acquisition report describes the live results, controlled fixture checks, and current owner dependencies. [Public-data acquisition report](public_data_integration_validation.md)

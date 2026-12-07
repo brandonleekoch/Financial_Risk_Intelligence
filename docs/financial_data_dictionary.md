@@ -25,3 +25,12 @@ The catalog uses UTC timestamps for retrieval, synthetic transaction time, and l
 | `data_quality_result` | Snapshot and check name | Failure count for each completed synthetic quality gate |
 
 Instant SEC facts set reporting start equal to reporting end and retain the explicit instant type. Fiscal year and fiscal period are the source filing fields. A comparative observation can cover a different fiscal period than the filing frame. Use actual start, end, duration and original concept alongside those fields. Different original revenue or interest concepts remain separate even when grouped into a common coverage metric.
+
+| Follow-up relation | Grain | Meaning |
+| --- | --- | --- |
+| `dim_company_ticker` | CIK, ticker, retrieval time | Current SEC ticker mapping with availability limited to the retrieved snapshot. |
+| `fact_instrument_monthly` | Provider, symbol, observed trading date | USD OHLC, adjusted close, dividends and volume, with decimal adjusted-price change for adjacent months. Historical availability unknown. |
+| `mortgage.origination_raw` | Release and loan | Exact layout fields with original missing sentinels. |
+| `mortgage.performance_raw` | Release, loan and reporting month | Retrospective status, UPB, delinquency, termination, recovery and loss fields. |
+| `mortgage.origination` and `mortgage.performance_features` | Release and loan or loan-month | Typed real mortgage descriptors. Availability is unknown. |
+| `mortgage.lifecycle` | Release, loan and reporting month | Distress, termination, censoring, REO, exposure proxy, recoveries and signed loss. Outcome-only. |

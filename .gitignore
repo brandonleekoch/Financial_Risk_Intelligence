@@ -228,3 +228,9 @@ __marimo__/
 *.parquet
 *.duckdb
 *.duckdb.wal
+*.zip
+*.log
+.env.*
+
+# Public example with empty credential slots
+!.env.example

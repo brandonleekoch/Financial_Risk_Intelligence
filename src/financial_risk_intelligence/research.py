@@ -155,3 +155,62 @@ def loan_features_asof(db, cutoff):
         .to_arrow_table()
         .to_pandas()
     )
+
+
+def corporate_ratios_asof(db, cutoff):
+    """Compute same-filing USD ratios for explicit annual or quarter flow periods.
+
+    Each numerator and denominator must have an exact reporting-period match for flows
+    or a matching balance-sheet date for stocks. Accession remains part of the output.
+    """
+    return (
+        db.execute(
+            """
+        with facts as (
+            select * from research.corporate_known
+            where available_on <= ?::date and unit = 'USD' and taxonomy = 'us-gaap'
+        ), periods as (
+            select distinct cik, accession, filed, available_on, period_start, period_end, period_kind
+            from facts where period_kind in ('quarter', 'annual')
+        ), inputs as (
+            select p.*,
+                coalesce(
+                    max(value) filter (concept = 'RevenueFromContractWithCustomerExcludingAssessedTax'),
+                    max(value) filter (concept = 'SalesRevenueNet'),
+                    max(value) filter (concept = 'Revenues')) as revenue,
+                max(value) filter (concept = 'NetIncomeLoss') as earnings,
+                max(value) filter (concept = 'OperatingIncomeLoss') as operating_income,
+                max(value) filter (concept = 'Assets') as assets,
+                max(value) filter (concept = 'StockholdersEquity') as equity,
+                max(value) filter (concept = 'AssetsCurrent') as current_assets,
+                max(value) filter (concept = 'LiabilitiesCurrent') as current_liabilities,
+                max(value) filter (concept = 'LongTermDebtCurrent') as current_long_term_debt,
+                max(value) filter (concept = 'LongTermDebtNoncurrent') as noncurrent_long_term_debt,
+                max(value) filter (concept = 'ShortTermBorrowings') as short_term_borrowings,
+                max(value) filter (concept = 'InterestExpense') as interest_expense,
+                max(value) filter (concept = 'NetCashProvidedByUsedInOperatingActivities') as operating_cash_flow,
+                max(value) filter (concept = 'PaymentsToAcquirePropertyPlantAndEquipment') as capital_expenditures
+            from periods p join facts f
+              on p.cik = f.cik and p.accession = f.accession and p.period_end = f.period_end
+              and (f.period_kind = 'instant'
+                   or (f.period_start = p.period_start and f.period_kind = p.period_kind))
+            group by all
+        )
+        select cik, accession, filed, available_on, period_start, period_end, period_kind,
+            (current_long_term_debt + noncurrent_long_term_debt + short_term_borrowings)
+                / case when equity > 0 then equity end as debt_to_equity,
+            current_assets / nullif(current_liabilities, 0) as current_ratio,
+            earnings / nullif(assets, 0) as return_on_ending_assets,
+            earnings / case when equity > 0 then equity end as return_on_ending_equity,
+            operating_income / nullif(revenue, 0) as operating_margin,
+            earnings / nullif(revenue, 0) as net_profit_margin,
+            operating_income / case when interest_expense > 0 then interest_expense end as interest_coverage,
+            operating_cash_flow - capital_expenditures as free_cash_flow_usd
+        from inputs
+        order by cik, period_end, period_start, filed, accession
+        """,
+            [cutoff],
+        )
+        .to_arrow_table()
+        .to_pandas()
+    )

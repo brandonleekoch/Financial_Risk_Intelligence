@@ -300,3 +300,154 @@ def test_incremental_refresh_retains_earlier_history_and_conflict_rolls_back(tmp
             load_public(db, conflict, REGISTRY)
         assert economic_asof(db, "2015-08-01")["value"].tolist() == [102.0, 110.0]
         assert db.execute("select count(*) from ingestion_run").fetchone() == (2,)
+        assert db.execute("""
+            select value from archived_economic_vintage
+            where observation_date = '2015-04-01' order by value nulls first
+        """).fetchall() == [(None,), (110.0,)]
+
+
+def test_fed_credential_precedence_and_missing(monkeypatch, tmp_path):
+    from financial_risk_intelligence.public import fed_api_key, fetch
+
+    monkeypatch.setenv("FRED_API", "preferred-fixture")
+    monkeypatch.setenv("FRED_API_KEY", "legacy-fixture")
+    assert fed_api_key() == "preferred-fixture"
+    monkeypatch.delenv("FRED_API")
+    assert fed_api_key() == "legacy-fixture"
+    monkeypatch.delenv("FRED_API_KEY")
+    assert fed_api_key() is None
+    with pytest.raises(ValueError, match=r"FRED_API \(or FRED_API_KEY\)"):
+        fetch(tmp_path / "failed", "FRED", {}, date(2020, 1, 1), rights_confirmed=True)
+    assert not list(tmp_path.iterdir())
+
+
+def test_fed_pagination_and_partial_snapshot_recovery(monkeypatch, tmp_path):
+    import financial_risk_intelligence.public as public
+
+    params = []
+    offsets = []
+
+    def download(self, name, url, query):
+        params.append(query["api_key"])
+        offset = query.get("offset")
+        if offset is None:
+            return json.dumps({"seriess": [META]})
+        offsets.append(offset)
+        if offset == 1 and len(offsets) == 2:
+            return json.dumps({"offset": 0, "count": 2, "observations": [ROWS[1]]})
+        return json.dumps(
+            {"offset": offset, "count": 2, "observations": [ROWS[offset]]}
+        )
+
+    monkeypatch.setenv("FRED_API", "fixture")
+    monkeypatch.setattr(public.Downloader, "download", download)
+    config = {"fed": {"series": ["FIXTURE"], "vintage_series": ["FIXTURE"]}}
+    root = tmp_path / "snapshot"
+    with pytest.raises(ValueError, match="inconsistent pagination"):
+        public.fetch(root, "ALFRED", config, date(2020, 1, 1), rights_confirmed=True)
+    assert not list(tmp_path.iterdir())
+    public.fetch(root, "ALFRED", config, date(2020, 1, 1), rights_confirmed=True)
+    assert offsets == [0, 1, 0, 1]
+    assert params == ["fixture"] * 6
+
+
+def test_proxy_failure_stops_and_rate_limit_waits(tmp_path, monkeypatch):
+    from financial_risk_intelligence.public import connection_failure
+
+    delays = []
+    monkeypatch.setattr("financial_risk_intelligence.public.time.sleep", delays.append)
+    assert connection_failure(httpx.ConnectError("secret")) == "ConnectError"
+    failure = httpx.ProxyError("proxy rejection contains secret")
+    attempts = []
+
+    def handler(request):
+        attempts.append(request)
+        raise failure
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(RuntimeError, match="proxy connection") as caught:
+            Downloader(tmp_path, client).download("fixture", "https://example.invalid")
+    assert "secret" not in str(caught.value)
+    assert len(attempts) == 1
+
+    responses = iter(
+        [httpx.Response(429, headers={"Retry-After": "5"}), httpx.Response(200)]
+    )
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: next(responses))
+    ) as client:
+        Downloader(tmp_path, client).download("fixture", "https://example.invalid")
+    assert 5 in delays
+
+
+def test_sec_compatible_ratio_cutoff(tmp_path):
+    from financial_risk_intelligence.research import corporate_ratios_asof
+
+    root = snapshot(
+        tmp_path / "sec", "SEC", {"CIK0000000001.json": sec_payload(SEC_ROWS)}
+    )
+    with connect(":memory:") as db:
+        load_public(db, root, REGISTRY)
+        assert corporate_ratios_asof(db, "2015-02-01").empty
+        original = corporate_ratios_asof(db, "2015-02-02")
+        assert original["return_on_ending_assets"].tolist() == [0.14]
+        assert original["debt_to_equity"].isna().all()
+        revised = corporate_ratios_asof(db, "2015-03-02")
+        assert revised["accession"].tolist() == ["fixture-001", "fixture-002"]
+        assert revised["return_on_ending_assets"].isna().tolist() == [False, True]
+
+
+def test_httpx_request_logs_redact_credentials(tmp_path, caplog):
+    with (
+        httpx.Client(
+            transport=httpx.MockTransport(lambda _: httpx.Response(200))
+        ) as client,
+        caplog.at_level("INFO", logger="httpx"),
+    ):
+        Downloader(tmp_path, client).download(
+            "fixture", "https://example.invalid", {"apikey": "sensitive-value"}
+        )
+    assert "sensitive-value" not in caplog.text
+    assert "[REDACTED]" in caplog.text
+
+
+def test_market_monthly_snapshot_gap_and_latest_partial_month(tmp_path):
+    quote = {
+        "1. open": "100",
+        "2. high": "115",
+        "3. low": "98",
+        "4. close": "109",
+        "5. adjusted close": "100",
+        "6. volume": "9950",
+        "7. dividend amount": ".5",
+    }
+    root = snapshot(
+        tmp_path / "instrument",
+        "ALPHA_VANTAGE",
+        {
+            "SPY.json": {
+                "Meta Data": {"2. Symbol": "SPY"},
+                "Monthly Adjusted Time Series": {
+                    "2024-08-30": quote,
+                    "2024-09-30": {**quote, "5. adjusted close": "105"},
+                    "2024-11-29": quote,
+                    "2025-01-01": quote,
+                },
+            }
+        },
+    )
+    path = root / "manifest.json"
+    manifest = json.loads(path.read_text())
+    manifest["storage_rights_confirmed"] = True
+    path.write_text(json.dumps(manifest))
+    with connect(":memory:") as db:
+        load_public(db, root, REGISTRY)
+        load_public(db, root, REGISTRY)
+        assert db.execute("""
+            select observation_date, adjusted_return, available_on from fact_instrument_monthly
+            order by observation_date
+        """).fetchall() == [
+            (date(2024, 8, 30), None, None),
+            (date(2024, 9, 30), 0.05, None),
+            (date(2024, 11, 29), None, None),
+        ]

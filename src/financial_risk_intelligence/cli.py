@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 from time import perf_counter
 
+from .freddie import import_mortgage, load_mortgage
 from .profiling import profile
 from .public import fetch, load_public
 from .synthetic import Profile, generate
@@ -53,9 +54,14 @@ def main():
     for name in ("validate", "load"):
         commands.add_parser(name).add_argument("snapshot", type=Path)
     acquire = commands.add_parser("acquire")
-    acquire.add_argument("provider", choices=["FRED", "ALFRED", "SEC", "FRENCH"])
+    acquire.add_argument(
+        "provider", choices=["FRED", "ALFRED", "SEC", "FRENCH", "ALPHA_VANTAGE"]
+    )
     acquire.add_argument("snapshot", type=Path)
     acquire.add_argument("--since", type=date.fromisoformat, default=date(2006, 1, 1))
+    acquire.add_argument(
+        "--series", nargs="+", help="Select configured FRED or ALFRED series"
+    )
     acquire.add_argument("--full-universe", action="store_true")
     acquire.add_argument("--confirm-storage-rights", action="store_true")
     acquire.add_argument(
@@ -66,6 +72,12 @@ def main():
     public.add_argument(
         "--providers-config", type=Path, default=config_path("providers.toml")
     )
+    mortgage = commands.add_parser("import-freddie")
+    mortgage.add_argument("snapshot", type=Path)
+    mortgage.add_argument("sources", type=Path, nargs="*")
+    mortgage.add_argument("--layout", choices=["2026-07"], default="2026-07")
+    mortgage.add_argument("--fixture", action="store_true")
+    mortgage.add_argument("--confirm-storage-rights", action="store_true")
     report = commands.add_parser("profile")
     report.add_argument("report", type=Path)
     report.add_argument("--cutoff", type=date.fromisoformat, required=True)
@@ -97,11 +109,20 @@ def main():
                 args.since,
                 full_universe=args.full_universe,
                 rights_confirmed=args.confirm_storage_rights,
+                series_ids=args.series,
             )
             LOG.info(
                 "event=acquired provider=%s snapshot=%s", args.provider, args.snapshot
             )
             return
+        if args.command == "import-freddie" and args.sources:
+            import_mortgage(
+                args.snapshot,
+                args.sources,
+                args.layout,
+                fixture=args.fixture,
+                rights_confirmed=args.confirm_storage_rights,
+            )
         database = ":memory:" if args.command == "validate" else args.database
         os.environ.setdefault(
             "MPLCONFIGDIR", str(args.database.absolute().parent / ".matplotlib")
@@ -117,6 +138,13 @@ def main():
                     "event=validated checks=%d seconds=%.3f",
                     len(checks),
                     perf_counter() - started,
+                )
+            if args.command == "import-freddie":
+                load_mortgage(
+                    db,
+                    args.snapshot,
+                    fixture=args.fixture,
+                    rights_confirmed=args.confirm_storage_rights,
                 )
             if args.command == "load-public":
                 load_public(

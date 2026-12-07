@@ -34,3 +34,5 @@
    ```
 
 5. Run `uv run --offline --locked pytest tests/test_public.py -q` and read the fixture vintages. Check which release became visible at each date. Review the [public source registry](../data_sources.md) before enabling downloads.
+
+6. Run `uv run --offline --locked pytest tests/test_freddie.py -q` and trace when the fixture loan first shows distress. Compare its REO disposition with the voluntary payoff-or-maturity and censored rows. See the [mortgage methodology](../freddie_mac_integration.md) for limitations on historical application.
