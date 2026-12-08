@@ -36,6 +36,10 @@ def main():
     parser.add_argument("--database", type=Path, default=Path("data/warehouse.duckdb"))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init")
+    terminal = commands.add_parser("terminal-build-data")
+    terminal.add_argument("--sources", type=Path, required=True)
+    terminal.add_argument("--output", type=Path, required=True)
+    terminal.add_argument("--mode", choices=("demo", "local"), default="demo")
     for name in ("workflow", "generate"):
         sub = commands.add_parser(name)
         sub.add_argument(
@@ -213,6 +217,11 @@ def main():
     logging.getLogger("httpx").setLevel(logging.WARNING)
     started = perf_counter()
     try:
+        if args.command == "terminal-build-data":
+            from .terminal.prepare import build
+
+            print(json.dumps(build(args.sources, args.output, args.mode), indent=2))
+            return
         if args.command in anomaly_commands:
             os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
             os.environ.setdefault(

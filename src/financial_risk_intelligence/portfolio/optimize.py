@@ -8,6 +8,7 @@ import numpy as np
 from scipy.optimize import minimize
 
 from ..market_risk.risk import covariance_root, empirical_tail, weights_array
+from .moments import estimated_moments
 
 TOL = 2e-7
 SOLVER_TOL = 1e-9
@@ -249,9 +250,11 @@ class Allocation:
             name for name, slack in slacks.items() if abs(slack) <= 5 * TOL
         )
         result.objective = objective(w)
-        result.estimated_return = float(self.mean @ w)
-        result.estimated_variance = float(w @ self.cov @ w)
-        result.estimated_volatility = float(np.sqrt(max(result.estimated_variance, 0)))
+        (
+            result.estimated_return,
+            result.estimated_variance,
+            result.estimated_volatility,
+        ) = estimated_moments(w, self.mean, self.cov)
         result.estimated_sharpe = (
             (result.estimated_return - self.market.risk_free)
             / result.estimated_volatility
