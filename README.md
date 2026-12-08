@@ -78,6 +78,17 @@ uv run --locked fri --database data/macro-small.duckdb macro-forecast --snapshot
 
 Use `macro-acquire` and `macro-government` for direct agency snapshots. Use `stress-test` with existing synthetic credit and market snapshots to produce separate credit, investment and bond sensitivities on shared paths. [Methodology](docs/economic_forecasting_methodology.md) · [Learning curriculum](docs/learning/economic_forecasting.md) · [Validation and commands](reports/milestone_5_validation.md)
 
+## Reproduce Milestone 6
+
+```sh
+uv sync --locked
+uv run --locked fri anomaly-generate --snapshot data/anomaly-small
+uv run --locked fri anomaly-features --snapshot data/anomaly-small --output data/anomaly-features-small
+uv run --locked fri anomaly-train --snapshot data/anomaly-small --features data/anomaly-features-small --output artifacts/anomaly-small --store artifacts/mlops
+```
+
+The workflow logs local experiments and registers eligible portable models. Use the explicit lifecycle commands to approve versions, run label-free scoring and monitor distributions. [Methodology](docs/anomaly_detection_methodology.md) · [Model cards](docs/anomaly_model_cards.md) · [Learning curriculum](docs/learning/anomaly_detection_mlops.md) · [Validation](reports/milestone_6_validation.md)
+
 ## Milestone 1 closeout
 
 The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.

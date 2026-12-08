@@ -201,6 +201,11 @@ def main():
     stress.add_argument("--seed", type=int, default=127)
     stress.add_argument("--threads", type=int, default=2)
     stress.add_argument("--notional", type=float, default=1_000_000)
+    from .anomaly.cli import COMMANDS as anomaly_commands
+    from .anomaly.cli import arguments as anomaly_arguments
+    from .anomaly.cli import run as run_anomaly
+
+    anomaly_arguments(commands, config_path)
     args = parser.parse_args()
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -208,6 +213,13 @@ def main():
     logging.getLogger("httpx").setLevel(logging.WARNING)
     started = perf_counter()
     try:
+        if args.command in anomaly_commands:
+            os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
+            os.environ.setdefault(
+                "MPLCONFIGDIR", str(args.database.absolute().parent / ".matplotlib")
+            )
+            print(json.dumps(run_anomaly(args, parse_config), indent=2, default=str))
+            return
         if args.command == "macro-generate":
             from .macro.data import generate as generate_macro
 
