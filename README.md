@@ -1,113 +1,68 @@
 # Financial Risk Intelligence
 
-A local Python, Parquet and DuckDB research project for quantitative financial risk. Milestone 1 builds an offline credit and transaction simulation, a validated analytical warehouse, and separate adapters for official public sources. The project is educational and supports reproducible research.
+An independently directed, AI-assisted financial research platform and nine-page analytics terminal. It connects reproducible credit, market, portfolio, macroeconomic, stress and anomaly research to an interactive, read-only application.
 
-## Run the Financial Risk Terminal
+**Public demo pending review and deployment.** The verified portable bundle runs locally with no credentials or research regeneration.
 
-Install Python 3.12, uv and Node.js 22.12 or newer. From the repository root:
+![Executive Overview showing synthetic credit exposure, market risk, and out-of-time portfolio wealth](reports/milestone_7_figures/overview.png)
+
+## Measured scope
+
+| Research workflow | Verified outcome |
+| --- | --- |
+| Synthetic credit foundation | 100,000 fictional borrowers, 250,000 loans and 8,281,523 loan-month observations |
+| Synthetic market and macroeconomic research | 60,480 simulated asset-return observations and a separate 60-year monthly macro simulation |
+| Transaction anomaly research | 5 million synthetic transactions, 50,000 injected cases and 1,572,500 chronological research test rows |
+| Full research scoring replay | 250,927 transactions/s in the measured Milestone 6 local run |
+| Portable terminal | Nine dashboards, three profiles, 53 analytical resources per profile and a 6.12 MB data bundle |
+
+The credit, market, macro and anomaly results use separate experimental populations. The terminal serves projections of those results. [Final validation](reports/milestone_8_validation.md)
+
+## What the results show
+
+- **Credit.** Expected loss exceeded realized loss at a mature development cutoff. The terminal preserves the distinction and keeps immature realized outcomes unavailable.
+- **Market and portfolio.** Compare loss-positive VaR and expected shortfall, model exceptions, efficient frontiers, and realized strategy wealth after trading costs. Estimated risk and realized returns have separate views.
+- **Macro and stress.** Browse release-aware forecasts, weak recession predictions, six hypothetical stress scenarios and bounded bond repricing. Credit expected loss and investment tail risk remain separate.
+- **Anomaly and governance.** Development ridge average precision was 0.2882 at 0.97% injected prevalence. At a retrospective 1% review budget, 83 of 300 alerts were injected anomalies. Coordinated examples and withheld duplicate families exposed weaknesses. The local registry exercise includes a blocked candidate and a verified rollback.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  S["Synthetic data and approved snapshots"] --> P["Parquet + DuckDB"]
+  P --> R["Python research and local MLflow"]
+  R --> A["Validated artifacts and provenance"]
+  A --> B["Portable projections"]
+  B --> F["FastAPI + DuckDB"]
+  F --> W["React + TypeScript + ECharts"]
+```
+
+[Architecture and publication controls](docs/architecture.md) · [Technical case study](docs/case_study.md)
+
+## Try the terminal
+
+With Docker and no provider credentials:
+
+```sh
+docker build -t financial-risk-intelligence:1.0.0 .
+docker run --rm -p 127.0.0.1:10000:10000 financial-risk-intelligence:1.0.0
+```
+
+Open `http://127.0.0.1:10000/overview`. The navigation includes Executive Overview, Economic Intelligence, Credit Risk, Market Risk, Portfolio Intelligence, Stress Testing, Anomaly Detection, Model Operations and Data & Research.
+
+For the full research environment, use Python 3.12, uv and Node.js 22.12 or newer.
 
 ```sh
 uv sync --locked --extra terminal
 npm --prefix terminal-web ci
 npm --prefix terminal-web run build
-uv run --locked --extra terminal uvicorn financial_risk_intelligence.terminal.api:create_app --factory --host 127.0.0.1 --port 3000
+uv run --locked --extra terminal uvicorn financial_risk_intelligence.terminal.api:create_app --factory --port 3000
 ```
 
-Open `http://127.0.0.1:3000/overview` to explore nine dashboards across Small, Development and Research. The committed bundle contains measured synthetic research projections and separately labeled descriptive Treasury statistics. [Terminal guide](docs/financial_risk_terminal.md) · [Validation and screenshots](reports/milestone_7_validation.md) · [Learning curriculum](docs/learning/financial_risk_terminal.md)
+[Five-minute walkthrough](docs/application_walkthrough.md) · [Local data preparation and API](docs/financial_risk_terminal.md) · [Testing and reproduction](reports/milestone_8_validation.md) · [Render deployment](docs/deployment.md)
 
-## Reproduce Milestone 1
+## Data and limitations
 
-Install [uv](https://docs.astral.sh/uv/) and Python 3.12, then run from the checkout.
+The demonstration uses project-generated research results plus separately attributed U.S. Treasury par yields from 2022–2025. The Treasury archive is a descriptive latest snapshot with unknown historical availability. Restricted sources remain excluded. Research figures describe fictional exposures, injected anomalies and hypothetical stress coefficients. Local performance measurements describe the documented test workload. [Data licensing](docs/data_licensing.md) · [Research integrity](docs/research_integrity.md)
 
-```sh
-uv sync --locked
-uv run --offline --locked fri workflow --snapshot data/processed/small --report artifacts/small
-uv run --offline --locked pytest -q
-uv run --offline --locked ruff check .
-uv run --offline --locked ruff format --check .
-```
-
-The first sync may download dependencies. The workflow then requires no network access or credentials. It writes six Parquet datasets, a checksum manifest, the DuckDB catalog, and CSV/PNG profiles. Use a fresh snapshot directory for another generation. The catalog refers to Parquet files by absolute path. Keep them in place or reload after moving them.
-
-| Topic | Guide |
-| --- | --- |
-| Setup and CLI | [Local setup](docs/local_setup.md) |
-| Data sources and acquisition status | [Source registry](docs/data_sources.md), [Live acquisition report](reports/public_data_integration_validation.md) |
-| Schemas and accounting | [Financial data dictionary](docs/financial_data_dictionary.md), [Warehouse design](docs/warehouse_design.md) |
-| Simulation | [Methodology](docs/synthetic_generation_methodology.md), [Financial assumptions](docs/financial_assumptions.md) |
-| Historical research | [Point-in-time controls](docs/point_in_time_research.md), [Research integrity](docs/research_integrity.md) |
-| Validation | [Quality controls](docs/data_quality.md), [Measured validation report](reports/milestone_1_validation.md) |
-| Project direction | [Architecture](docs/architecture.md), [Roadmap](docs/project_roadmap.md), [Hands-on learning](docs/learning/README.md) |
-
-The [MIT license](LICENSE) covers original code. See [Data licensing](docs/data_licensing.md) for external datasets and output handling.
-
-## Reproduce Milestone 2
-
-Run the credit workflow from a new snapshot and output directory. Development provides the 12-month benchmark.
-
-```sh
-uv sync --locked
-uv run --locked fri generate --profile development --snapshot data/development
-uv run --locked fri --database data/development.duckdb credit \
-  --snapshot data/development --report artifacts/credit-development \
-  --boundaries 2016-09-01 2018-04-01 2020-01-01
-```
-
-The experiment writes separate origination and behavioral results, scorecards, a competing-risk backtest, severity and exposure comparisons, expected-loss portfolios, and migration matrices. See the [methodology](docs/credit_risk_methodology.md), [learning curriculum](docs/learning/credit_risk.md) and [measured validation](reports/milestone_2_validation.md).
-
-## Reproduce Milestone 3
-
-The market workflow compares historical, volatility-based and Monte Carlo VaR and Expected Shortfall, factor models, covariance and drawdowns with strict walk-forward scoring on synthetic data.
-
-```sh
-uv sync --locked
-uv run --locked fri market-generate --profile development --snapshot data/market-development
-uv run --locked fri --database data/market-development.duckdb market-risk --snapshot data/market-development --report artifacts/market-development
-```
-
-The separate `market-archive` command profiles authorized local French monthly returns retrospectively. [Methodology](docs/market_risk_methodology.md) · [Learning curriculum](docs/learning/market_risk.md) · [Measured validation](reports/milestone_3_validation.md)
-
-## Reproduce Milestone 4
-
-The portfolio workflow evaluates constrained allocations, efficient frontiers and trading costs on the existing synthetic market snapshots.
-
-```sh
-uv sync --locked
-uv run --locked fri market-generate --profile development --snapshot data/market-development
-uv run --locked fri --database data/portfolio-development.duckdb portfolio-optimize --snapshot data/market-development --report artifacts/portfolio-development
-```
-
-[Methodology](docs/portfolio_optimization_methodology.md) · [Learning curriculum](docs/learning/portfolio_optimization.md) · [Measured validation](reports/milestone_4_validation.md)
-
-## Reproduce Milestone 5
-
-Generate a dated synthetic macro snapshot, then run the economic forecasts. The linked credit research experiment is generated within the forecast workflow.
-
-```sh
-uv sync --locked
-uv run --locked fri macro-generate --profile small --snapshot data/macro-small
-uv run --locked fri --database data/macro-small.duckdb macro-forecast --snapshot data/macro-small --report artifacts/macro-small --stride 12
-```
-
-Use `macro-acquire` and `macro-government` for direct agency snapshots. Use `stress-test` with existing synthetic credit and market snapshots to produce separate credit, investment and bond sensitivities on shared paths. [Methodology](docs/economic_forecasting_methodology.md) · [Learning curriculum](docs/learning/economic_forecasting.md) · [Validation and commands](reports/milestone_5_validation.md)
-
-## Reproduce Milestone 6
-
-```sh
-uv sync --locked
-uv run --locked fri anomaly-generate --snapshot data/anomaly-small
-uv run --locked fri anomaly-features --snapshot data/anomaly-small --output data/anomaly-features-small
-uv run --locked fri anomaly-train --snapshot data/anomaly-small --features data/anomaly-features-small --output artifacts/anomaly-small --store artifacts/mlops
-```
-
-The workflow logs local experiments and registers eligible portable models. Use the explicit lifecycle commands to approve versions, run label-free scoring and monitor distributions. [Methodology](docs/anomaly_detection_methodology.md) · [Model cards](docs/anomaly_model_cards.md) · [Learning curriculum](docs/learning/anomaly_detection_mlops.md) · [Validation](reports/milestone_6_validation.md)
-
-## Milestone 1 closeout
-
-The combined DuckDB catalog preserved the reproducible synthetic credit portfolio and transaction datasets and loaded two actual public datasets.
-
-- SEC EDGAR Companyfacts returned all 50 configured issuers. The existing US-GAAP/USD scope loaded 100,426 filing facts from 48 issuers. The two IFRS filers contributed company metadata. Filing-date cutoffs, amendments, and eight derived measures were validated. [SEC acquisition](docs/sec_edgar_integration.md)
-- The Kenneth French Data Library supplied 14,940 monthly factor and industry portfolio returns from January 2006 through September 2026. Historical availability is unknown, so these observations support descriptive research. [Public-data validation](reports/public_data_integration_validation.md)
-- The small synthetic workflow passed all 20 quality checks. Its 5,000 loans, 76,379 loan-months, and 25,000 transactions remained unchanged after SEC loading. [Milestone validation](reports/milestone_1_validation.md)
-
-FRED and ALFRED are deferred pending usage authorization. Freddie Mac remains fixture-validated, with actual mortgage acquisition optional for Milestone 2 and subject to authorized access and usage rights. The Alpha Vantage adapter remains in place and live instrument acquisition is deferred until Milestone 4.
+[Project mastery curriculum](docs/learning/project_mastery.md) · [Interview guide](docs/interview_guide.md) · [Portfolio summary](docs/portfolio_summary.md) · [v1.0.0 release notes](docs/releases/v1.0.0.md) · [MIT license](LICENSE)

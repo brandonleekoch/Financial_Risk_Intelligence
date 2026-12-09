@@ -446,7 +446,7 @@ wheels = [
 
 [[package]]
 name = "financial-risk-intelligence"
-version = "0.1.0"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "arch" },
@@ -467,6 +467,7 @@ dependencies = [
 
 [package.optional-dependencies]
 terminal = [
+    { name = "anyio" },
     { name = "fastapi" },
     { name = "uvicorn" },
 ]
@@ -476,9 +477,18 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+public-runtime = [
+    { name = "anyio" },
+    { name = "duckdb" },
+    { name = "fastapi" },
+    { name = "numpy" },
+    { name = "pydantic" },
+    { name = "uvicorn" },
+]
 
 [package.metadata]
 requires-dist = [
+    { name = "anyio", marker = "extra == 'terminal'", specifier = ">=4,<5" },
     { name = "arch", specifier = ">=7,<9" },
     { name = "cvxpy", specifier = ">=1.6,<2" },
     { name = "duckdb", specifier = ">=1.4,<2" },
@@ -502,6 +512,14 @@ provides-extras = ["terminal"]
 dev = [
     { name = "pytest", specifier = ">=8,<10" },
     { name = "ruff", specifier = ">=0.11,<1" },
+]
+public-runtime = [
+    { name = "anyio", specifier = ">=4,<5" },
+    { name = "duckdb", specifier = ">=1.4,<2" },
+    { name = "fastapi", specifier = ">=0.120,<1" },
+    { name = "numpy", specifier = ">=2,<3" },
+    { name = "pydantic", specifier = ">=2,<3" },
+    { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 
 [[package]]

@@ -1,7 +1,7 @@
 [project]
 name = "financial-risk-intelligence"
-version = "0.1.0"
-description = "Local financial research data foundation"
+version = "1.0.0"
+description = "Financial risk research and interactive analytical terminal"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "duckdb>=1.4,<2",
@@ -28,9 +28,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.optional-dependencies]
-terminal = ["fastapi>=0.120,<1", "uvicorn>=0.34,<1"]
+terminal = ["anyio>=4,<5", "fastapi>=0.120,<1", "uvicorn>=0.34,<1"]
 
 [dependency-groups]
+public-runtime = ["anyio>=4,<5", "duckdb>=1.4,<2", "numpy>=2,<3", "pydantic>=2,<3", "fastapi>=0.120,<1", "uvicorn>=0.34,<1"]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
 
 [tool.ruff.lint]
