@@ -1,6 +1,12 @@
 # Deploy the portfolio demonstration
 
-The repository contains a Docker deployment for a single free Render web service. Public deployment remains pending owner review. The runtime verifies the portable bundle at startup and uses one non-root Uvicorn worker. No credentials, database, persistent disk, public MLflow service or paid resource are required.
+The public demonstration is live on Render. The repository configures a single free Docker web service with automatic deployments disabled. The runtime verifies the portable bundle at startup and uses one non-root Uvicorn worker. No credentials, database, persistent disk, public MLflow service or paid resource are required. [Public application](https://financial-risk-intelligence-8eme.onrender.com)
+
+## Public deployment verification
+
+The Milestone 8 merge on `main` is `91a9cf4e36f2f104050dd3e8cc494cc89ee11ec8`. Publication checks confirmed HTTPS and HTTP 200 from the application root and `/ready`, which returned `{"status":"ready"}`. The metadata response listed 53 analytical resources for each of Small, Development and Research. Representative market, credit, portfolio, Treasury, stress and anomaly queries returned data. The portfolio allocation and bond repricing APIs returned estimates. The hosted frontend assets matched the local build from the Milestone 8 source. [Readiness endpoint](https://financial-risk-intelligence-8eme.onrender.com/ready)
+
+Headless Chromium rendered and refreshed all nine routes, switched among all three research profiles, and retained the selected profile during navigation. The portfolio calculator returned an estimate for valid weights and rejected weights that did not total 100%. The bond calculator reported a 7.79% price decline for its default 100-basis-point yield shock.
 
 ## Local container verification
 
@@ -24,12 +30,13 @@ FRI_TERMINAL_PUBLIC=1 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 PATH="/tmp/fri-runti
 
 Build the frontend with `npm --prefix terminal-web ci` and `npm --prefix terminal-web run build` before running outside Docker.
 
-## Owner deployment on Render after merge
+## Owner setup for a new Render service
 
 1. In the workspace that owns your portfolio services, check free instance hours and included build and outbound bandwidth. Keep the existing service intact. If the workspace cannot fit a second service without charges, stop before creating it.
 2. In the Render dashboard choose **New → Blueprint**, connect your existing GitHub repository, and choose `main` and the root `render.yaml`.
 3. Review the preview before applying it. Expect exactly one web service, Docker runtime, Free compute, health check `/ready`, no disk or database, and automatic deployments disabled. If the suggested service name conflicts, use a distinct available name. Confirm the plan is free before applying.
-4. After the first build and health check pass, copy the HTTPS address shown by Render. Verify its `/ready`, the overview, a direct refresh on another page, an analytical API response, and a calculator. Only then add the verified address to the README or release.
-5. For later releases, deploy the reviewed commit manually from the service dashboard. Create the annotated `v1.0.0` tag and GitHub release only after review and merge, using the reviewed merge commit and [release notes](releases/v1.0.0.md).
+4. After the first build and health check pass, use the public verification steps above against the HTTPS address shown by Render.
+
+For later deployments, select the reviewed commit manually in the existing service dashboard. Create the annotated `v1.0.0` tag and GitHub release after the publication documentation merges, using that merge commit and the [release notes](releases/v1.0.0.md).
 
 Render documents a 15-minute inactivity spin-down and a wake-up delay of about a minute. The Free compute plan lists 512 MB and 0.1 CPU. Each workspace shares 750 free instance hours per calendar month, plus its applicable pipeline and bandwidth allowances. The filesystem is ephemeral and free services may be suspended or restricted when allowances are exhausted. Verify current workspace limits and billing settings before deployment. Local timing does not predict hosted cold start or throughput. [Free services](https://render.com/docs/free) · [Docker](https://render.com/docs/docker) · [Web services](https://render.com/docs/web-services) · [Blueprint specification](https://render.com/docs/blueprint-spec) · [Health checks](https://render.com/docs/health-checks)

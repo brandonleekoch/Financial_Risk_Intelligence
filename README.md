@@ -2,7 +2,7 @@
 
 An independently directed, AI-assisted financial research platform and nine-page analytics terminal. It connects reproducible credit, market, portfolio, macroeconomic, stress and anomaly research to an interactive, read-only application.
 
-**Public demo pending review and deployment.** The verified portable bundle runs locally with no credentials or research regeneration.
+**[Open the public demo](https://financial-risk-intelligence-8eme.onrender.com)** on Render. The verified portable bundle runs locally with no credentials or research regeneration.
 
 ![Executive Overview showing synthetic credit exposure, market risk, and out-of-time portfolio wealth](reports/milestone_7_figures/overview.png)
 
