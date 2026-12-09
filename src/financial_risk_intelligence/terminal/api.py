@@ -11,13 +11,16 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import duckdb
+from anyio import to_thread
 from fastapi import FastAPI, HTTPException, Query, Response
-from fastapi.responses import FileResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, JsonValue
 
 from .contracts import OPTIONAL_TABLES, TABLES
 from .prepare import checksum, inside, read
+from .public import PublicHTTP
 
 Profile = Literal["small", "development", "research"]
 Cell = str | int | float | bool | list[str] | None
@@ -117,13 +120,51 @@ def verify(root):
     return manifest
 
 
-def routes(root, frontend):
+def routes(root, frontend, *, public=False):
     @asynccontextmanager
     async def lifespan(app):
-        app.state.bundle = verify(root)
-        yield
+        bundle = verify(root)
+        if public:
+            if bundle.mode != "demo":
+                raise ValueError("Public serving requires a portable demo bundle")
+            if (
+                not (frontend / "index.html").is_file()
+                or not (frontend / "assets").is_dir()
+            ):
+                raise ValueError("Public serving requires a compiled frontend")
+        app.state.bundle = bundle
+        limiter = to_thread.current_default_thread_limiter()
+        previous = limiter.total_tokens
+        if public:
+            limiter.total_tokens = 4
+        try:
+            yield
+        finally:
+            limiter.total_tokens = previous
 
-    app = FastAPI(title="Financial Risk Terminal", version="1.0", lifespan=lifespan)
+    app = FastAPI(
+        title="Financial Risk Terminal",
+        version="1.0.0",
+        lifespan=lifespan,
+        **(
+            {"docs_url": None, "redoc_url": None, "openapi_url": None} if public else {}
+        ),
+    )
+    if public:
+        app.add_middleware(PublicHTTP)
+
+        @app.exception_handler(RequestValidationError)
+        async def invalid_request(request, exc):
+            return JSONResponse(
+                {"detail": "Invalid request parameters"}, status_code=422
+            )
+
+        @app.exception_handler(duckdb.Error)
+        async def failed_query(request, exc):
+            return JSONResponse(
+                {"detail": "Analytical query could not be completed"}, status_code=503
+            )
+
     prefix = "/api/v1"
 
     @app.get("/health", response_model=Health)
@@ -132,6 +173,8 @@ def routes(root, frontend):
 
     @app.get("/ready", response_model=Health)
     def ready():
+        if not hasattr(app.state, "bundle"):
+            raise HTTPException(503, "Bundle verification has not completed")
         return {"status": "ready"}
 
     @app.get(prefix + "/metadata", response_model=Metadata)
@@ -363,4 +406,5 @@ def create_app():
     return routes(
         Path(os.getenv("FRI_TERMINAL_DATA", "terminal-demo")),
         Path(os.getenv("FRI_TERMINAL_WEB", "terminal-web/dist")),
+        public=os.getenv("FRI_TERMINAL_PUBLIC") == "1",
     )
