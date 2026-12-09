@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.0 · Prepared for reviewed release
+## v1.0.0
 
 1. Financial data foundation with deterministic simulations and provenance.
 2. Credit risk with point-in-time PD, loss severity, exposure and expected loss.
@@ -11,4 +11,4 @@
 7. Financial Risk Terminal with nine dashboards and verified prepared artifacts.
 8. Portfolio publication preparation with a hardened minimal runtime, deployment configuration, final validation and professional documentation.
 
-[Release notes](docs/releases/v1.0.0.md)
+The public demonstration is live on Render. [Public application](https://financial-risk-intelligence-8eme.onrender.com) · [Release notes](docs/releases/v1.0.0.md)
