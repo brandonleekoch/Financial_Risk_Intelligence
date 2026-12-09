@@ -2,6 +2,19 @@
 
 A local Python, Parquet and DuckDB research project for quantitative financial risk. Milestone 1 builds an offline credit and transaction simulation, a validated analytical warehouse, and separate adapters for official public sources. The project is educational and supports reproducible research.
 
+## Run the Financial Risk Terminal
+
+Install Python 3.12, uv and Node.js 22.12 or newer. From the repository root:
+
+```sh
+uv sync --locked --extra terminal
+npm --prefix terminal-web ci
+npm --prefix terminal-web run build
+uv run --locked --extra terminal uvicorn financial_risk_intelligence.terminal.api:create_app --factory --host 127.0.0.1 --port 3000
+```
+
+Open `http://127.0.0.1:3000/overview` to explore nine dashboards across Small, Development and Research. The committed bundle contains measured synthetic research projections and separately labeled descriptive Treasury statistics. [Terminal guide](docs/financial_risk_terminal.md) · [Validation and screenshots](reports/milestone_7_validation.md) · [Learning curriculum](docs/learning/financial_risk_terminal.md)
+
 ## Reproduce Milestone 1
 
 Install [uv](https://docs.astral.sh/uv/) and Python 3.12, then run from the checkout.

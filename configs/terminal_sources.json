@@ -1,0 +1,71 @@
+{
+  "small": {
+    "credit": "artifacts/verified-small",
+    "market": "artifacts/m3-verified-small",
+    "portfolio": "artifacts/m4-verified-small",
+    "economic": "artifacts/m5-verified-forecast-small",
+    "stress": "artifacts/m5-verified-stress-small",
+    "anomaly": "artifacts/m6-verified-small",
+    "scoring": "artifacts/m6-verified-score-small",
+    "snapshots": {
+      "credit": "data/m6-legacy-small",
+      "market": "data/m3-small",
+      "portfolio": "data/m3-small",
+      "economic": "data/m5-small",
+      "stress": "data/m5-small",
+      "anomaly": "data/m6-enhanced-small",
+      "scoring": "data/m6-enhanced-small",
+      "stress_credit": "data/m6-legacy-small",
+      "stress_market": "data/m3-small"
+    },
+    "lifecycle": "artifacts/m6-verified-lifecycle",
+    "drift": "artifacts/m6-verified-drift",
+    "replay": [
+      "artifacts/m6-verified-score-dev",
+      "artifacts/m6-verified-score-dev-repeat"
+    ],
+    "treasury": "data/m5-government-treasury"
+  },
+  "development": {
+    "credit": "artifacts/verified-development",
+    "market": "artifacts/m3-verified-development",
+    "portfolio": "artifacts/m4-verified-development",
+    "economic": "artifacts/m5-verified-forecast-development",
+    "stress": "artifacts/m5-verified-stress-development",
+    "anomaly": "artifacts/m6-verified-development",
+    "scoring": "artifacts/m7-score-development",
+    "snapshots": {
+      "credit": "data/development",
+      "market": "data/m3-development",
+      "portfolio": "data/m3-development",
+      "economic": "data/m5-development",
+      "stress": "data/m5-development",
+      "anomaly": "data/m6-enhanced-development",
+      "scoring": "data/m6-enhanced-development",
+      "stress_credit": "data/development",
+      "stress_market": "data/m3-development"
+    },
+    "treasury": "data/m5-government-treasury"
+  },
+  "research": {
+    "credit": "artifacts/verified-research",
+    "market": "artifacts/m3-verified-research",
+    "portfolio": "artifacts/m4-verified-research",
+    "economic": "artifacts/m5-verified-forecast-research",
+    "stress": "artifacts/m5-verified-stress-research",
+    "anomaly": "artifacts/m6-verified-research",
+    "scoring": "artifacts/m6-verified-score-research",
+    "snapshots": {
+      "credit": "data/m6-legacy-research",
+      "market": "data/m3-research",
+      "portfolio": "data/m3-research",
+      "economic": "data/m5-research",
+      "stress": "data/m5-research",
+      "anomaly": "data/m6-replay-research",
+      "scoring": "data/m6-replay-research",
+      "stress_credit": "data/m6-legacy-research",
+      "stress_market": "data/m3-research"
+    },
+    "treasury": "data/m5-government-treasury"
+  }
+}

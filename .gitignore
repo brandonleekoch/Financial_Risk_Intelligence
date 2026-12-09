@@ -234,3 +234,11 @@ __marimo__/
 
 # Public example with empty credential slots
 !.env.example
+
+# Terminal frontend and local browser artifacts
+/terminal-web/node_modules/
+/terminal-web/test-results/
+/terminal-web/playwright-report/
+!/terminal-demo/
+!/terminal-demo/*/
+!/terminal-demo/*/*.parquet

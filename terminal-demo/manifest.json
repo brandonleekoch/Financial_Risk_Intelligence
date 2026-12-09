@@ -1,0 +1,4355 @@
+{
+  "version": 1,
+  "mode": "demo",
+  "profiles": {
+    "small": {
+      "sources": {
+        "credit": {
+          "classification": "synthetic",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "b6f2d969ead1a7b982931240df644da1ec8c7f6387280177ab1a992bdcc80aaf",
+          "model_version": "credit-1",
+          "code_sha": "3d41d3d34f57a7476ac4bc99570feacedd75be32",
+          "snapshot": {
+            "config": {
+              "borrowers": 2000,
+              "loans": 5000,
+              "months": 36,
+              "transactions": 25000,
+              "seed": 127,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2018-01-01"
+          },
+          "scope": {
+            "boundaries_exclusive": [
+              "2016-02-01",
+              "2016-12-01",
+              "2018-01-01"
+            ],
+            "horizon_months": 6,
+            "currency": "USD",
+            "counts": {
+              "credit_truth": 76379,
+              "dim_borrower": 2000,
+              "dim_loan": 5000,
+              "fact_financial_transaction": 25000,
+              "fact_loan_performance": 76379,
+              "transaction_truth": 25000
+            }
+          }
+        },
+        "market": {
+          "classification": "synthetic_market",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "54450e2df106b4697e28923475f582c4679d904d0cd1e209a621a577270cef6f",
+          "model_version": "market-risk-1",
+          "code_sha": "d7ded5b11478ea3cfe0b191180e67e1d902a065d",
+          "snapshot": {
+            "config": {
+              "days": 1260,
+              "assets": 4,
+              "scenario": "normal",
+              "seed": 127
+            },
+            "frequency": "B",
+            "calendar": "Monday\u2013Friday, no holiday exclusions"
+          },
+          "scope": {
+            "split": {
+              "first": "2000-01-03",
+              "validation_start": "2002-08-29",
+              "test_start": "2003-08-18",
+              "last": "2004-10-29",
+              "train_n": 693,
+              "validation_n": 252,
+              "test_n": 315
+            },
+            "horizon_trading_days": 1,
+            "currency": "USD",
+            "frequency": "B",
+            "portfolio_notional_usd": 1000000
+          }
+        },
+        "portfolio": {
+          "classification": "synthetic_market",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "54450e2df106b4697e28923475f582c4679d904d0cd1e209a621a577270cef6f",
+          "model_version": "portfolio-1",
+          "code_sha": "1c11d018502f10c05e12d9ca90b54ee121b45a6b",
+          "snapshot": {
+            "config": {
+              "days": 1260,
+              "assets": 4,
+              "scenario": "normal",
+              "seed": 127
+            },
+            "frequency": "B",
+            "calendar": "Monday\u2013Friday, no holiday exclusions"
+          },
+          "scope": {
+            "split": {
+              "first": "2000-01-03",
+              "validation_start": "2002-08-29",
+              "test_start": "2003-08-18",
+              "last": "2004-10-29",
+              "train_days": 693,
+              "validation_days": 252,
+              "test_days": 315
+            },
+            "currency": "USD",
+            "frequency": "synthetic weekdays",
+            "return_units": "decimal daily arithmetic"
+          }
+        },
+        "economic": {
+          "classification": "synthetic_strict_release_aware",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "b50c4ca62add25de64027d7785ed0488823a4a97cf67c7a680722b8fe532662c",
+          "model_version": "economic-risk-1",
+          "code_sha": "4b0e2f52bad23338d24ac97ba588cde20225e04f",
+          "snapshot": {
+            "config": {
+              "months": 420,
+              "seed": 127,
+              "version": "macro-1"
+            }
+          },
+          "scope": {}
+        },
+        "stress": {
+          "classification": "synthetic_hypothetical_sensitivity",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "b50c4ca62add25de64027d7785ed0488823a4a97cf67c7a680722b8fe532662c",
+          "model_version": "economic-risk-1",
+          "code_sha": "4b0e2f52bad23338d24ac97ba588cde20225e04f",
+          "snapshot": {
+            "config": {
+              "months": 420,
+              "seed": 127,
+              "version": "macro-1"
+            },
+            "credit": {
+              "config": {
+                "borrowers": 2000,
+                "loans": 5000,
+                "months": 36,
+                "transactions": 25000,
+                "seed": 127,
+                "batch_size": 2000
+              },
+              "panel_end_exclusive": "2018-01-01",
+              "fingerprint": "b6f2d969ead1a7b982931240df644da1ec8c7f6387280177ab1a992bdcc80aaf"
+            },
+            "market": {
+              "config": {
+                "days": 1260,
+                "assets": 4,
+                "scenario": "normal",
+                "seed": 127
+              },
+              "frequency": "B",
+              "calendar": "Monday\u2013Friday, no holiday exclusions",
+              "fingerprint": "54450e2df106b4697e28923475f582c4679d904d0cd1e209a621a577270cef6f"
+            }
+          },
+          "scope": {
+            "macro_origin": "1999-12-31",
+            "horizon_months": 12,
+            "credit_cutoff": "2017-12-01",
+            "market_history_through": "2004-10-29",
+            "investment_notional_usd": 1000000
+          }
+        },
+        "anomaly": {
+          "classification": "synthetic_anomaly",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "86d0a3815821be40f2ecd29ead672b4daba5bdc9167e910f148420c0b046437d",
+          "model_version": "transaction-post-event-1",
+          "code_sha": "5d7bab6975146683a55deb2b1be18863a82ba5f0",
+          "snapshot": {
+            "config": {
+              "borrowers": 2000,
+              "transactions": 25000,
+              "months": 36,
+              "seed": 127,
+              "prevalence": 0.01,
+              "severity": 1.0,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2018-01-01"
+          },
+          "scope": {
+            "bounds": {
+              "start": "2015-01-01 00:00:00",
+              "validation": "2016-08-25 00:00:00",
+              "test": "2017-04-12 00:00:00",
+              "end": "2018-01-01 00:00:01"
+            },
+            "datasets": {
+              "source": "synthetic_anomaly",
+              "population": {
+                "test": 8018,
+                "train": 11287,
+                "validation": 5695
+              },
+              "sample_sizes": {
+                "train": 11287,
+                "validation": 5695,
+                "test": 8018
+              },
+              "sample_positives": {
+                "train": 110,
+                "validation": 52,
+                "test": 88
+              }
+            },
+            "feature_fingerprint": "12c3c0d65d5e041edf545415182d35e8043c3e4188570f99a58d05aa6a4d018f"
+          }
+        },
+        "scoring": {
+          "classification": "synthetic_anomaly",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "86d0a3815821be40f2ecd29ead672b4daba5bdc9167e910f148420c0b046437d",
+          "model_version": "transaction-post-event-1",
+          "code_sha": null,
+          "snapshot": {
+            "config": {
+              "borrowers": 2000,
+              "transactions": 25000,
+              "months": 36,
+              "seed": 127,
+              "prevalence": 0.01,
+              "severity": 1.0,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2018-01-01"
+          },
+          "scope": {
+            "rows": 25000,
+            "alert_rows": 190,
+            "rows_per_second": 20215.46131931244,
+            "prediction_hash": "c1a3a373777597d0023fd8237472fb8f92b5f745f0f473957d8756328de7d1b6",
+            "model_sha256": "3bbb14b32abc34eec19e5f55ee6172e45bcae7d6112811133e869e94be26c150",
+            "feature_fingerprint": "12c3c0d65d5e041edf545415182d35e8043c3e4188570f99a58d05aa6a4d018f"
+          }
+        },
+        "treasury": {
+          "classification": "government_latest_snapshot",
+          "publication": "U.S. Department of the Treasury published par yield statistics",
+          "fingerprint": "4dd068e4ca2bfee106d948621c92dcbf16123e6db4d7a157b0f33adafb692fe2",
+          "model_version": "descriptive snapshot",
+          "code_sha": null,
+          "snapshot": {
+            "config": {
+              "start": 2022,
+              "end": 2025
+            }
+          },
+          "scope": {
+            "frequency": "daily",
+            "native_unit": "percent_yield",
+            "historical_availability": "unknown",
+            "publisher": "U.S. Department of the Treasury",
+            "urls": [
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page=&_format=csv"
+            ],
+            "retrieval_dates": [
+              "2026-12-07T03:57:30.469598+00:00",
+              "2026-12-07T03:57:30.841314+00:00",
+              "2026-12-07T03:57:31.333470+00:00",
+              "2026-12-07T03:57:31.666586+00:00"
+            ]
+          }
+        }
+      },
+      "tables": {
+        "credit_migration": {
+          "columns": {
+            "from_state": "VARCHAR",
+            "to_state": "VARCHAR",
+            "transitions": "BIGINT",
+            "product": "VARCHAR",
+            "vintage": "VARCHAR",
+            "probability": "DOUBLE",
+            "constructed": "BOOLEAN"
+          },
+          "rows": 392,
+          "sha256": "5447adc53df5918c33739b7346aae0251d86ef504a1be9b81906e6c7a3476757",
+          "source_sha256": "38f36b1cf8abce0d691a1ec7bc1f582a1f9d8bdaffa1c8b1af5e78cd0499889c",
+          "source_file": "migration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "market_tail": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "model": "VARCHAR",
+            "confidence": "DOUBLE",
+            "loss": "DOUBLE",
+            "var": "DOUBLE",
+            "es": "DOUBLE",
+            "exception": "BOOLEAN",
+            "forecast_origin": "TIMESTAMP"
+          },
+          "rows": 20790,
+          "sha256": "8f4e4f331b05e275dabf605e4437f3e4716e918dfe848b39d23186e43a612d19",
+          "source_sha256": "5c3215542f044fbad71933a97e799328d5116cbf64c2a207b59a987876d9618d",
+          "source_file": "tail_forecasts.parquet",
+          "first": "2003-08-18 00:00:00",
+          "last": "2004-10-29 00:00:00",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_backtest": {
+          "columns": {
+            "portfolio": "VARCHAR",
+            "model": "VARCHAR",
+            "confidence": "DOUBLE",
+            "n": "BIGINT",
+            "exceptions": "BIGINT",
+            "expected_exceptions": "DOUBLE",
+            "exception_rate": "DOUBLE",
+            "mean_var": "DOUBLE",
+            "mean_es": "DOUBLE",
+            "kupiec_p": "DOUBLE",
+            "conditional_p": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "5c7043241b6203e5ba6d6d7932113c25a2c7dcbc91723318f32f935d2e8112f5",
+          "source_sha256": "7a195d695386a4a9dac13fda39de999b1df4f374dad0aa7003eb203fa7be335e",
+          "source_file": "tail_comparison.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_returns": {
+          "columns": {
+            "date": "VARCHAR",
+            "asset": "VARCHAR",
+            "return_decimal": "DOUBLE"
+          },
+          "rows": 5040,
+          "sha256": "81a7e375489aa1d61281dd3cf6754fadb6394ca8fd5cc8997d40194e77fa25d6",
+          "source_sha256": "bbb79a2f4dd4c7c32bbcff72fccf2cbdc1a14d642ade005c3093005faaad10fa",
+          "source_file": "returns.parquet",
+          "first": "2000-01-03 00:00:00",
+          "last": "2004-10-29 00:00:00",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_history": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "return": "DOUBLE",
+            "wealth": "DOUBLE",
+            "drawdown": "DOUBLE",
+            "rolling_volatility_annual": "DOUBLE"
+          },
+          "rows": 3780,
+          "sha256": "038380332d43f428b41b3fdd29d5fcffbf5d7cd25a1a548bfcffc874e2e63144",
+          "source_sha256": "729fc2a0e8159de93f0e5e0c2fbc7b1a52ab288fe7272cfc3826d18abdc34ce7",
+          "source_file": "portfolio_history.csv",
+          "first": "2000-01-03",
+          "last": "2004-10-29",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_volatility": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "constant": "DOUBLE",
+            "rolling": "DOUBLE",
+            "ewma": "DOUBLE",
+            "arch": "DOUBLE",
+            "garch": "DOUBLE",
+            "garch_t": "DOUBLE",
+            "gjr_t": "DOUBLE",
+            "forecast_origin": "DATE"
+          },
+          "rows": 945,
+          "sha256": "80a6bc167230da338942a191d3c9bf7f344fc106694e38c3820399642f9b3852",
+          "source_sha256": "cd0e1aad4d32a3474f60c9aba88d4d8b4e82adfedb0e156afdf715b4161b669d",
+          "source_file": "volatility_forecasts.csv",
+          "first": "2003-08-18",
+          "last": "2004-10-29",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_factors": {
+          "columns": {
+            "asset": "VARCHAR",
+            "model": "VARCHAR",
+            "term": "VARCHAR",
+            "estimate": "DOUBLE",
+            "ci_low": "DOUBLE",
+            "ci_high": "DOUBLE",
+            "adjusted_r2": "DOUBLE",
+            "n": "BIGINT"
+          },
+          "rows": 76,
+          "sha256": "4f329f76ff3717af9639f3ba1d6f7deafde6d07f97b292aaad8e274b1b7deecd",
+          "source_sha256": "7aacb054fec537ca2b903d834b61e6f67a2ea655a68792f6f5d1e38c71c55944",
+          "source_file": "factor_coefficients.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_risk_share": {
+          "columns": {
+            "asset": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "method": "VARCHAR",
+            "weights": "DOUBLE",
+            "component": "DOUBLE",
+            "risk_share": "DOUBLE"
+          },
+          "rows": 36,
+          "sha256": "9705a5d11f304e4609fb47754e48a0208a12520f5cfdf21531930e89ac6afd70",
+          "source_sha256": "aa65a97cce2f8604bbd96b35518a336b0d93c0c6f8f4792ee3765fb185364855",
+          "source_file": "risk_attribution.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_matrix": {
+          "columns": {
+            "forecast_date": "VARCHAR",
+            "asset": "VARCHAR",
+            "other": "VARCHAR",
+            "covariance": "DOUBLE",
+            "correlation": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "8f80930280fbae9e55e25132c28a2be86695da5865ff6f7cca1f962728f42fee",
+          "source_sha256": "5dc6536dfa28e671f68bf0d259f52bd04cfe1f8f609870cd47c5809f67041d23",
+          "source_file": "rolling_matrices.csv",
+          "first": "2004-10-01",
+          "last": "2004-10-01",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "portfolio_performance": {
+          "columns": {
+            "strategy": "VARCHAR",
+            "days": "BIGINT",
+            "initial_capital": "DOUBLE",
+            "ending_value": "DOUBLE",
+            "net_return": "DOUBLE",
+            "annualized_return": "DOUBLE",
+            "annualized_volatility": "DOUBLE",
+            "sharpe": "DOUBLE",
+            "max_drawdown": "DOUBLE",
+            "var_95": "DOUBLE",
+            "es_95": "DOUBLE",
+            "trading_cost": "DOUBLE",
+            "annualized_one_way_turnover": "DOUBLE",
+            "tracking_error": "DOUBLE",
+            "information_ratio": "DOUBLE",
+            "relative_wealth": "DOUBLE"
+          },
+          "rows": 12,
+          "sha256": "ee92761a4212641c83f06430b6a3732f9339d7ad037a9a80c31fc43b201452ec",
+          "source_sha256": "8b311f8ede9de25a7ce6b7c8e777478d51400b7a503ea4b03ec359c19534de19",
+          "source_file": "performance.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_history": {
+          "columns": {
+            "date": "VARCHAR",
+            "strategy": "VARCHAR",
+            "value": "DOUBLE",
+            "net_return": "DOUBLE",
+            "drawdown": "DOUBLE",
+            "cost_usd": "DOUBLE",
+            "gross_traded_usd": "DOUBLE"
+          },
+          "rows": 3780,
+          "sha256": "9557e32eb22ea91301b33e557feffc49e8d7ea02aea11bc3cd750fe8bb39430f",
+          "source_sha256": "9844356b7653ddcef091c43395b9bad3409e9b8f8c516b7a4014fe4e56f9bead",
+          "source_file": "daily_portfolios.parquet",
+          "first": "2003-08-18 00:00:00",
+          "last": "2004-10-29 00:00:00",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_frontier": {
+          "columns": {
+            "name": "VARCHAR",
+            "target_return": "DOUBLE",
+            "estimated_return": "DOUBLE",
+            "estimated_volatility": "DOUBLE",
+            "estimated_sharpe": "DOUBLE",
+            "status": "VARCHAR",
+            "solver": "VARCHAR",
+            "max_residual": "DOUBLE"
+          },
+          "rows": 18,
+          "sha256": "34528587d66a16a84bd2da7b9921521b9170150ab10b7dd97d717e3b99f09e95",
+          "source_sha256": "77fe47a2fcd845a49111ff7604f70cb721f7381d9883245dcd8de31780fba3bb",
+          "source_file": "efficient_frontier.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_frontier_weights": {
+          "columns": {
+            "name": "VARCHAR",
+            "asset": "VARCHAR",
+            "weight": "DOUBLE"
+          },
+          "rows": 72,
+          "sha256": "9c906a3ab826474d387667bb41d4de9da198a419c80e5c7171df6e3ec0f4b128",
+          "source_sha256": "b44e6f63349867ddeb5456de1594a9c7ca5c6f284bee387668ad0bf5ede18f57",
+          "source_file": "frontier_weights.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_allocations": {
+          "columns": {
+            "date": "VARCHAR",
+            "strategy": "VARCHAR",
+            "asset": "VARCHAR",
+            "target_weight": "DOUBLE",
+            "executed_weight": "DOUBLE",
+            "mean": "DOUBLE",
+            "risk_share": "DOUBLE",
+            "factor_Mkt-RF": "DOUBLE"
+          },
+          "rows": 664,
+          "sha256": "8da460e07f63f8e17ff2da6d5ee6f420f789f232a6147b04829e5785da2b4af8",
+          "source_sha256": "54fdd34a3eaafebd29fe7d862d12598ccd9e37b78f62cb39d607d3c66d0cdaa8",
+          "source_file": "target_allocations.csv",
+          "first": "2003-08-18",
+          "last": "2004-10-01",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_covariance": {
+          "columns": {
+            "date": "VARCHAR",
+            "asset": "VARCHAR",
+            "other": "VARCHAR",
+            "covariance": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "0ff4f3bc8b54afc1e4c2f17e63483da06a5e4406943e41d3997d9101dc8e3d3b",
+          "source_sha256": "2afee97a5db3c172fa07514ebcb28e02eaddf12b49dbd008c84e9198e012a2cc",
+          "source_file": "covariance_history.csv",
+          "first": "2003-08-18",
+          "last": "2003-08-18",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_costs": {
+          "columns": {
+            "variant": "VARCHAR",
+            "strategy": "VARCHAR",
+            "cost_bps": "DOUBLE",
+            "net_return": "DOUBLE",
+            "annualized_volatility": "DOUBLE",
+            "trading_cost": "DOUBLE",
+            "annualized_one_way_turnover": "DOUBLE"
+          },
+          "rows": 22,
+          "sha256": "7270464391706b64a254b842092b6d1fcf81a479419b4312ef2943dbe34ffa06",
+          "source_sha256": "96245a56587d336230f1822d64f2c640e19211b18e885c6638ab89eae63cdbc6",
+          "source_file": "robustness.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "economic_history": {
+          "columns": {
+            "series": "VARCHAR",
+            "observation": "VARCHAR",
+            "value": "DOUBLE",
+            "available_on": "TIMESTAMP",
+            "vintage": "TIMESTAMP"
+          },
+          "rows": 6440,
+          "sha256": "8a64926fdce77854b8d83daabd5d0f815113219877df391bed10d94e9d92fd7d",
+          "source_sha256": "78895f0f4ecb220f17bf6f334a30ca409698ee01b2788b20245210b61c2060ff",
+          "source_file": "observations.parquet",
+          "first": "1965-01-31 00:00:00",
+          "last": "1999-12-31 00:00:00",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "treasury_actual": {
+          "columns": {
+            "series": "VARCHAR",
+            "observation": "VARCHAR",
+            "value": "DOUBLE"
+          },
+          "rows": 7984,
+          "sha256": "99b097777e894998b3f86685c30394d9d5a63dd2782a186741fc82a65cd0bae8",
+          "source_sha256": "f89e28910ae60eb092f46293a35edcc37b4941bbffc316132cd2947854019075",
+          "source_file": "observations.parquet",
+          "first": "2022-01-03 00:00:00",
+          "last": "2025-12-31 00:00:00",
+          "domain": "treasury",
+          "sampling": "All projected rows"
+        },
+        "economic_forecasts": {
+          "columns": {
+            "origin": "TIMESTAMP",
+            "target_date": "VARCHAR",
+            "predictor_through": "TIMESTAMP",
+            "horizon": "BIGINT",
+            "series": "VARCHAR",
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "mean": "DOUBLE",
+            "lower90": "DOUBLE",
+            "upper90": "DOUBLE",
+            "first_release": "DOUBLE",
+            "final_revision": "DOUBLE",
+            "status": "VARCHAR"
+          },
+          "rows": 2262,
+          "sha256": "5ed3c1c945061875ff1d9a12617e555944b1b8c75d2090ab9d8a7dce9b3ead16",
+          "source_sha256": "c51407d5b666260a1235565c912d337a19f6a26ec298d0e42c5457f9d0d55982",
+          "source_file": "monthly_forecasts.parquet",
+          "first": "1985-05-31 00:00:00",
+          "last": "1999-10-31 00:00:00",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_errors": {
+          "columns": {
+            "series": "VARCHAR",
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "horizon": "BIGINT",
+            "target_release": "VARCHAR",
+            "forecasts": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "mase": "DOUBLE",
+            "coverage90": "DOUBLE",
+            "availability": "DOUBLE",
+            "selected_on_validation": "BOOLEAN"
+          },
+          "rows": 624,
+          "sha256": "d129ff9560941a2862eb079fdfbcddfb4cb01767e7d7497d7765e8696b7bf26d",
+          "source_sha256": "8a507105dfdccc2cd33c7c03f28b545637d29656cdb7e30b07e534f84702185e",
+          "source_file": "forecast_comparison.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_yields": {
+          "columns": {
+            "observation": "VARCHAR",
+            "3m": "DOUBLE",
+            "2y": "DOUBLE",
+            "10y": "DOUBLE",
+            "10y_2y_bp": "DOUBLE",
+            "10y_3m_bp": "DOUBLE",
+            "10y_2y_bp_inversion_streak": "BIGINT"
+          },
+          "rows": 420,
+          "sha256": "7aa09a1c4de50614f9af2c5c456d422b6d213116f8b7fedde03f3f0dd42bbd93",
+          "source_sha256": "c29474eab601b3558229aee08159417ea1c543f0cec919889a3dd74f70ccd9ac",
+          "source_file": "synthetic_yield_curves.csv",
+          "first": "1965-01-31",
+          "last": "1999-12-31",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_recession": {
+          "columns": {
+            "origin": "VARCHAR",
+            "outcome": "BIGINT",
+            "probability": "DOUBLE",
+            "alarm": "BOOLEAN",
+            "model": "VARCHAR",
+            "horizon": "BIGINT"
+          },
+          "rows": 1008,
+          "sha256": "1a495769b3d7abccd68b2256713431707edafd6218d2ddda937ebf52f4dbf9c0",
+          "source_sha256": "dca1b73f8f3f5755dda0f1891d592e4b062560b5410914add30ddc03f84d60b1",
+          "source_file": "recession_probabilities.csv",
+          "first": "1992-04-30",
+          "last": "1999-07-31",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_recession_metrics": {
+          "columns": {
+            "model": "VARCHAR",
+            "horizon": "BIGINT",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "prevalence": "DOUBLE",
+            "roc_auc": "VARCHAR",
+            "average_precision": "VARCHAR",
+            "brier": "DOUBLE",
+            "false_alarm_months": "BIGINT",
+            "status": "VARCHAR"
+          },
+          "rows": 12,
+          "sha256": "939fc1c7da99247a294b5cc3bee3243d47e379401a00879299021d83b47351fb",
+          "source_sha256": "1c0e1399e200ebf41958b1561f3798082f9cfb055326d1e7c34c112bbb53d5c8",
+          "source_file": "recession_metrics.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_bonds": {
+          "columns": {
+            "shock_bp": "BIGINT",
+            "yield": "DOUBLE",
+            "price": "DOUBLE",
+            "modified": "DOUBLE",
+            "convexity": "DOUBLE",
+            "dv01": "DOUBLE",
+            "repriced": "DOUBLE",
+            "exact_change": "DOUBLE",
+            "approximate_change": "DOUBLE"
+          },
+          "rows": 3,
+          "sha256": "b73ae259cd7f70940e7441e46a717493a5874169b47cf07414ded603ddbfd11c",
+          "source_sha256": "3ea588de9450161d35b481e1441c6077bcc606b9abfb72652fef41be038a869b",
+          "source_file": "bond_repricing.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "stress_paths": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "date": "VARCHAR",
+            "variable": "VARCHAR",
+            "central": "DOUBLE",
+            "p05": "DOUBLE",
+            "p50": "DOUBLE",
+            "p95": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 432,
+          "sha256": "ec55f37e927f0dd64a22674c1a0edeb6b83db269f97b982904f7942d5f5c56a8",
+          "source_sha256": "94bf693465912a614d39441c971df1246c67444ae41099429fa6e1d5e7d41c77",
+          "source_file": "scenario_paths.csv",
+          "first": "2000-01-31",
+          "last": "2000-12-31",
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_credit": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "product": "VARCHAR",
+            "loans": "DOUBLE",
+            "exposure_usd": "DOUBLE",
+            "mean_pd": "DOUBLE",
+            "ead_weighted_lgd": "DOUBLE",
+            "conditional_ead_usd": "DOUBLE",
+            "expected_defaults": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "incremental_ecl_usd": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 36,
+          "sha256": "5032957317ee7d150bffbb2b73c0193c34d230b1158ec20cdf55f35063ce3a3c",
+          "source_sha256": "2a574a5ab6f91013bb11136b2b5f1d9e49fa0c5831c37cdab7625eee420be6f0",
+          "source_file": "credit_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_investment": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "strategy": "VARCHAR",
+            "notional_usd": "BIGINT",
+            "scenario_loss_usd": "DOUBLE",
+            "incremental_scenario_loss_usd": "DOUBLE",
+            "horizon_mc_var95_usd": "DOUBLE",
+            "horizon_mc_es95_usd": "DOUBLE",
+            "monthly_volatility_mean": "DOUBLE",
+            "path_drawdown": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 42,
+          "sha256": "02c05eebb5f61d0cadd6f5647e6cb173f7330f2661173dbe553fb4f809f2ff18",
+          "source_sha256": "ce9b1933fc73e59a524e0812c87134155f3995f3791858e74e720048d507c0c7",
+          "source_file": "market_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_bonds": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "repricing_yield_shock_bp": "DOUBLE",
+            "base_price": "DOUBLE",
+            "repriced_price": "DOUBLE",
+            "dollar_loss_per_1000_face": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 6,
+          "sha256": "31779f9e7c4be7939011ff41d542297787294ece8b95ce1936a52e5513ff3cef",
+          "source_sha256": "91940aaf263cc3c87044a6f51b4d8497deb90d5ab8e1070409f8a363922a7225",
+          "source_file": "bond_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_sensitivity": {
+          "columns": {
+            "variation": "VARCHAR",
+            "credit_ecl_usd": "DOUBLE",
+            "investment_mc_es95_usd": "DOUBLE",
+            "investment_path_loss_usd": "DOUBLE"
+          },
+          "rows": 8,
+          "sha256": "b6d494fd3364637a67caa9ee178ecf896ae5955e9b85cfcf5885d97ff6331a2b",
+          "source_sha256": "9b61e34806e9144aacb05e983cbad4eb5b52248a7f3f47c93d2bea9224d3d739",
+          "source_file": "stress_sensitivity.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "anomaly_metrics": {
+          "columns": {
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "n": "BIGINT",
+            "positives": "BIGINT",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE",
+            "alerts_per_1000": "DOUBLE",
+            "tn": "BIGINT",
+            "fp": "BIGINT",
+            "fn": "BIGINT",
+            "tp": "BIGINT",
+            "brier": "DOUBLE"
+          },
+          "rows": 47,
+          "sha256": "597e045e14484f1fd22732589c52b9a12f521c9877b0e9ca941f8b2b3576889d",
+          "source_sha256": "c3d497cfb1fa04c4ecf4399b24c70070929a5098389373e3e173903fdbdd175e",
+          "source_file": "metrics.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_curves": {
+          "columns": {
+            "model": "VARCHAR",
+            "kind": "VARCHAR",
+            "x": "DOUBLE",
+            "y": "DOUBLE",
+            "n": "VARCHAR"
+          },
+          "rows": 5315,
+          "sha256": "90a22f1bdb22d019d2743911bfcd4f36f7712b646c9e244ab1c23765451a3383",
+          "source_sha256": "51f906d314b47d4467ff2877d9252834f000a2f4fa4a5e2ba619e1ec77ce0840",
+          "source_file": "roc_pr_calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "anomaly_families": {
+          "columns": {
+            "model": "VARCHAR",
+            "kind": "VARCHAR",
+            "label": "VARCHAR",
+            "n": "BIGINT",
+            "alerted": "BIGINT",
+            "alert_rate": "DOUBLE"
+          },
+          "rows": 160,
+          "sha256": "be1e1c31f8b4eb8f9c7d123a78e2247104b9da5c7335cc39a35f2be9e2ecf92b",
+          "source_sha256": "a8a3b668c21c4d57ab7c1142f57dd7b2da9054ce9909719ee52ea2a1f0b4cad4",
+          "source_file": "family_detection.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_unseen": {
+          "columns": {
+            "model": "VARCHAR",
+            "family": "VARCHAR",
+            "excluded_from_supervised_training": "BOOLEAN",
+            "positives": "BIGINT",
+            "average_precision": "DOUBLE",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "19e6328ed5da9c1df9f070f51eb21d37541a0cc315aa682b8e89aba074dbfc8e",
+          "source_sha256": "a0425054a7f673c13a236053b27c5d8a9d9fbab7a7af82a4dc9c997572cafb82",
+          "source_file": "unseen_family.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_capacity": {
+          "columns": {
+            "window": "VARCHAR",
+            "setting_type": "VARCHAR",
+            "setting": "DOUBLE",
+            "alerts": "BIGINT",
+            "detected": "BIGINT",
+            "missed": "BIGINT",
+            "false_alerts": "BIGINT",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE",
+            "lift": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 224,
+          "sha256": "2cf4fa2527cab91b078f6d240bffb37605429478618e0f39755c93ef0d2e31c7",
+          "source_sha256": "a30b989409aefe8255b036a7d547cc453f086fbef0d9320c70d8ef9800beed43",
+          "source_file": "review_capacity.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_distribution": {
+          "columns": {
+            "model": "VARCHAR",
+            "class": "VARCHAR",
+            "quantile": "DOUBLE",
+            "score": "DOUBLE"
+          },
+          "rows": 256,
+          "sha256": "65cfa377f9642099eb6147f632bf27ea110cf63121a34534463aef04265c9ea1",
+          "source_sha256": "c6bc71f63333643303adc7668d9c9ec01725ef7d2ba2172c4caf73a65ae1d1d9",
+          "source_file": "score_distributions.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_alerts": {
+          "columns": {
+            "transaction_id": "BIGINT",
+            "event_timestamp": "VARCHAR",
+            "amount_usd": "DOUBLE",
+            "model_name": "VARCHAR",
+            "model_version": "VARCHAR",
+            "raw_anomaly_score": "DOUBLE",
+            "threshold": "DOUBLE",
+            "alert_rank": "BIGINT",
+            "reason_codes": "VARCHAR"
+          },
+          "rows": 190,
+          "sha256": "00e5fc53523a0cf96428d1418d3bbd39867307081442a294dbd35279f23b15d0",
+          "source_sha256": "99f39a5d26a97ceccef7e73418f334d785f96394de3510ae84fe04281b168db5",
+          "source_file": "alerts.parquet",
+          "first": "2015-01-01 10:48:46",
+          "last": "2017-12-18 10:02:16",
+          "domain": "scoring",
+          "sampling": "First 1000 ranked alerts"
+        },
+        "ops_runs": {
+          "columns": {
+            "model": "VARCHAR",
+            "status": "VARCHAR",
+            "run_id": "VARCHAR",
+            "fit_rows": "BIGINT",
+            "fit_seconds": "DOUBLE",
+            "score_seconds": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "2d78a924672e4fe7ec8a304c17f200e4598e2c8396bb529d069260f5ead24308",
+          "source_sha256": "750734b56a46bea0f4e8aac96ccc0111f401a526e29fb447e530255cfcbbb8cb",
+          "source_file": "training_runs.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_portfolio": {
+          "columns": {
+            "cutoff": "VARCHAR",
+            "balance_usd": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "realized_loss_usd": "DOUBLE",
+            "loans": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "weighted_pd": "DOUBLE",
+            "loss_rate": "DOUBLE",
+            "segment": "VARCHAR",
+            "group": "VARCHAR"
+          },
+          "rows": 70,
+          "sha256": "88677ed9f9eaebd2814e898f11de5ccd596955e5c1003e7d003bea985ae1352b",
+          "source_sha256": "41ad0a9386c8e6fd049fdbea4cc934b3a42e40abfd751692fe3ebe5ad7851b58",
+          "source_file": "behavioral/portfolio.csv",
+          "first": "2016-12-01",
+          "last": "2017-06-01",
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_segments": {
+          "columns": {
+            "segment": "VARCHAR",
+            "group": "VARCHAR",
+            "model": "VARCHAR",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE"
+          },
+          "rows": 58,
+          "sha256": "7fa3431b23156dd5fa0b6b6419c85c2fec4a7470997785cdbcc3bf3036feb063",
+          "source_sha256": "33c3ed278c17bab45f07e6e7cdab05bb353e8cbc1edf527fb57573ce14e2c139",
+          "source_file": "behavioral/pd_segments.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_roc": {
+          "columns": {
+            "fpr": "DOUBLE",
+            "tpr": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1319,
+          "sha256": "7047bf91b81772d9d197494d2dcc290c0bcb3258db9881b373bc3cf9e746d74f",
+          "source_sha256": "1e01c423191188c5f1d2043d5b39ddb52f4878c0958ecf7dcfe7141405f2739c",
+          "source_file": "behavioral/roc.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_behavioral_pr": {
+          "columns": {
+            "recall": "DOUBLE",
+            "precision": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1410,
+          "sha256": "9b8cf0e1285646f559e881e3ca8927ea7a152580f01363e87299c8d3b81ad768",
+          "source_sha256": "2dce6d49677f2b45db07eb9a1897b96365c0e5a0972f4e6989833d8be501999e",
+          "source_file": "behavioral/pr.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_behavioral_calibration": {
+          "columns": {
+            "decile": "VARCHAR",
+            "predicted": "DOUBLE",
+            "observed": "DOUBLE",
+            "n": "BIGINT",
+            "model": "VARCHAR"
+          },
+          "rows": 71,
+          "sha256": "b2ca9a4a381d71ff3cbec3fa5e4ea670fbb9816e100613331f7fc0b440058f78",
+          "source_sha256": "7c7e3007f3d2d7ee0d365d76336810d799cb3bf5ab1e833045e8b0fd51935437",
+          "source_file": "behavioral/calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_survival": {
+          "columns": {
+            "month": "BIGINT",
+            "at_risk": "BIGINT",
+            "event_free_survival": "DOUBLE",
+            "cif_defaulted": "DOUBLE",
+            "cif_prepaid": "DOUBLE",
+            "cif_paid": "DOUBLE",
+            "product": "VARCHAR"
+          },
+          "rows": 36,
+          "sha256": "b2f76eac211250110fd7758072506eaeca49b60a1be0a3880658ac74e9cfb3bf",
+          "source_sha256": "4d3ff36a7f0c94b3adb844258cebf22c4d55bd12041961b2c7e3b92b9af7a8ed",
+          "source_file": "behavioral/observed_survival.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_scorecard": {
+          "columns": {
+            "feature": "VARCHAR",
+            "bin": "VARCHAR",
+            "good": "BIGINT",
+            "bad": "BIGINT",
+            "woe": "DOUBLE",
+            "iv": "DOUBLE",
+            "points": "DOUBLE"
+          },
+          "rows": 96,
+          "sha256": "3262f05f2101ec1970b54b61467f2014641cb24240c5121f2e99cced7d0599ea",
+          "source_sha256": "acdf643e867f525f8ab8270cec82a2452fef548f5b547bed73ecfa172a694fb7",
+          "source_file": "behavioral/scorecard_bins.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_conditional": {
+          "columns": {
+            "target": "VARCHAR",
+            "product": "VARCHAR",
+            "model": "VARCHAR",
+            "weighting": "VARCHAR",
+            "n": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "bias": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "bf4da10b920dcb96f6e04e413980c090cd3d9d28a4ce69ecd207e5c56eeb292e",
+          "source_sha256": "3c84ff1ec6487d38215ac61d57dbaf2cec4f0e15b6de83bb0fd8498d93be4f30",
+          "source_file": "behavioral/conditional_errors.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_portfolio": {
+          "columns": {
+            "cutoff": "VARCHAR",
+            "balance_usd": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "realized_loss_usd": "DOUBLE",
+            "loans": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "weighted_pd": "DOUBLE",
+            "loss_rate": "DOUBLE",
+            "segment": "VARCHAR",
+            "group": "VARCHAR"
+          },
+          "rows": 70,
+          "sha256": "0561b753034287934d305695545d22efc74f17d759a40577e29957a236e85861",
+          "source_sha256": "81f74ade80cca77242452d42dffeb48d8093e14e8986bb880e4b9b86ba53144a",
+          "source_file": "origination/portfolio.csv",
+          "first": "2016-12-01",
+          "last": "2017-06-01",
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_segments": {
+          "columns": {
+            "segment": "VARCHAR",
+            "group": "VARCHAR",
+            "model": "VARCHAR",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE"
+          },
+          "rows": 57,
+          "sha256": "8ab444adb315c26d98b14efa3aa1c4a909a343a6738b7d29db0c7b1568935e49",
+          "source_sha256": "6bceb7ab5042fba8c888c002419a03fe3c0efdd53116bd3a266e762de382e21d",
+          "source_file": "origination/pd_segments.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_roc": {
+          "columns": {
+            "fpr": "DOUBLE",
+            "tpr": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 508,
+          "sha256": "69024275af8698bbcfc3a9513bac5a6cff996bd8832edee9916c5e7890ae40ff",
+          "source_sha256": "0545dcca4ea2d053511bc0a48d4ee481efde7c2c2195e07e702bce2d9833880e",
+          "source_file": "origination/roc.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_origination_pr": {
+          "columns": {
+            "recall": "DOUBLE",
+            "precision": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1402,
+          "sha256": "7115de91b9d7c463ae0e17b5c4ec3f6790bc3702cc537a856cadc8e65dab854f",
+          "source_sha256": "4480b11d77f231cef3d5706c21a9e57da21877cae83b77b53a4290f48a7555c5",
+          "source_file": "origination/pr.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_origination_calibration": {
+          "columns": {
+            "decile": "VARCHAR",
+            "predicted": "DOUBLE",
+            "observed": "DOUBLE",
+            "n": "BIGINT",
+            "model": "VARCHAR"
+          },
+          "rows": 53,
+          "sha256": "da142990b7e05e6f0b74542031efae4df7d9debc1bf702fcf5ee8b67951f66b5",
+          "source_sha256": "243d11a1a78a2ff35c9e2b7c423a57681012d493c459c2d74a232a92c20c3349",
+          "source_file": "origination/calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_survival": {
+          "columns": {
+            "month": "BIGINT",
+            "at_risk": "BIGINT",
+            "event_free_survival": "DOUBLE",
+            "cif_defaulted": "DOUBLE",
+            "cif_prepaid": "DOUBLE",
+            "cif_paid": "DOUBLE",
+            "product": "VARCHAR"
+          },
+          "rows": 36,
+          "sha256": "a43b390cd9f62dcbfa748f76b6dfe3a475fec80e9ed065ae2396257c5285da35",
+          "source_sha256": "1f3845ac59b5a4e290fbbb3e0499b2b7383ce39f7f4e6f70f975153ffac68aa7",
+          "source_file": "origination/observed_survival.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_scorecard": {
+          "columns": {
+            "feature": "VARCHAR",
+            "bin": "VARCHAR",
+            "good": "BIGINT",
+            "bad": "BIGINT",
+            "woe": "DOUBLE",
+            "iv": "DOUBLE",
+            "points": "DOUBLE"
+          },
+          "rows": 69,
+          "sha256": "448037fa23304907686d045ca9c019814f26f5bea826e40e991f3b349c1206c3",
+          "source_sha256": "3c4a50eedfb9f2e73af128b0584018d79ec29613ec72d54b60ec812acabde8b9",
+          "source_file": "origination/scorecard_bins.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_conditional": {
+          "columns": {
+            "target": "VARCHAR",
+            "product": "VARCHAR",
+            "model": "VARCHAR",
+            "weighting": "VARCHAR",
+            "n": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "bias": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "e93ce08f31d01d82a12ac11097eee79065dd626ac41a2a91ede0d322fd87ce6b",
+          "source_sha256": "260063ac92a0617f6477e8719293ea11f3d7d724dd48d6e1abde262d2785951c",
+          "source_file": "origination/conditional_errors.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        }
+      },
+      "operations": {
+        "aliases": {
+          "challenger": 3,
+          "champion": 1
+        },
+        "versions": [
+          {
+            "version": "4",
+            "run_id": "90d66f3ffc0b4ec48e6fdab6f751a925",
+            "status": "candidate",
+            "schema": "transaction-post-event-1",
+            "validation": "failed",
+            "model_sha256": "0a8c5d584a12fc4d2c5c48a720ad8ff17755760f0ccc4ece9765dc2ef81a75d8",
+            "training_fingerprint": "86d0a3815821be40f2ecd29ead672b4daba5bdc9167e910f148420c0b046437d"
+          },
+          {
+            "version": "3",
+            "run_id": "687a5da164ab413eb724c85337526610",
+            "status": "candidate",
+            "schema": "transaction-post-event-1",
+            "validation": "passed",
+            "model_sha256": "3bbb14b32abc34eec19e5f55ee6172e45bcae7d6112811133e869e94be26c150",
+            "training_fingerprint": "86d0a3815821be40f2ecd29ead672b4daba5bdc9167e910f148420c0b046437d",
+            "last_approval_actor": "codex-synthetic-research",
+            "last_approval_context": "Temporary local synthetic champion exercise"
+          },
+          {
+            "version": "2",
+            "run_id": "ae962d1934134befbc405db1ec537326",
+            "status": "candidate",
+            "schema": "transaction-post-event-1",
+            "validation": "passed",
+            "model_sha256": "0a8c5d584a12fc4d2c5c48a720ad8ff17755760f0ccc4ece9765dc2ef81a75d8",
+            "training_fingerprint": "86d0a3815821be40f2ecd29ead672b4daba5bdc9167e910f148420c0b046437d"
+          },
+          {
+            "version": "1",
+            "run_id": "89a8618718264bcfa3e9307b8b9ef497",
+            "status": "candidate",
+            "schema": "transaction-post-event-1",
+            "validation": "passed",
+            "model_sha256": "a51933f825b52259f6b58e0a13c9d87adf3f8557ed2f6a9655751c1bfa1a0b9f",
+            "training_fingerprint": "86d0a3815821be40f2ecd29ead672b4daba5bdc9167e910f148420c0b046437d",
+            "last_approval_actor": "codex-synthetic-research",
+            "last_approval_context": "Verify rollback to prior baseline"
+          }
+        ],
+        "decisions": [
+          {
+            "event": "promote1",
+            "previous": null,
+            "new": "1",
+            "actor": "codex-synthetic-research",
+            "reason": "Approve statistical baseline for local synthetic research"
+          },
+          {
+            "event": "challenge3",
+            "previous": null,
+            "new": "3",
+            "actor": "codex-synthetic-research",
+            "reason": "Compare ridge with approved baseline"
+          },
+          {
+            "event": "promote3",
+            "previous": "1",
+            "new": "3",
+            "actor": "codex-synthetic-research",
+            "reason": "Temporary local synthetic champion exercise"
+          },
+          {
+            "event": "rollback",
+            "previous": "3",
+            "new": "1",
+            "actor": "codex-synthetic-research",
+            "reason": "Verify rollback to prior baseline"
+          },
+          {
+            "event": "failed_gate",
+            "candidate": "4",
+            "passed": false,
+            "current_champion": "1",
+            "reason": "promotion blocked: candidate did not satisfy validation gates"
+          },
+          {
+            "event": "credit_lineage",
+            "run_id": "5e8a10cd59d04f8ca66dfe3fb62595e1"
+          }
+        ],
+        "drift": [
+          {
+            "mode": "control",
+            "rejected": false,
+            "reference_start": "2015-01-01 00:00:00",
+            "reference_end": "2016-08-25 00:00:00",
+            "comparison_start": "2017-04-01 00:00:00",
+            "comparison_end": "2017-12-31 23:10:40",
+            "n": 8000,
+            "population": 8319,
+            "alert_rate": 0.010875,
+            "alert_disagreement": 0.017875,
+            "matured_performance": {
+              "asof": "2017-12-15",
+              "label_delay_days": 30,
+              "eligible": 6572,
+              "immature": 1428,
+              "n": 6572,
+              "positives": 69,
+              "prevalence": 0.010499087035909922,
+              "roc_auc": 0.7057144194318341,
+              "average_precision": 0.26998975828889304,
+              "precision": 0.2602739726027397,
+              "recall": 0.2753623188405797,
+              "f1": 0.2676056338028169,
+              "false_positive_rate": 0.008303859757035214,
+              "false_negative_rate": 0.7246376811594203,
+              "alerts_per_1000": 11.107729762629337,
+              "tn": 6449,
+              "fp": 54,
+              "fn": 50,
+              "tp": 19,
+              "brier": 0.008732674854931346,
+              "log_loss": 0.049029485514101794
+            },
+            "drift_flags": 12
+          },
+          {
+            "mode": "shift",
+            "rejected": false,
+            "reference_start": "2015-01-01 00:00:00",
+            "reference_end": "2016-08-25 00:00:00",
+            "comparison_start": "2017-04-01 00:00:00",
+            "comparison_end": "2017-12-31 23:10:40",
+            "n": 8000,
+            "population": 10624,
+            "alert_rate": 0.074,
+            "alert_disagreement": 0.08,
+            "matured_performance": {
+              "asof": "2017-12-15",
+              "label_delay_days": 30,
+              "eligible": 6599,
+              "immature": 1401,
+              "n": 6599,
+              "positives": 230,
+              "prevalence": 0.0348537657220791,
+              "roc_auc": 0.9013980762798063,
+              "average_precision": 0.448205016654855,
+              "precision": 0.40169133192389006,
+              "recall": 0.8260869565217391,
+              "f1": 0.5405405405405406,
+              "false_positive_rate": 0.044433977076464126,
+              "false_negative_rate": 0.17391304347826086,
+              "alerts_per_1000": 71.67752689801485,
+              "tn": 6086,
+              "fp": 283,
+              "fn": 40,
+              "tp": 190,
+              "brier": 0.02423094122022311,
+              "log_loss": 0.09590769518312013
+            },
+            "drift_flags": 18
+          },
+          {
+            "mode": "malformed",
+            "rejected": true
+          }
+        ],
+        "features": [
+          {
+            "feature": "log_amount",
+            "kind": "numeric",
+            "psi": "0.0789961524772864",
+            "ks": "0.12632500000000002",
+            "wasserstein": "0.39251973229933507",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "hour",
+            "kind": "numeric",
+            "psi": "0.0034156512814109883",
+            "ks": "0.02427499999999999",
+            "wasserstein": "0.24990000000000004",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "weekend",
+            "kind": "numeric",
+            "psi": "3.9974408814876646e-05",
+            "ks": "0.002174999999999927",
+            "wasserstein": "0.002174999999999927",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "prior_count",
+            "kind": "numeric",
+            "psi": "1.8189461626646684",
+            "ks": "0.53205",
+            "wasserstein": "11.160874999999999",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "prior_log_avg",
+            "kind": "numeric",
+            "psi": "0.11156187143912247",
+            "ks": "0.0982733784083909",
+            "wasserstein": "0.2179111414766518",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "prior_log_sd",
+            "kind": "numeric",
+            "psi": "0.295685810744053",
+            "ks": "0.17057092763699314",
+            "wasserstein": "0.1984102495751237",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "prior_log_max",
+            "kind": "numeric",
+            "psi": "0.5756428115295894",
+            "ks": "0.3074164567137367",
+            "wasserstein": "1.1762396427510677",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "log_gap_seconds",
+            "kind": "numeric",
+            "psi": "0.3422321538784188",
+            "ks": "0.2255742156051203",
+            "wasserstein": "2.571061895756474",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "amount_deviation",
+            "kind": "numeric",
+            "psi": "0.06951101007274221",
+            "ks": "0.10154702680992106",
+            "wasserstein": "0.3361713524400224",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "category_share",
+            "kind": "numeric",
+            "psi": "0.24147356382194934",
+            "ks": "0.1635193342042834",
+            "wasserstein": "0.0878205071477722",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "channel_share",
+            "kind": "numeric",
+            "psi": "0.6812980593551792",
+            "ks": "0.21509718559917568",
+            "wasserstein": "0.13319013441012473",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "velocity_5m",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.21742499999999998",
+            "wasserstein": "0.21792499999999992",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "velocity_1h",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.21135000000000004",
+            "wasserstein": "0.2198500000000001",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "velocity_24h",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.21972499999999995",
+            "wasserstein": "0.2484750000000001",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "velocity_7d",
+            "kind": "numeric",
+            "psi": "0.3272680280834507",
+            "ks": "0.23912500000000003",
+            "wasserstein": "0.3974500000000001",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "velocity_30d",
+            "kind": "numeric",
+            "psi": "0.3432949433587394",
+            "ks": "0.22507499999999997",
+            "wasserstein": "0.9818999999999998",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "log_debits_7d",
+            "kind": "numeric",
+            "psi": "0.3127107060381903",
+            "ks": "0.226225",
+            "wasserstein": "2.1108938267771578",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "log_credits_7d",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.031950000000000034",
+            "wasserstein": "0.3695730655331061",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "balance_after_signed_log",
+            "kind": "numeric",
+            "psi": "0.7046119545040972",
+            "ks": "0.177625",
+            "wasserstein": "1.1260182171615534",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "balance_before_signed_log",
+            "kind": "numeric",
+            "psi": "0.7395065677775334",
+            "ks": "0.19025000000000003",
+            "wasserstein": "1.0413350095863847",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "amount_to_balance",
+            "kind": "numeric",
+            "psi": "0.06584761964572089",
+            "ks": "0.122",
+            "wasserstein": "0.03124611921726268",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "prior_overdraft_share",
+            "kind": "numeric",
+            "psi": "3.3210039631000164e-05",
+            "ks": "0.037864851244385656",
+            "wasserstein": "0.010058626129588247",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "exact_matches_24h",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.171975",
+            "wasserstein": "0.1744",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "near_matches_1h",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.1740750000000001",
+            "wasserstein": "0.17657500000000004",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "log_match_gap",
+            "kind": "numeric",
+            "psi": "3.2580731112069867",
+            "ks": "0.8530884808013356",
+            "wasserstein": "7.145495176989812",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "market_velocity",
+            "kind": "numeric",
+            "psi": "1.7618003669320835e-05",
+            "ks": "0.14995000000000003",
+            "wasserstein": "0.20387500000000003",
+            "js_divergence": "",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "score",
+            "kind": "prediction",
+            "psi": "0.42548277658945566",
+            "ks": "0.265775",
+            "wasserstein": "0.028055513353476766",
+            "js_divergence": "",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "direction",
+            "kind": "categorical",
+            "psi": "",
+            "ks": "",
+            "wasserstein": "",
+            "js_divergence": "0.0010323950509193755",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "category",
+            "kind": "categorical",
+            "psi": "",
+            "ks": "",
+            "wasserstein": "",
+            "js_divergence": "0.09817124744546403",
+            "drift_flag": "False"
+          },
+          {
+            "feature": "channel",
+            "kind": "categorical",
+            "psi": "",
+            "ks": "",
+            "wasserstein": "",
+            "js_divergence": "0.15351204502830174",
+            "drift_flag": "True"
+          },
+          {
+            "feature": "region",
+            "kind": "categorical",
+            "psi": "",
+            "ks": "",
+            "wasserstein": "",
+            "js_divergence": "0.0934757934575143",
+            "drift_flag": "True"
+          }
+        ],
+        "replay": {
+          "identical": true,
+          "rows": 500000,
+          "version": "3"
+        }
+      }
+    },
+    "development": {
+      "sources": {
+        "credit": {
+          "classification": "synthetic",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "b0fb869c475690ca4823785465f5874d4dd6394959658a2121f1f08a62ba96bb",
+          "model_version": "credit-1",
+          "code_sha": "3d41d3d34f57a7476ac4bc99570feacedd75be32",
+          "snapshot": {
+            "config": {
+              "borrowers": 20000,
+              "loans": 50000,
+              "months": 60,
+              "transactions": 500000,
+              "seed": 127,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2020-01-01"
+          },
+          "scope": {
+            "boundaries_exclusive": [
+              "2016-09-01",
+              "2018-04-01",
+              "2020-01-01"
+            ],
+            "horizon_months": 12,
+            "currency": "USD",
+            "counts": {
+              "credit_truth": 1197106,
+              "dim_borrower": 20000,
+              "dim_loan": 50000,
+              "fact_financial_transaction": 500000,
+              "fact_loan_performance": 1197106,
+              "transaction_truth": 500000
+            }
+          }
+        },
+        "market": {
+          "classification": "synthetic_market",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "6d0990459e70fc98fcb8adcc8dc4954d48847f390d79d94c156a61d0830d2fa4",
+          "model_version": "market-risk-1",
+          "code_sha": "d7ded5b11478ea3cfe0b191180e67e1d902a065d",
+          "snapshot": {
+            "config": {
+              "days": 2520,
+              "assets": 8,
+              "scenario": "clustered",
+              "seed": 127
+            },
+            "frequency": "B",
+            "calendar": "Monday\u2013Friday, no holiday exclusions"
+          },
+          "scope": {
+            "split": {
+              "first": "2000-01-03",
+              "validation_start": "2005-04-26",
+              "test_start": "2007-04-02",
+              "last": "2009-08-28",
+              "train_n": 1386,
+              "validation_n": 504,
+              "test_n": 630
+            },
+            "horizon_trading_days": 1,
+            "currency": "USD",
+            "frequency": "B",
+            "portfolio_notional_usd": 1000000
+          }
+        },
+        "portfolio": {
+          "classification": "synthetic_market",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "6d0990459e70fc98fcb8adcc8dc4954d48847f390d79d94c156a61d0830d2fa4",
+          "model_version": "portfolio-1",
+          "code_sha": "1c11d018502f10c05e12d9ca90b54ee121b45a6b",
+          "snapshot": {
+            "config": {
+              "days": 2520,
+              "assets": 8,
+              "scenario": "clustered",
+              "seed": 127
+            },
+            "frequency": "B",
+            "calendar": "Monday\u2013Friday, no holiday exclusions"
+          },
+          "scope": {
+            "split": {
+              "first": "2000-01-03",
+              "validation_start": "2005-04-26",
+              "test_start": "2007-04-02",
+              "last": "2009-08-28",
+              "train_days": 1386,
+              "validation_days": 504,
+              "test_days": 630
+            },
+            "currency": "USD",
+            "frequency": "synthetic weekdays",
+            "return_units": "decimal daily arithmetic"
+          }
+        },
+        "economic": {
+          "classification": "synthetic_strict_release_aware",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "3cdd3aeae9a183eee358d0af6bf27dc43133076ca8f28f904532e08009296fd6",
+          "model_version": "economic-risk-1",
+          "code_sha": "4b0e2f52bad23338d24ac97ba588cde20225e04f",
+          "snapshot": {
+            "config": {
+              "months": 600,
+              "seed": 127,
+              "version": "macro-1"
+            }
+          },
+          "scope": {}
+        },
+        "stress": {
+          "classification": "synthetic_hypothetical_sensitivity",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "3cdd3aeae9a183eee358d0af6bf27dc43133076ca8f28f904532e08009296fd6",
+          "model_version": "economic-risk-1",
+          "code_sha": "4b0e2f52bad23338d24ac97ba588cde20225e04f",
+          "snapshot": {
+            "config": {
+              "months": 600,
+              "seed": 127,
+              "version": "macro-1"
+            },
+            "credit": {
+              "config": {
+                "borrowers": 20000,
+                "loans": 50000,
+                "months": 60,
+                "transactions": 500000,
+                "seed": 127,
+                "batch_size": 2000
+              },
+              "panel_end_exclusive": "2020-01-01",
+              "fingerprint": "b0fb869c475690ca4823785465f5874d4dd6394959658a2121f1f08a62ba96bb"
+            },
+            "market": {
+              "config": {
+                "days": 2520,
+                "assets": 8,
+                "scenario": "clustered",
+                "seed": 127
+              },
+              "frequency": "B",
+              "calendar": "Monday\u2013Friday, no holiday exclusions",
+              "fingerprint": "6d0990459e70fc98fcb8adcc8dc4954d48847f390d79d94c156a61d0830d2fa4"
+            }
+          },
+          "scope": {
+            "macro_origin": "2014-12-31",
+            "horizon_months": 12,
+            "credit_cutoff": "2019-12-01",
+            "market_history_through": "2009-08-28",
+            "investment_notional_usd": 1000000
+          }
+        },
+        "anomaly": {
+          "classification": "synthetic_anomaly",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "f98cf6c32c92774bbe729f9f1a2ed356de266a7d4353fa71cdde13e44fa0c9f6",
+          "model_version": "transaction-post-event-1",
+          "code_sha": "5d7bab6975146683a55deb2b1be18863a82ba5f0",
+          "snapshot": {
+            "config": {
+              "borrowers": 20000,
+              "transactions": 500000,
+              "months": 60,
+              "seed": 127,
+              "prevalence": 0.01,
+              "severity": 1.0,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2020-01-01"
+          },
+          "scope": {
+            "bounds": {
+              "start": "2015-01-01 00:00:00",
+              "validation": "2017-10-01 00:00:00",
+              "test": "2018-10-19 00:00:00",
+              "end": "2020-01-01 00:00:01"
+            },
+            "datasets": {
+              "source": "synthetic_anomaly",
+              "population": {
+                "test": 158064,
+                "validation": 115446,
+                "train": 226490
+              },
+              "sample_sizes": {
+                "train": 50000,
+                "validation": 30000,
+                "test": 30000
+              },
+              "sample_positives": {
+                "train": 494,
+                "validation": 313,
+                "test": 292
+              }
+            },
+            "feature_fingerprint": "49e0f2cbd4abf41d511fb76820e2c24f2850ebfe9c1d7f6bb1e72260a396ace0"
+          }
+        },
+        "scoring": {
+          "classification": "synthetic_anomaly",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "f98cf6c32c92774bbe729f9f1a2ed356de266a7d4353fa71cdde13e44fa0c9f6",
+          "model_version": "transaction-post-event-1",
+          "code_sha": null,
+          "snapshot": {
+            "config": {
+              "borrowers": 20000,
+              "transactions": 500000,
+              "months": 60,
+              "seed": 127,
+              "prevalence": 0.01,
+              "severity": 1.0,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2020-01-01"
+          },
+          "scope": {
+            "rows": 500000,
+            "alert_rows": 4933,
+            "rows_per_second": 213143.7665641849,
+            "prediction_hash": "1a8ac725c3b629af464a7500d285b85f7605d0b2b730518921fc7636708b2fe0",
+            "model_sha256": "1a3923508806d7ed0b7d59928e22970e0a4b8a72edba8df549a0a4fb2211e2a6",
+            "feature_fingerprint": "49e0f2cbd4abf41d511fb76820e2c24f2850ebfe9c1d7f6bb1e72260a396ace0"
+          }
+        },
+        "treasury": {
+          "classification": "government_latest_snapshot",
+          "publication": "U.S. Department of the Treasury published par yield statistics",
+          "fingerprint": "4dd068e4ca2bfee106d948621c92dcbf16123e6db4d7a157b0f33adafb692fe2",
+          "model_version": "descriptive snapshot",
+          "code_sha": null,
+          "snapshot": {
+            "config": {
+              "start": 2022,
+              "end": 2025
+            }
+          },
+          "scope": {
+            "frequency": "daily",
+            "native_unit": "percent_yield",
+            "historical_availability": "unknown",
+            "publisher": "U.S. Department of the Treasury",
+            "urls": [
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page=&_format=csv"
+            ],
+            "retrieval_dates": [
+              "2026-12-07T03:57:30.469598+00:00",
+              "2026-12-07T03:57:30.841314+00:00",
+              "2026-12-07T03:57:31.333470+00:00",
+              "2026-12-07T03:57:31.666586+00:00"
+            ]
+          }
+        }
+      },
+      "tables": {
+        "credit_migration": {
+          "columns": {
+            "from_state": "VARCHAR",
+            "to_state": "VARCHAR",
+            "transitions": "BIGINT",
+            "product": "VARCHAR",
+            "vintage": "VARCHAR",
+            "probability": "DOUBLE",
+            "constructed": "BOOLEAN"
+          },
+          "rows": 441,
+          "sha256": "309b6b1456774904646a2ee3db8f5d16ddb80395d1dd2aca804ef27a3109d6be",
+          "source_sha256": "22742b6e15f82697c1c990415d0c29ecde8971c1bd460cff64be9bfa591675a5",
+          "source_file": "migration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "market_tail": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "model": "VARCHAR",
+            "confidence": "DOUBLE",
+            "loss": "DOUBLE",
+            "var": "DOUBLE",
+            "es": "DOUBLE",
+            "exception": "BOOLEAN",
+            "forecast_origin": "TIMESTAMP"
+          },
+          "rows": 41580,
+          "sha256": "f9686ed753f5b34fc0b4d41c592c7918c8d58345a336fcab823c3744659e0ecc",
+          "source_sha256": "d88bc38cbbd05ef0b87a18c6d7d93b993e19fcbfd38f5ad8570aa5c4236e73e7",
+          "source_file": "tail_forecasts.parquet",
+          "first": "2007-04-02 00:00:00",
+          "last": "2009-08-28 00:00:00",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_backtest": {
+          "columns": {
+            "portfolio": "VARCHAR",
+            "model": "VARCHAR",
+            "confidence": "DOUBLE",
+            "n": "BIGINT",
+            "exceptions": "BIGINT",
+            "expected_exceptions": "DOUBLE",
+            "exception_rate": "DOUBLE",
+            "mean_var": "DOUBLE",
+            "mean_es": "DOUBLE",
+            "kupiec_p": "DOUBLE",
+            "conditional_p": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "5b9f937e25bcc87a235e057625326c75c8aaea0a8c8964f496be136fb99bedce",
+          "source_sha256": "17bdc8c0f5c33170e270457bd022ae19f25670adbcc9425a1ff74f8b209699e2",
+          "source_file": "tail_comparison.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_returns": {
+          "columns": {
+            "date": "VARCHAR",
+            "asset": "VARCHAR",
+            "return_decimal": "DOUBLE"
+          },
+          "rows": 20160,
+          "sha256": "56e9e3ec924ad1dbad9c63046dec2c862a543d3026af2f25d217239b39fd719a",
+          "source_sha256": "b7a6fe83a458cb27ed9abbdf5c788c4715787b26248cd0a47d159c475dca78c3",
+          "source_file": "returns.parquet",
+          "first": "2000-01-03 00:00:00",
+          "last": "2009-08-28 00:00:00",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_history": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "return": "DOUBLE",
+            "wealth": "DOUBLE",
+            "drawdown": "DOUBLE",
+            "rolling_volatility_annual": "DOUBLE"
+          },
+          "rows": 7560,
+          "sha256": "dc9e4c8897c75e344aad3a82b7cdffde96b5e7655db725d9cbc0312879c50030",
+          "source_sha256": "778115fb1789487b18727855b501fd9f4773a6bf7014ef22a7016bb85a281fdb",
+          "source_file": "portfolio_history.csv",
+          "first": "2000-01-03",
+          "last": "2009-08-28",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_volatility": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "constant": "DOUBLE",
+            "rolling": "DOUBLE",
+            "ewma": "DOUBLE",
+            "arch": "DOUBLE",
+            "garch": "DOUBLE",
+            "garch_t": "DOUBLE",
+            "gjr_t": "DOUBLE",
+            "forecast_origin": "DATE"
+          },
+          "rows": 1890,
+          "sha256": "78d939b4d738bb9c1136e178426904b7882ffa7eb7c31f7689eeb8bfc52d8dea",
+          "source_sha256": "50b3db20ed52a62f322e8a940c4f1481405fd84b590c98a44500818f12ef31f8",
+          "source_file": "volatility_forecasts.csv",
+          "first": "2007-04-02",
+          "last": "2009-08-28",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_factors": {
+          "columns": {
+            "asset": "VARCHAR",
+            "model": "VARCHAR",
+            "term": "VARCHAR",
+            "estimate": "DOUBLE",
+            "ci_low": "DOUBLE",
+            "ci_high": "DOUBLE",
+            "adjusted_r2": "DOUBLE",
+            "n": "BIGINT"
+          },
+          "rows": 152,
+          "sha256": "04aed6fdf8724b9daeef68f680cd144cc183d1b608e3b1b060301c945cbfb3c2",
+          "source_sha256": "a58ac0186d8d9d017b5184848f82834337481f689c828ed9bab8a05250be1a7d",
+          "source_file": "factor_coefficients.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_risk_share": {
+          "columns": {
+            "asset": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "method": "VARCHAR",
+            "weights": "DOUBLE",
+            "component": "DOUBLE",
+            "risk_share": "DOUBLE"
+          },
+          "rows": 72,
+          "sha256": "8ab0f0b26a0edad6ca34e5f01e2f3b45500963bac01788b5a259adf58cc5e5f5",
+          "source_sha256": "42ae78112a434e837bf35115245043e12d0f7607fc85e1823f555f551e2e4c39",
+          "source_file": "risk_attribution.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_matrix": {
+          "columns": {
+            "forecast_date": "VARCHAR",
+            "asset": "VARCHAR",
+            "other": "VARCHAR",
+            "covariance": "DOUBLE",
+            "correlation": "DOUBLE"
+          },
+          "rows": 64,
+          "sha256": "cb556384dbb37b89b737a6326afa085507e9758047d39cc94c62c1bbdfabe5ab",
+          "source_sha256": "96f95c3d58d3cee923308832c184b608d96b6eaa990e4c9e935d804bfd3193fe",
+          "source_file": "rolling_matrices.csv",
+          "first": "2009-07-31",
+          "last": "2009-07-31",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "portfolio_performance": {
+          "columns": {
+            "strategy": "VARCHAR",
+            "days": "BIGINT",
+            "initial_capital": "DOUBLE",
+            "ending_value": "DOUBLE",
+            "net_return": "DOUBLE",
+            "annualized_return": "DOUBLE",
+            "annualized_volatility": "DOUBLE",
+            "sharpe": "DOUBLE",
+            "max_drawdown": "DOUBLE",
+            "var_95": "DOUBLE",
+            "es_95": "DOUBLE",
+            "trading_cost": "DOUBLE",
+            "annualized_one_way_turnover": "DOUBLE",
+            "tracking_error": "DOUBLE",
+            "information_ratio": "DOUBLE",
+            "relative_wealth": "DOUBLE"
+          },
+          "rows": 12,
+          "sha256": "268b1b82efda71d5b3dec1ab36586ec0e962f0fdd523c78cf1b0f4c28db6e662",
+          "source_sha256": "504ffb164d56e927957211d4b4f2566da93bf7c99c8a0fe2367897996ee2afc5",
+          "source_file": "performance.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_history": {
+          "columns": {
+            "date": "VARCHAR",
+            "strategy": "VARCHAR",
+            "value": "DOUBLE",
+            "net_return": "DOUBLE",
+            "drawdown": "DOUBLE",
+            "cost_usd": "DOUBLE",
+            "gross_traded_usd": "DOUBLE"
+          },
+          "rows": 7560,
+          "sha256": "0d13f385e07ba19049e0110fc7861734a7d7e82ac79671e9e6638d42c2ebe999",
+          "source_sha256": "beb0a54ecb10bf8d1db4aac926b877aa5817fec1b3b34dd0711512df6bf2cd5f",
+          "source_file": "daily_portfolios.parquet",
+          "first": "2007-04-02 00:00:00",
+          "last": "2009-08-28 00:00:00",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_frontier": {
+          "columns": {
+            "name": "VARCHAR",
+            "target_return": "DOUBLE",
+            "estimated_return": "DOUBLE",
+            "estimated_volatility": "DOUBLE",
+            "estimated_sharpe": "DOUBLE",
+            "status": "VARCHAR",
+            "solver": "VARCHAR",
+            "max_residual": "DOUBLE"
+          },
+          "rows": 18,
+          "sha256": "443234512c0a2a89c485b951b32524b13a95c08d048c4686f4e61206250fc1a2",
+          "source_sha256": "a5d0442239a1f9fa210dab4a9177ba6bcee881f7a62c560cad8188eb1d685c92",
+          "source_file": "efficient_frontier.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_frontier_weights": {
+          "columns": {
+            "name": "VARCHAR",
+            "asset": "VARCHAR",
+            "weight": "DOUBLE"
+          },
+          "rows": 144,
+          "sha256": "7c0c96ead1d5419d2681da452ef69772fd7b6ee1b86394231440931ba3df2d25",
+          "source_sha256": "1e84ebdf3fca6c53176289a3366b145de7c66b5b41f234cbbfbd051576895b66",
+          "source_file": "frontier_weights.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_allocations": {
+          "columns": {
+            "date": "VARCHAR",
+            "strategy": "VARCHAR",
+            "asset": "VARCHAR",
+            "target_weight": "DOUBLE",
+            "executed_weight": "DOUBLE",
+            "mean": "DOUBLE",
+            "risk_share": "DOUBLE",
+            "factor_Mkt-RF": "DOUBLE"
+          },
+          "rows": 2560,
+          "sha256": "387c0a82ab0a1f304260f7b2488fe237de3c9e9a2fedf476ea52caf1bfec1736",
+          "source_sha256": "3ecf4ae294d9458e1712100fb4834cb0c6198c33c575befe2ade4444a6e4ad3f",
+          "source_file": "target_allocations.csv",
+          "first": "2007-04-02",
+          "last": "2009-08-03",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_covariance": {
+          "columns": {
+            "date": "VARCHAR",
+            "asset": "VARCHAR",
+            "other": "VARCHAR",
+            "covariance": "DOUBLE"
+          },
+          "rows": 64,
+          "sha256": "89d2d43e44587286202bf111b985aae53ce9d77410431337a6c3c707a2b58f4c",
+          "source_sha256": "0b4ca39d43bafbc9cf3f7842bb5cc41d4f4a0650dc161904a5f578e595fd0ab8",
+          "source_file": "covariance_history.csv",
+          "first": "2007-04-02",
+          "last": "2007-04-02",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_costs": {
+          "columns": {
+            "variant": "VARCHAR",
+            "strategy": "VARCHAR",
+            "cost_bps": "DOUBLE",
+            "net_return": "DOUBLE",
+            "annualized_volatility": "DOUBLE",
+            "trading_cost": "DOUBLE",
+            "annualized_one_way_turnover": "DOUBLE"
+          },
+          "rows": 22,
+          "sha256": "ef2104ef82da13bee0cbf8b3e42a15257de90ecedbb6405c80fa10d7f6d628d0",
+          "source_sha256": "8e1eca175259bbe55fa20ec3af3f91f1b0dc8dbb3a6e2b36fcb61e86341512db",
+          "source_file": "robustness.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "economic_history": {
+          "columns": {
+            "series": "VARCHAR",
+            "observation": "VARCHAR",
+            "value": "DOUBLE",
+            "available_on": "TIMESTAMP",
+            "vintage": "TIMESTAMP"
+          },
+          "rows": 9200,
+          "sha256": "edc0c8cb4c260d4529649768d9731f9061af4b34a2b71d338279b3fb4802af0f",
+          "source_sha256": "90f889c548ad0a25d4913408d0ffea99305047a4661f99c168eb5257c53e8aba",
+          "source_file": "observations.parquet",
+          "first": "1965-01-31 00:00:00",
+          "last": "2014-12-31 00:00:00",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "treasury_actual": {
+          "columns": {
+            "series": "VARCHAR",
+            "observation": "VARCHAR",
+            "value": "DOUBLE"
+          },
+          "rows": 7984,
+          "sha256": "99b097777e894998b3f86685c30394d9d5a63dd2782a186741fc82a65cd0bae8",
+          "source_sha256": "f89e28910ae60eb092f46293a35edcc37b4941bbffc316132cd2947854019075",
+          "source_file": "observations.parquet",
+          "first": "2022-01-03 00:00:00",
+          "last": "2025-12-31 00:00:00",
+          "domain": "treasury",
+          "sampling": "All projected rows"
+        },
+        "economic_forecasts": {
+          "columns": {
+            "origin": "TIMESTAMP",
+            "target_date": "VARCHAR",
+            "predictor_through": "TIMESTAMP",
+            "horizon": "BIGINT",
+            "series": "VARCHAR",
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "mean": "DOUBLE",
+            "lower90": "DOUBLE",
+            "upper90": "DOUBLE",
+            "first_release": "DOUBLE",
+            "final_revision": "DOUBLE",
+            "status": "VARCHAR"
+          },
+          "rows": 3198,
+          "sha256": "450862f3a3adf44f7b504d5bb9439b0d5115ab63538af585321c099f9e450a92",
+          "source_sha256": "a04523a9f002c3ca0a49c0cd699b38bbe10ed274d5843a98965f8613311d827b",
+          "source_file": "monthly_forecasts.parquet",
+          "first": "1994-02-28 00:00:00",
+          "last": "2014-07-31 00:00:00",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_errors": {
+          "columns": {
+            "series": "VARCHAR",
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "horizon": "BIGINT",
+            "target_release": "VARCHAR",
+            "forecasts": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "mase": "DOUBLE",
+            "coverage90": "DOUBLE",
+            "availability": "DOUBLE",
+            "selected_on_validation": "BOOLEAN"
+          },
+          "rows": 624,
+          "sha256": "e7b2bff6d93e190eacaa35eb62d00b3cf752dafaf3259fd62768e9eb644815bb",
+          "source_sha256": "bd55439fb615a8f05ecaec9f3f39aec297561f792d461b6c3a0110475b86b831",
+          "source_file": "forecast_comparison.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_yields": {
+          "columns": {
+            "observation": "VARCHAR",
+            "3m": "DOUBLE",
+            "2y": "DOUBLE",
+            "10y": "DOUBLE",
+            "10y_2y_bp": "DOUBLE",
+            "10y_3m_bp": "DOUBLE",
+            "10y_2y_bp_inversion_streak": "BIGINT"
+          },
+          "rows": 600,
+          "sha256": "82e9d20538b636108b2fc5446f0aaf12e03a4223581b2ad7b09316b828ba2915",
+          "source_sha256": "0053a259375aeff64988a4fb1bd123d713dcc27e0318b675eb4a723f3dda60f2",
+          "source_file": "synthetic_yield_curves.csv",
+          "first": "1965-01-31",
+          "last": "2014-12-31",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_recession": {
+          "columns": {
+            "origin": "VARCHAR",
+            "outcome": "BIGINT",
+            "probability": "DOUBLE",
+            "alarm": "BOOLEAN",
+            "model": "VARCHAR",
+            "horizon": "BIGINT"
+          },
+          "rows": 1476,
+          "sha256": "488971d1b26a448407d02a85b2f18ad8bb1f918c689db1be8655e4d69e734bc6",
+          "source_sha256": "61c894e37742a25f438694863d65539c2ef694d6fdb9891db90044f2f85ddfed",
+          "source_file": "recession_probabilities.csv",
+          "first": "2004-01-31",
+          "last": "2014-07-31",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_recession_metrics": {
+          "columns": {
+            "model": "VARCHAR",
+            "horizon": "BIGINT",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE",
+            "false_alarm_months": "BIGINT",
+            "status": "VARCHAR"
+          },
+          "rows": 12,
+          "sha256": "d5a4e93f5c1b70c7d8ce6b1c2af3fd15be79fee39dbf0a976adcdef2d59b000e",
+          "source_sha256": "6270e93dba49675778eabef8c30a67d79ae7f3704135be03f319a5d4667da377",
+          "source_file": "recession_metrics.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_bonds": {
+          "columns": {
+            "shock_bp": "BIGINT",
+            "yield": "DOUBLE",
+            "price": "DOUBLE",
+            "modified": "DOUBLE",
+            "convexity": "DOUBLE",
+            "dv01": "DOUBLE",
+            "repriced": "DOUBLE",
+            "exact_change": "DOUBLE",
+            "approximate_change": "DOUBLE"
+          },
+          "rows": 3,
+          "sha256": "32281e9224851105282f3bfa6151c79ab462367da8755669b287e4ccbdbbdb49",
+          "source_sha256": "2b0a2facca315f169dd00f5da1772c9e9e7089d05a1be652e089aa086cbcd7c7",
+          "source_file": "bond_repricing.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "stress_paths": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "date": "VARCHAR",
+            "variable": "VARCHAR",
+            "central": "DOUBLE",
+            "p05": "DOUBLE",
+            "p50": "DOUBLE",
+            "p95": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 432,
+          "sha256": "cbecdea80c8825035b194a91f2fa8b915f4f0e928fc53d2cb057b3fa3a869961",
+          "source_sha256": "056a3b3d14ef69eaab9fa3b5fab1c8d7a1a1cd753cffc11e70962d10f5e8c62b",
+          "source_file": "scenario_paths.csv",
+          "first": "2015-01-31",
+          "last": "2015-12-31",
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_credit": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "product": "VARCHAR",
+            "loans": "DOUBLE",
+            "exposure_usd": "DOUBLE",
+            "mean_pd": "DOUBLE",
+            "ead_weighted_lgd": "DOUBLE",
+            "conditional_ead_usd": "DOUBLE",
+            "expected_defaults": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "incremental_ecl_usd": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 36,
+          "sha256": "ee08190a36e0d41ff03e3b6d7bbd99c96c25a7ed28f6268c45aa207f94f37753",
+          "source_sha256": "23063cd1a9a7b6d0231705a1f1d88502baf8e4e39ef80ea104103eed23401078",
+          "source_file": "credit_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_investment": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "strategy": "VARCHAR",
+            "notional_usd": "BIGINT",
+            "scenario_loss_usd": "DOUBLE",
+            "incremental_scenario_loss_usd": "DOUBLE",
+            "horizon_mc_var95_usd": "DOUBLE",
+            "horizon_mc_es95_usd": "DOUBLE",
+            "monthly_volatility_mean": "DOUBLE",
+            "path_drawdown": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 42,
+          "sha256": "7f702cfc1f088457ec5c53094e38e00c8b7cb6b49d5ad4682b25ed471a107db2",
+          "source_sha256": "d1d6f27aefe5c62e14c017095facf85209091cfb99ce821294d913b3d889b65e",
+          "source_file": "market_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_bonds": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "repricing_yield_shock_bp": "DOUBLE",
+            "base_price": "DOUBLE",
+            "repriced_price": "DOUBLE",
+            "dollar_loss_per_1000_face": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 6,
+          "sha256": "a3a097b13a26e705191ff402abeabd4dad6b5bf33afa23b67fc5f83beaf61d4c",
+          "source_sha256": "cf75c32e1b2043b9b6fc8c1bc6402fb6c3938afec980e618e68ca911cfcdac01",
+          "source_file": "bond_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_sensitivity": {
+          "columns": {
+            "variation": "VARCHAR",
+            "credit_ecl_usd": "DOUBLE",
+            "investment_mc_es95_usd": "DOUBLE",
+            "investment_path_loss_usd": "DOUBLE"
+          },
+          "rows": 8,
+          "sha256": "b848f3120a1c605973ce6ad6fc3a417833fb134947783f5696397e818bcfe37a",
+          "source_sha256": "58d3fc31d2b6674c8182b51f1f442a4fa03b19eea99f0968a98c4f3bb6e79130",
+          "source_file": "stress_sensitivity.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "anomaly_metrics": {
+          "columns": {
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "n": "BIGINT",
+            "positives": "BIGINT",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE",
+            "alerts_per_1000": "DOUBLE",
+            "tn": "BIGINT",
+            "fp": "BIGINT",
+            "fn": "BIGINT",
+            "tp": "BIGINT",
+            "brier": "DOUBLE"
+          },
+          "rows": 47,
+          "sha256": "b6832d2cf19b60e434a7ea92e30bb6daca676582efd677df19e6a10053bf8605",
+          "source_sha256": "1cda950b8c853853099b913bb1995e046efc6b5a4af4436e4cf3ca912afed2d9",
+          "source_file": "metrics.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_curves": {
+          "columns": {
+            "model": "VARCHAR",
+            "kind": "VARCHAR",
+            "x": "DOUBLE",
+            "y": "DOUBLE",
+            "n": "VARCHAR"
+          },
+          "rows": 5469,
+          "sha256": "7c4862900901f1157c9fcaf58adfd6c7c8bf4b8a9a60a9ec0b4ac5d7ba9a589f",
+          "source_sha256": "ac00d234a70cce30b1c297650d6444fd2488865f4ef9d9610cce2b6b43ad4b28",
+          "source_file": "roc_pr_calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "anomaly_families": {
+          "columns": {
+            "model": "VARCHAR",
+            "kind": "VARCHAR",
+            "label": "VARCHAR",
+            "n": "BIGINT",
+            "alerted": "BIGINT",
+            "alert_rate": "DOUBLE"
+          },
+          "rows": 160,
+          "sha256": "3417cc5a7486c463c2e18106453904a4e64d8afc00e1cb3d309abdb7dfa79d2d",
+          "source_sha256": "34d62804ea1ea0994f2a887bcc839a1ef0ca5f3dd08e4825de1818af261198b4",
+          "source_file": "family_detection.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_unseen": {
+          "columns": {
+            "model": "VARCHAR",
+            "family": "VARCHAR",
+            "excluded_from_supervised_training": "BOOLEAN",
+            "positives": "BIGINT",
+            "average_precision": "DOUBLE",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "508f3b992e058dba7bf5ba46da4a393c59924c3716acef68c836af8d9564fabb",
+          "source_sha256": "b1b48ad8d69139c935df3a4506d417329623a1f3a809bf740528e5725d0be20a",
+          "source_file": "unseen_family.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_capacity": {
+          "columns": {
+            "window": "VARCHAR",
+            "setting_type": "VARCHAR",
+            "setting": "DOUBLE",
+            "alerts": "BIGINT",
+            "detected": "BIGINT",
+            "missed": "BIGINT",
+            "false_alerts": "BIGINT",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE",
+            "lift": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 224,
+          "sha256": "1c9667807906d2a88cffb75a20aebeb1bdd2ab5c0a5fa4de45700ecdeaa9b5cb",
+          "source_sha256": "04eff35c56bb970e52f49f6360928f13a7cd31f1b3bc01e045e14ad4a3d1e5c4",
+          "source_file": "review_capacity.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_distribution": {
+          "columns": {
+            "model": "VARCHAR",
+            "class": "VARCHAR",
+            "quantile": "DOUBLE",
+            "score": "DOUBLE"
+          },
+          "rows": 256,
+          "sha256": "4ee50421612815bc3bceaa16f4584931dad4bdbc668ab1ffec1c302f2918085e",
+          "source_sha256": "0118ccb325f9d3b619e18508063da3d191a42bf82b5c06638824e2c7b5d121b3",
+          "source_file": "score_distributions.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_alerts": {
+          "columns": {
+            "transaction_id": "BIGINT",
+            "event_timestamp": "VARCHAR",
+            "amount_usd": "DOUBLE",
+            "model_name": "VARCHAR",
+            "model_version": "VARCHAR",
+            "raw_anomaly_score": "DOUBLE",
+            "threshold": "DOUBLE",
+            "alert_rank": "BIGINT",
+            "reason_codes": "VARCHAR"
+          },
+          "rows": 1000,
+          "sha256": "8fda6a004adc129ea3ce025f07c9ed3259ca893e9a28be7ac78ac53b1033fcbd",
+          "source_sha256": "3cc975203f3c806d36853b6791c25bb62205fe5e37285e47fe07ad5d16fa6587",
+          "source_file": "alerts.parquet",
+          "first": "2015-01-03 20:14:40",
+          "last": "2019-12-31 03:00:48",
+          "domain": "scoring",
+          "sampling": "First 1000 ranked alerts"
+        },
+        "ops_runs": {
+          "columns": {
+            "model": "VARCHAR",
+            "status": "VARCHAR",
+            "run_id": "VARCHAR",
+            "fit_rows": "BIGINT",
+            "fit_seconds": "DOUBLE",
+            "score_seconds": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "54258a8ac62719f9a40c0e877461a652d78179f0309433ed7d3a6ceab6d4e3b2",
+          "source_sha256": "33c4d84b431ed3e82eff37a4ef4fc371c0dca18fa6a79e0bc988399a7aa90b7e",
+          "source_file": "training_runs.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_portfolio": {
+          "columns": {
+            "cutoff": "VARCHAR",
+            "balance_usd": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "realized_loss_usd": "DOUBLE",
+            "loans": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "weighted_pd": "DOUBLE",
+            "loss_rate": "DOUBLE",
+            "segment": "VARCHAR",
+            "group": "VARCHAR"
+          },
+          "rows": 30,
+          "sha256": "9ef265313a413531f355af52d3dd1d5fc63a0bcbd3bef496b8b420d04d988f4c",
+          "source_sha256": "c2f6adbbcf265ebc5e5c0696a9802143dc212e8768866b86615f40f87d8478d5",
+          "source_file": "behavioral/portfolio.csv",
+          "first": "2018-04-01",
+          "last": "2018-10-01",
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_segments": {
+          "columns": {
+            "segment": "VARCHAR",
+            "group": "VARCHAR",
+            "model": "VARCHAR",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE"
+          },
+          "rows": 54,
+          "sha256": "ee30a6941b9d0f3c6480347bf8bf559e35f55d777ff7dbf5d97a0cd3e79fa62d",
+          "source_sha256": "85dcadaf9dd9d26f12c3fca9ac632a0c23651f9016e40622a113b0d0522339e3",
+          "source_file": "behavioral/pd_segments.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_roc": {
+          "columns": {
+            "fpr": "DOUBLE",
+            "tpr": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1384,
+          "sha256": "9dd24b2ec54f27420968f560b4154ced5c4888d41949c2ba77cc8f860f230da5",
+          "source_sha256": "56ada163bd2f6ccaa2f03ad58e47e67dd6b4edf827bd2ed4d076052c1e5ef8de",
+          "source_file": "behavioral/roc.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_behavioral_pr": {
+          "columns": {
+            "recall": "DOUBLE",
+            "precision": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1418,
+          "sha256": "82e2c9bd8e58a07dea54fec1e7204a65cc3422aa6e0162e00ff7e63c4fa8fe2d",
+          "source_sha256": "a59635400f8a3988e81d4f778928ddb40cfc4dc1aab004ab22c661d38075568f",
+          "source_file": "behavioral/pr.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_behavioral_calibration": {
+          "columns": {
+            "decile": "VARCHAR",
+            "predicted": "DOUBLE",
+            "observed": "DOUBLE",
+            "n": "BIGINT",
+            "model": "VARCHAR"
+          },
+          "rows": 70,
+          "sha256": "511071a26a08709dd3019c43f6f344df030b19deb7ac26dd102e750fd34199bd",
+          "source_sha256": "4b382db610d49e07fdae9c2fcbc063177a694fead7bb2aa99acc5b351da09ab5",
+          "source_file": "behavioral/calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_survival": {
+          "columns": {
+            "month": "BIGINT",
+            "at_risk": "BIGINT",
+            "event_free_survival": "DOUBLE",
+            "cif_defaulted": "DOUBLE",
+            "cif_prepaid": "DOUBLE",
+            "cif_paid": "DOUBLE",
+            "product": "VARCHAR"
+          },
+          "rows": 72,
+          "sha256": "5a62f5bcc106d1d396c78f89097fb0003f40df6da88c154496aaf829446680f9",
+          "source_sha256": "961cbcc1871bd7d46ecb433fecef07d4035343b930d6cc84e0dabe0e222d28e5",
+          "source_file": "behavioral/observed_survival.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_scorecard": {
+          "columns": {
+            "feature": "VARCHAR",
+            "bin": "VARCHAR",
+            "good": "BIGINT",
+            "bad": "BIGINT",
+            "woe": "DOUBLE",
+            "iv": "DOUBLE",
+            "points": "DOUBLE"
+          },
+          "rows": 97,
+          "sha256": "faf9b169cc3dca173a0e19ca661c62010dbc3740397cafe3bbd6dc62f2f73ebe",
+          "source_sha256": "563c12906aa3facfd02b3ce2f03e559aa00b36af58a69b505d35daae451f0475",
+          "source_file": "behavioral/scorecard_bins.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_conditional": {
+          "columns": {
+            "target": "VARCHAR",
+            "product": "VARCHAR",
+            "model": "VARCHAR",
+            "weighting": "VARCHAR",
+            "n": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "bias": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "1dc8d1aa9ba031e3b4bf55053ec6a3d9e0752989685e3bd635456228e27b6fa5",
+          "source_sha256": "734703fc747903f8d8d72a71d351a757205a9be2e853b47c91c2a208df199ff7",
+          "source_file": "behavioral/conditional_errors.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_portfolio": {
+          "columns": {
+            "cutoff": "VARCHAR",
+            "balance_usd": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "realized_loss_usd": "DOUBLE",
+            "loans": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "weighted_pd": "DOUBLE",
+            "loss_rate": "DOUBLE",
+            "segment": "VARCHAR",
+            "group": "VARCHAR"
+          },
+          "rows": 90,
+          "sha256": "bb056754732e979dd659d2700e49bc696bda1dc9678895acfbaaf46dda635b24",
+          "source_sha256": "f66f0705a5155b8968783874b2b4d26cab13f133a7303598b83b58c1763bcca1",
+          "source_file": "origination/portfolio.csv",
+          "first": "2018-04-01",
+          "last": "2018-12-01",
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_segments": {
+          "columns": {
+            "segment": "VARCHAR",
+            "group": "VARCHAR",
+            "model": "VARCHAR",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE"
+          },
+          "rows": 59,
+          "sha256": "e07dce338b6a326cd234fb4e658c1925d587987aca976554c5f69db948c9a38b",
+          "source_sha256": "1aad2abee7f30c2e0ecf799a0cb6f540583e7e7c0ba4feb5ea828a73ae8d7e36",
+          "source_file": "origination/pd_segments.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_roc": {
+          "columns": {
+            "fpr": "DOUBLE",
+            "tpr": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1248,
+          "sha256": "63a6060cf8f992cf5db9906d00492ca9073108a4b0d6477046ae69d31ca3a97f",
+          "source_sha256": "8ef071606f9824fd9be05ed955d9661e1ad0cc40c964eebc6ded0fe64aec4db7",
+          "source_file": "origination/roc.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_origination_pr": {
+          "columns": {
+            "recall": "DOUBLE",
+            "precision": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1405,
+          "sha256": "8f2729d207d49f71ca4f5f5d6e9087be0615f64bcc3ba9df239085531e1c6abe",
+          "source_sha256": "fd3e353f9f44e112311bbc28bc38438d42399404ee61645123c658a74536f170",
+          "source_file": "origination/pr.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_origination_calibration": {
+          "columns": {
+            "decile": "VARCHAR",
+            "predicted": "DOUBLE",
+            "observed": "DOUBLE",
+            "n": "BIGINT",
+            "model": "VARCHAR"
+          },
+          "rows": 64,
+          "sha256": "26f39d56a954416eaabd311a0bb86868f51e3757fb9201eeab8701394e272ce9",
+          "source_sha256": "56c9d30854c178221d1553b89a8731e6bfba2ce4541ca34f7eaeabc1694eccca",
+          "source_file": "origination/calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_survival": {
+          "columns": {
+            "month": "BIGINT",
+            "at_risk": "BIGINT",
+            "event_free_survival": "DOUBLE",
+            "cif_defaulted": "DOUBLE",
+            "cif_prepaid": "DOUBLE",
+            "cif_paid": "DOUBLE",
+            "product": "VARCHAR"
+          },
+          "rows": 72,
+          "sha256": "1b10fbcd677879fa755679b6b2c67f2f40081c3330087ca935f26dd005c6006e",
+          "source_sha256": "527be059ebb019ff6b46f568643f8be751573dd10b11f66c3b63cf7c4f3163bd",
+          "source_file": "origination/observed_survival.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_scorecard": {
+          "columns": {
+            "feature": "VARCHAR",
+            "bin": "VARCHAR",
+            "good": "BIGINT",
+            "bad": "BIGINT",
+            "woe": "DOUBLE",
+            "iv": "DOUBLE",
+            "points": "DOUBLE"
+          },
+          "rows": 69,
+          "sha256": "361e37d646d79833c689f22d8db784044e57ec1d8f61d151c5b9a252b9b9e8a6",
+          "source_sha256": "b95aef2a81b12bbd8f7561c3d11eb853cb0a3b7ee2bb1089cd123b2f29ec1485",
+          "source_file": "origination/scorecard_bins.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_conditional": {
+          "columns": {
+            "target": "VARCHAR",
+            "product": "VARCHAR",
+            "model": "VARCHAR",
+            "weighting": "VARCHAR",
+            "n": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "bias": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "550c8f55a49b2a92df48dfe0f5be2ae06378b313859c038a782c61961fa6af0c",
+          "source_sha256": "cff911695ba48a4799ca1b01326b3f66dcf88ab8ad1f31e5416281442ee52786",
+          "source_file": "origination/conditional_errors.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        }
+      },
+      "operations": {}
+    },
+    "research": {
+      "sources": {
+        "credit": {
+          "classification": "synthetic",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "6ecf3b7f191feae602c6ff2aa7e3a5ddc16ffae1ce295db2b65d82b789bece2e",
+          "model_version": "credit-1",
+          "code_sha": "3d41d3d34f57a7476ac4bc99570feacedd75be32",
+          "snapshot": {
+            "config": {
+              "borrowers": 100000,
+              "loans": 250000,
+              "months": 120,
+              "transactions": 5000000,
+              "seed": 127,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2025-01-01"
+          },
+          "scope": {
+            "boundaries_exclusive": [
+              "2019-01-01",
+              "2022-05-01",
+              "2025-01-01"
+            ],
+            "horizon_months": 12,
+            "currency": "USD",
+            "counts": {
+              "credit_truth": 8281523,
+              "dim_borrower": 100000,
+              "dim_loan": 250000,
+              "fact_financial_transaction": 5000000,
+              "fact_loan_performance": 8281523,
+              "transaction_truth": 5000000
+            }
+          }
+        },
+        "market": {
+          "classification": "synthetic_market",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "415c37af413b6f30a727d5d4303496e7dc36c54c9dc84dd9580594cfcc9aa082",
+          "model_version": "market-risk-1",
+          "code_sha": "d7ded5b11478ea3cfe0b191180e67e1d902a065d",
+          "snapshot": {
+            "config": {
+              "days": 5040,
+              "assets": 12,
+              "scenario": "clustered",
+              "seed": 127
+            },
+            "frequency": "B",
+            "calendar": "Monday\u2013Friday, no holiday exclusions"
+          },
+          "scope": {
+            "split": {
+              "first": "2000-01-03",
+              "validation_start": "2010-08-18",
+              "test_start": "2014-06-30",
+              "last": "2019-04-26",
+              "train_n": 2772,
+              "validation_n": 1008,
+              "test_n": 1260
+            },
+            "horizon_trading_days": 1,
+            "currency": "USD",
+            "frequency": "B",
+            "portfolio_notional_usd": 1000000
+          }
+        },
+        "portfolio": {
+          "classification": "synthetic_market",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "415c37af413b6f30a727d5d4303496e7dc36c54c9dc84dd9580594cfcc9aa082",
+          "model_version": "portfolio-1",
+          "code_sha": "1c11d018502f10c05e12d9ca90b54ee121b45a6b",
+          "snapshot": {
+            "config": {
+              "days": 5040,
+              "assets": 12,
+              "scenario": "clustered",
+              "seed": 127
+            },
+            "frequency": "B",
+            "calendar": "Monday\u2013Friday, no holiday exclusions"
+          },
+          "scope": {
+            "split": {
+              "first": "2000-01-03",
+              "validation_start": "2010-08-18",
+              "test_start": "2014-06-30",
+              "last": "2019-04-26",
+              "train_days": 2772,
+              "validation_days": 1008,
+              "test_days": 1260
+            },
+            "currency": "USD",
+            "frequency": "synthetic weekdays",
+            "return_units": "decimal daily arithmetic"
+          }
+        },
+        "economic": {
+          "classification": "synthetic_strict_release_aware",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "98ee4de18a321713ea69afbbdbadff90ec057963f188d219b7ca97c29f7fb68c",
+          "model_version": "economic-risk-1",
+          "code_sha": "4b0e2f52bad23338d24ac97ba588cde20225e04f",
+          "snapshot": {
+            "config": {
+              "months": 720,
+              "seed": 127,
+              "version": "macro-1"
+            }
+          },
+          "scope": {}
+        },
+        "stress": {
+          "classification": "synthetic_hypothetical_sensitivity",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "98ee4de18a321713ea69afbbdbadff90ec057963f188d219b7ca97c29f7fb68c",
+          "model_version": "economic-risk-1",
+          "code_sha": "4b0e2f52bad23338d24ac97ba588cde20225e04f",
+          "snapshot": {
+            "config": {
+              "months": 720,
+              "seed": 127,
+              "version": "macro-1"
+            },
+            "credit": {
+              "config": {
+                "borrowers": 100000,
+                "loans": 250000,
+                "months": 120,
+                "transactions": 5000000,
+                "seed": 127,
+                "batch_size": 2000
+              },
+              "panel_end_exclusive": "2025-01-01",
+              "fingerprint": "6ecf3b7f191feae602c6ff2aa7e3a5ddc16ffae1ce295db2b65d82b789bece2e"
+            },
+            "market": {
+              "config": {
+                "days": 5040,
+                "assets": 12,
+                "scenario": "clustered",
+                "seed": 127
+              },
+              "frequency": "B",
+              "calendar": "Monday\u2013Friday, no holiday exclusions",
+              "fingerprint": "415c37af413b6f30a727d5d4303496e7dc36c54c9dc84dd9580594cfcc9aa082"
+            }
+          },
+          "scope": {
+            "macro_origin": "2024-12-31",
+            "horizon_months": 12,
+            "credit_cutoff": "2024-12-01",
+            "market_history_through": "2019-04-26",
+            "investment_notional_usd": 1000000
+          }
+        },
+        "anomaly": {
+          "classification": "synthetic_anomaly",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "7cc48d3e9539d8be7ae0ca3057dd3820dfe6615f915227b4300597a38c802b5d",
+          "model_version": "transaction-post-event-1",
+          "code_sha": "5d7bab6975146683a55deb2b1be18863a82ba5f0",
+          "snapshot": {
+            "config": {
+              "borrowers": 100000,
+              "transactions": 5000000,
+              "months": 120,
+              "seed": 127,
+              "prevalence": 0.01,
+              "severity": 1.0,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2025-01-01"
+          },
+          "scope": {
+            "bounds": {
+              "start": "2015-01-01 00:00:00",
+              "validation": "2020-07-02 00:00:00",
+              "test": "2022-08-08 00:00:00",
+              "end": "2025-01-01 00:00:01"
+            },
+            "datasets": {
+              "source": "synthetic_anomaly",
+              "population": {
+                "test": 1572500,
+                "validation": 1154107,
+                "train": 2273393
+              },
+              "sample_sizes": {
+                "train": 50000,
+                "validation": 30000,
+                "test": 30000
+              },
+              "sample_positives": {
+                "train": 462,
+                "validation": 298,
+                "test": 323
+              }
+            },
+            "feature_fingerprint": "ef6aa2e5b63d2fdf1edf5778e2e338524d75b10327a33e348d4cac0f4448a4e2"
+          }
+        },
+        "scoring": {
+          "classification": "synthetic_anomaly",
+          "publication": "Project-generated synthetic research",
+          "fingerprint": "7cc48d3e9539d8be7ae0ca3057dd3820dfe6615f915227b4300597a38c802b5d",
+          "model_version": "transaction-post-event-1",
+          "code_sha": null,
+          "snapshot": {
+            "config": {
+              "borrowers": 100000,
+              "transactions": 5000000,
+              "months": 120,
+              "seed": 127,
+              "prevalence": 0.01,
+              "severity": 1.0,
+              "batch_size": 2000
+            },
+            "panel_end_exclusive": "2025-01-01"
+          },
+          "scope": {
+            "rows": 5000000,
+            "alert_rows": 50600,
+            "rows_per_second": 250926.55551524129,
+            "prediction_hash": "d262d03352d6dfb11e70dbc4b05b417f9e18bc3ea7e90f9ed1370e9ec7e0ed29",
+            "model_sha256": "209d452b9af6b326493f766fbab9711608c715e90713f0456f39df831db3a7e5",
+            "feature_fingerprint": "ef6aa2e5b63d2fdf1edf5778e2e338524d75b10327a33e348d4cac0f4448a4e2"
+          }
+        },
+        "treasury": {
+          "classification": "government_latest_snapshot",
+          "publication": "U.S. Department of the Treasury published par yield statistics",
+          "fingerprint": "4dd068e4ca2bfee106d948621c92dcbf16123e6db4d7a157b0f33adafb692fe2",
+          "model_version": "descriptive snapshot",
+          "code_sha": null,
+          "snapshot": {
+            "config": {
+              "start": 2022,
+              "end": 2025
+            }
+          },
+          "scope": {
+            "frequency": "daily",
+            "native_unit": "percent_yield",
+            "historical_availability": "unknown",
+            "publisher": "U.S. Department of the Treasury",
+            "urls": [
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page=&_format=csv",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page=&_format=csv"
+            ],
+            "retrieval_dates": [
+              "2026-12-07T03:57:30.469598+00:00",
+              "2026-12-07T03:57:30.841314+00:00",
+              "2026-12-07T03:57:31.333470+00:00",
+              "2026-12-07T03:57:31.666586+00:00"
+            ]
+          }
+        }
+      },
+      "tables": {
+        "credit_migration": {
+          "columns": {
+            "from_state": "VARCHAR",
+            "to_state": "VARCHAR",
+            "transitions": "BIGINT",
+            "product": "VARCHAR",
+            "vintage": "VARCHAR",
+            "probability": "DOUBLE",
+            "constructed": "BOOLEAN"
+          },
+          "rows": 539,
+          "sha256": "fc9b634588a0f0a971ab556995cfc1d0673a814590aa2c3909b4ba964b529ce9",
+          "source_sha256": "c75ebd95b505d142c1bf0a1a287607afe2e9325498eedddb21a0ff6a77e1aa74",
+          "source_file": "migration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "market_tail": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "model": "VARCHAR",
+            "confidence": "DOUBLE",
+            "loss": "DOUBLE",
+            "var": "DOUBLE",
+            "es": "DOUBLE",
+            "exception": "BOOLEAN",
+            "forecast_origin": "TIMESTAMP"
+          },
+          "rows": 83160,
+          "sha256": "dbe4a0ee450bca4b1ddb285a94d9a51f0f30f8703f2e8f2e2e6a001299ee8fa6",
+          "source_sha256": "7472157faa23015beaf540f477b7e9ebaff832df382e27983975b9bac4d3bc9e",
+          "source_file": "tail_forecasts.parquet",
+          "first": "2014-06-30 00:00:00",
+          "last": "2019-04-26 00:00:00",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_backtest": {
+          "columns": {
+            "portfolio": "VARCHAR",
+            "model": "VARCHAR",
+            "confidence": "DOUBLE",
+            "n": "BIGINT",
+            "exceptions": "BIGINT",
+            "expected_exceptions": "DOUBLE",
+            "exception_rate": "DOUBLE",
+            "mean_var": "DOUBLE",
+            "mean_es": "DOUBLE",
+            "kupiec_p": "DOUBLE",
+            "conditional_p": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "7a0a4b5c4050bea4bd5c044cd1b3708dbaac13d9776368c851ad716fabe88d3a",
+          "source_sha256": "9fe9c065ba85c2453af31f67a99200376f38eceea72af04575e71c2c9dcf32de",
+          "source_file": "tail_comparison.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_returns": {
+          "columns": {
+            "date": "VARCHAR",
+            "asset": "VARCHAR",
+            "return_decimal": "DOUBLE"
+          },
+          "rows": 60480,
+          "sha256": "a4d1827c3081c97cea9b8cfe0374c5a5a811047c13d5377b37c776cd64eb3cc4",
+          "source_sha256": "5f4a2fa95f8c3ae04b9be3d3134ae343bf80e04da62c6c4007ccc9925fad9799",
+          "source_file": "returns.parquet",
+          "first": "2000-01-03 00:00:00",
+          "last": "2019-04-26 00:00:00",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_history": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "return": "DOUBLE",
+            "wealth": "DOUBLE",
+            "drawdown": "DOUBLE",
+            "rolling_volatility_annual": "DOUBLE"
+          },
+          "rows": 15120,
+          "sha256": "c635d3cc2caa6370e69e8666aedef387d756444ba44616f9bcd4cfe257ee27eb",
+          "source_sha256": "2c8a0cea5b6bbff9d9b516b34c404e9b99b89416646e7551c2df11f9c22f2ec3",
+          "source_file": "portfolio_history.csv",
+          "first": "2000-01-03",
+          "last": "2019-04-26",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_volatility": {
+          "columns": {
+            "date": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "constant": "DOUBLE",
+            "rolling": "DOUBLE",
+            "ewma": "DOUBLE",
+            "arch": "DOUBLE",
+            "garch": "DOUBLE",
+            "garch_t": "DOUBLE",
+            "gjr_t": "DOUBLE",
+            "forecast_origin": "DATE"
+          },
+          "rows": 3780,
+          "sha256": "259ff271592d65e60fda72fa92676ac03672c1ee154f646506617c3b9de25595",
+          "source_sha256": "5e6356e5c62d08a6c7cd3555a53005a1159286c8cb44aed298a81c93d0d120d7",
+          "source_file": "volatility_forecasts.csv",
+          "first": "2014-06-30",
+          "last": "2019-04-26",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_factors": {
+          "columns": {
+            "asset": "VARCHAR",
+            "model": "VARCHAR",
+            "term": "VARCHAR",
+            "estimate": "DOUBLE",
+            "ci_low": "DOUBLE",
+            "ci_high": "DOUBLE",
+            "adjusted_r2": "DOUBLE",
+            "n": "BIGINT"
+          },
+          "rows": 228,
+          "sha256": "dce618f7bd15b91865f127bd0949212199e94cee635be3b1f7ec6902af4ec0ca",
+          "source_sha256": "d5978614b28d7df879713c0305830d0be295862baf8524ba273ebebe16ca0114",
+          "source_file": "factor_coefficients.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_risk_share": {
+          "columns": {
+            "asset": "VARCHAR",
+            "portfolio": "VARCHAR",
+            "method": "VARCHAR",
+            "weights": "DOUBLE",
+            "component": "DOUBLE",
+            "risk_share": "DOUBLE"
+          },
+          "rows": 108,
+          "sha256": "64d683fd486e7f1c67d414ee6a95116b16d1139f860b68ee0f0ac19e103b2dd6",
+          "source_sha256": "5fab03cb3703fa3acf0c0814e42897e7a2c8f65290d428e4867f5a4f15e9b054",
+          "source_file": "risk_attribution.csv",
+          "first": null,
+          "last": null,
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "market_matrix": {
+          "columns": {
+            "forecast_date": "VARCHAR",
+            "asset": "VARCHAR",
+            "other": "VARCHAR",
+            "covariance": "DOUBLE",
+            "correlation": "DOUBLE"
+          },
+          "rows": 144,
+          "sha256": "cf6e76362b0932b442f60f81f78ad97eee219a3acf3e3f26c2bd975aa27c33b8",
+          "source_sha256": "4de979579b5af04f7f1b002d0644fcf4f64d2ea977dc905ee6ac5542e3de997f",
+          "source_file": "rolling_matrices.csv",
+          "first": "2019-03-29",
+          "last": "2019-03-29",
+          "domain": "market",
+          "sampling": "All projected rows"
+        },
+        "portfolio_performance": {
+          "columns": {
+            "strategy": "VARCHAR",
+            "days": "BIGINT",
+            "initial_capital": "DOUBLE",
+            "ending_value": "DOUBLE",
+            "net_return": "DOUBLE",
+            "annualized_return": "DOUBLE",
+            "annualized_volatility": "DOUBLE",
+            "sharpe": "DOUBLE",
+            "max_drawdown": "DOUBLE",
+            "var_95": "DOUBLE",
+            "es_95": "DOUBLE",
+            "trading_cost": "DOUBLE",
+            "annualized_one_way_turnover": "DOUBLE",
+            "tracking_error": "DOUBLE",
+            "information_ratio": "DOUBLE",
+            "relative_wealth": "DOUBLE"
+          },
+          "rows": 12,
+          "sha256": "9067edf57787ba74ff495453470eabbad5ad871dab437f0fd3f875d4a581d7fa",
+          "source_sha256": "79dd8ea58ee42c5eb24f30bf2305526bf596a3bb10ab6ca56e23fde7214485d4",
+          "source_file": "performance.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_history": {
+          "columns": {
+            "date": "VARCHAR",
+            "strategy": "VARCHAR",
+            "value": "DOUBLE",
+            "net_return": "DOUBLE",
+            "drawdown": "DOUBLE",
+            "cost_usd": "DOUBLE",
+            "gross_traded_usd": "DOUBLE"
+          },
+          "rows": 15120,
+          "sha256": "61208abab7c5cdfae25eaa64f26a9a77a6d949cc78ee4d0822806b933908864e",
+          "source_sha256": "3c5ae7b838396b63f81c3ba1b7bab9f58aa1f9ee5923c3d9c98e51ca9cf7b20d",
+          "source_file": "daily_portfolios.parquet",
+          "first": "2014-06-30 00:00:00",
+          "last": "2019-04-26 00:00:00",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_frontier": {
+          "columns": {
+            "name": "VARCHAR",
+            "target_return": "DOUBLE",
+            "estimated_return": "DOUBLE",
+            "estimated_volatility": "DOUBLE",
+            "estimated_sharpe": "DOUBLE",
+            "status": "VARCHAR",
+            "solver": "VARCHAR",
+            "max_residual": "DOUBLE"
+          },
+          "rows": 18,
+          "sha256": "3cf7864e2086aca362b2347064f75f1025635587454eed7e4ae412cd623e806d",
+          "source_sha256": "5d7531d63eeee34ef8a1df2261971e766aa5053b4791511bbd9a2c4745de549e",
+          "source_file": "efficient_frontier.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_frontier_weights": {
+          "columns": {
+            "name": "VARCHAR",
+            "asset": "VARCHAR",
+            "weight": "DOUBLE"
+          },
+          "rows": 216,
+          "sha256": "50837378ce4df498d5208a0d59a12790e5a899ca319ea7a4cc3701c81d930744",
+          "source_sha256": "0594ac11adc9fde9e531329e3849b7e009bc5690733c1f65b3105b04c630f99a",
+          "source_file": "frontier_weights.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_allocations": {
+          "columns": {
+            "date": "VARCHAR",
+            "strategy": "VARCHAR",
+            "asset": "VARCHAR",
+            "target_weight": "DOUBLE",
+            "executed_weight": "DOUBLE",
+            "mean": "DOUBLE",
+            "risk_share": "DOUBLE",
+            "factor_Mkt-RF": "DOUBLE"
+          },
+          "rows": 7800,
+          "sha256": "b82e2dc56aa732ed3c068a48e3d3b0cab6d2b3bdbf863df0a995b9dcf227c4e8",
+          "source_sha256": "fb7c625b207cdb5325fc46dd1c7deb1d3a006c86e49aff15d81a4b0c0d671deb",
+          "source_file": "target_allocations.csv",
+          "first": "2014-06-30",
+          "last": "2019-04-01",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_covariance": {
+          "columns": {
+            "date": "VARCHAR",
+            "asset": "VARCHAR",
+            "other": "VARCHAR",
+            "covariance": "DOUBLE"
+          },
+          "rows": 144,
+          "sha256": "ffd7e0a4716c160b3799c9d61790972496091a4e402f9a5b3634113d6168d187",
+          "source_sha256": "854cf700445cbfe3767ffe25d2315f7ca24f5f1784cd1423897a11bb4f94b505",
+          "source_file": "covariance_history.csv",
+          "first": "2014-06-30",
+          "last": "2014-06-30",
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "portfolio_costs": {
+          "columns": {
+            "variant": "VARCHAR",
+            "strategy": "VARCHAR",
+            "cost_bps": "DOUBLE",
+            "net_return": "DOUBLE",
+            "annualized_volatility": "DOUBLE",
+            "trading_cost": "DOUBLE",
+            "annualized_one_way_turnover": "DOUBLE"
+          },
+          "rows": 22,
+          "sha256": "7d0a4333011b6105b4db12b1cc0cf9e109b854d07f9e3ec9ac04ea7bdec875ee",
+          "source_sha256": "02cd198184fbf6de89f0ce4d8533ca011b887fc9814c952aff81b8c808d96776",
+          "source_file": "robustness.csv",
+          "first": null,
+          "last": null,
+          "domain": "portfolio",
+          "sampling": "All projected rows"
+        },
+        "economic_history": {
+          "columns": {
+            "series": "VARCHAR",
+            "observation": "VARCHAR",
+            "value": "DOUBLE",
+            "available_on": "TIMESTAMP",
+            "vintage": "TIMESTAMP"
+          },
+          "rows": 11040,
+          "sha256": "f6d417526c1c395d7023d7ecac81f6a2e93490125c7d0b93645883d844dc99c7",
+          "source_sha256": "c78744b86b048206133765aa8df34114ec37dab19b7a606a58169ff11263ebd0",
+          "source_file": "observations.parquet",
+          "first": "1965-01-31 00:00:00",
+          "last": "2024-12-31 00:00:00",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "treasury_actual": {
+          "columns": {
+            "series": "VARCHAR",
+            "observation": "VARCHAR",
+            "value": "DOUBLE"
+          },
+          "rows": 7984,
+          "sha256": "99b097777e894998b3f86685c30394d9d5a63dd2782a186741fc82a65cd0bae8",
+          "source_sha256": "f89e28910ae60eb092f46293a35edcc37b4941bbffc316132cd2947854019075",
+          "source_file": "observations.parquet",
+          "first": "2022-01-03 00:00:00",
+          "last": "2025-12-31 00:00:00",
+          "domain": "treasury",
+          "sampling": "All projected rows"
+        },
+        "economic_forecasts": {
+          "columns": {
+            "origin": "TIMESTAMP",
+            "target_date": "VARCHAR",
+            "predictor_through": "TIMESTAMP",
+            "horizon": "BIGINT",
+            "series": "VARCHAR",
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "mean": "DOUBLE",
+            "lower90": "DOUBLE",
+            "upper90": "DOUBLE",
+            "first_release": "DOUBLE",
+            "final_revision": "DOUBLE",
+            "status": "VARCHAR"
+          },
+          "rows": 3900,
+          "sha256": "57cdfcede7d7a26a91cb2546a771ad065d519b02c4f764262e2851454c7ccaf8",
+          "source_sha256": "eac674eaf108aef0ecd21a959c435fd288fd67c4ab3bb5ee94e32b0ccd801690",
+          "source_file": "monthly_forecasts.parquet",
+          "first": "1999-11-30 00:00:00",
+          "last": "2024-11-30 00:00:00",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_errors": {
+          "columns": {
+            "series": "VARCHAR",
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "horizon": "BIGINT",
+            "target_release": "VARCHAR",
+            "forecasts": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "mase": "DOUBLE",
+            "coverage90": "DOUBLE",
+            "availability": "DOUBLE",
+            "selected_on_validation": "BOOLEAN"
+          },
+          "rows": 624,
+          "sha256": "3374412bf316a346b4590ab4e89cca17218c32a39a9e784ee4804cc8ba2f703c",
+          "source_sha256": "86f3a9125940cfb49ca734f5e47fa49aaae69584387c36c1e2d2142751c1db67",
+          "source_file": "forecast_comparison.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_yields": {
+          "columns": {
+            "observation": "VARCHAR",
+            "3m": "DOUBLE",
+            "2y": "DOUBLE",
+            "10y": "DOUBLE",
+            "10y_2y_bp": "DOUBLE",
+            "10y_3m_bp": "DOUBLE",
+            "10y_2y_bp_inversion_streak": "BIGINT"
+          },
+          "rows": 720,
+          "sha256": "3c6d5e0bb4ceb1708e197dbc1ee506d9341164e3d82ab66e567ecf9e49d07903",
+          "source_sha256": "0bfe9f497a08bcdb89935c9f2197dcda3a7df584daf2eb94e1ac0bcdc654b76c",
+          "source_file": "synthetic_yield_curves.csv",
+          "first": "1965-01-31",
+          "last": "2024-12-31",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_recession": {
+          "columns": {
+            "origin": "VARCHAR",
+            "outcome": "BIGINT",
+            "probability": "DOUBLE",
+            "alarm": "BOOLEAN",
+            "model": "VARCHAR",
+            "horizon": "BIGINT"
+          },
+          "rows": 1800,
+          "sha256": "66ad273ba4c2298e23038a33f82ab004c8805d8a988067d000756b83d0e747a2",
+          "source_sha256": "ac570addb8d8e4fe5a99ba09605dc05799d400f07bc35d0d0b774c5c0bcd3aa3",
+          "source_file": "recession_probabilities.csv",
+          "first": "2011-10-31",
+          "last": "2024-07-31",
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_recession_metrics": {
+          "columns": {
+            "model": "VARCHAR",
+            "horizon": "BIGINT",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE",
+            "false_alarm_months": "BIGINT",
+            "status": "VARCHAR"
+          },
+          "rows": 12,
+          "sha256": "519d062ba26553bb60fcc09640bcf4ae43d68e7b5b99faf74b107722de751680",
+          "source_sha256": "dbc804406d98fad8c326ea9819d19edb497399083cce47687b4b2a4cdcc89515",
+          "source_file": "recession_metrics.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "economic_bonds": {
+          "columns": {
+            "shock_bp": "BIGINT",
+            "yield": "DOUBLE",
+            "price": "DOUBLE",
+            "modified": "DOUBLE",
+            "convexity": "DOUBLE",
+            "dv01": "DOUBLE",
+            "repriced": "DOUBLE",
+            "exact_change": "DOUBLE",
+            "approximate_change": "DOUBLE"
+          },
+          "rows": 3,
+          "sha256": "d1e01b4f96c876b751f3cd9df0d2455355f6e1bce577969294c95c620c592380",
+          "source_sha256": "d795272ebe77166fe6e27b1c807b0cc7e58fee2b14ad5917cb3c0c845c0218cd",
+          "source_file": "bond_repricing.csv",
+          "first": null,
+          "last": null,
+          "domain": "economic",
+          "sampling": "All projected rows"
+        },
+        "stress_paths": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "date": "VARCHAR",
+            "variable": "VARCHAR",
+            "central": "DOUBLE",
+            "p05": "DOUBLE",
+            "p50": "DOUBLE",
+            "p95": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 432,
+          "sha256": "dabf9dfab3a50da677d3b1c92a1c705a634e02078540b25281471fc87b5e8b58",
+          "source_sha256": "913e990d4fc5c859b26570748539027b7556e40bce1db9e3f6aa28ddc2442b51",
+          "source_file": "scenario_paths.csv",
+          "first": "2025-01-31",
+          "last": "2025-12-31",
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_credit": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "product": "VARCHAR",
+            "loans": "DOUBLE",
+            "exposure_usd": "DOUBLE",
+            "mean_pd": "DOUBLE",
+            "ead_weighted_lgd": "DOUBLE",
+            "conditional_ead_usd": "DOUBLE",
+            "expected_defaults": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "incremental_ecl_usd": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 36,
+          "sha256": "ab086f12ed7862f54e62a9601a9ca92c3e4950420bcceadd42acabba814a2e9c",
+          "source_sha256": "f715deb260ed31873552f0134580fc35940dd600bda4d35fbe9292d2373000fe",
+          "source_file": "credit_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_investment": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "strategy": "VARCHAR",
+            "notional_usd": "BIGINT",
+            "scenario_loss_usd": "DOUBLE",
+            "incremental_scenario_loss_usd": "DOUBLE",
+            "horizon_mc_var95_usd": "DOUBLE",
+            "horizon_mc_es95_usd": "DOUBLE",
+            "monthly_volatility_mean": "DOUBLE",
+            "path_drawdown": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 42,
+          "sha256": "591f31e6447c8421ebedf1a175052dfaa3973496f231429cf28adbbf3da2535f",
+          "source_sha256": "fa93284dfa27ef280013b9d5c121a6dc5383226162bbc9271df87e9f50c51871",
+          "source_file": "market_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_bonds": {
+          "columns": {
+            "scenario": "VARCHAR",
+            "repricing_yield_shock_bp": "DOUBLE",
+            "base_price": "DOUBLE",
+            "repriced_price": "DOUBLE",
+            "dollar_loss_per_1000_face": "DOUBLE",
+            "macro_origin": "DATE",
+            "horizon_months": "BIGINT"
+          },
+          "rows": 6,
+          "sha256": "ba5c764c1bd7c176ac7aba03903f9b5ae9a31652b35dba64215a436bba5384b9",
+          "source_sha256": "25f3300a1288cb931875a1d545d0ceb0b5c012f02ec1067cd0ff571632742157",
+          "source_file": "bond_stress.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "stress_sensitivity": {
+          "columns": {
+            "variation": "VARCHAR",
+            "credit_ecl_usd": "DOUBLE",
+            "investment_mc_es95_usd": "DOUBLE",
+            "investment_path_loss_usd": "DOUBLE"
+          },
+          "rows": 8,
+          "sha256": "eb9b2b640996d8b8ccf670977dbabd907518b2bb4b66a139e54b11f8fff0b5fa",
+          "source_sha256": "b3c0413cb8c2fa9752659d662af32160709105713c836c14949dd1157cc19be1",
+          "source_file": "stress_sensitivity.csv",
+          "first": null,
+          "last": null,
+          "domain": "stress",
+          "sampling": "All projected rows"
+        },
+        "anomaly_metrics": {
+          "columns": {
+            "model": "VARCHAR",
+            "split": "VARCHAR",
+            "n": "BIGINT",
+            "positives": "BIGINT",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE",
+            "alerts_per_1000": "DOUBLE",
+            "tn": "BIGINT",
+            "fp": "BIGINT",
+            "fn": "BIGINT",
+            "tp": "BIGINT",
+            "brier": "DOUBLE"
+          },
+          "rows": 47,
+          "sha256": "8e594935197e0dd72e3cb9107465f8648928b87b003886a0fb911483d7c8d62f",
+          "source_sha256": "904eddc601fbe5266106a367ed291d7508416fe00950627385212de7b78b9d6f",
+          "source_file": "metrics.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_curves": {
+          "columns": {
+            "model": "VARCHAR",
+            "kind": "VARCHAR",
+            "x": "DOUBLE",
+            "y": "DOUBLE",
+            "n": "VARCHAR"
+          },
+          "rows": 5419,
+          "sha256": "519f84bf1c24e4b86eaef2005451d2aca0419566c553147d889adb82f7a344b6",
+          "source_sha256": "25f8d1ef9869793d659cdd2d229bd0b06739c12dec8648c4f59694dc18ab082e",
+          "source_file": "roc_pr_calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "anomaly_families": {
+          "columns": {
+            "model": "VARCHAR",
+            "kind": "VARCHAR",
+            "label": "VARCHAR",
+            "n": "BIGINT",
+            "alerted": "BIGINT",
+            "alert_rate": "DOUBLE"
+          },
+          "rows": 160,
+          "sha256": "e67640524d46cdf30b6d891e6f09aaf60c1f1c55e6fa8ecf38ff890bb9a013db",
+          "source_sha256": "096b4e1de13a91b716149adea2ee2acbeda7529126daefb57ffca38bb550bc16",
+          "source_file": "family_detection.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_unseen": {
+          "columns": {
+            "model": "VARCHAR",
+            "family": "VARCHAR",
+            "excluded_from_supervised_training": "BOOLEAN",
+            "positives": "BIGINT",
+            "average_precision": "DOUBLE",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "1f0f6f45dd002ef2b69c7d1b07be80af869aa657a4b36e7832a8311acded9b28",
+          "source_sha256": "78258e57499795f007149a87e1b9cab46da3d6f2ec1092f55de40826bbea4df3",
+          "source_file": "unseen_family.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_capacity": {
+          "columns": {
+            "window": "VARCHAR",
+            "setting_type": "VARCHAR",
+            "setting": "DOUBLE",
+            "alerts": "BIGINT",
+            "detected": "BIGINT",
+            "missed": "BIGINT",
+            "false_alerts": "BIGINT",
+            "precision": "DOUBLE",
+            "recall": "DOUBLE",
+            "lift": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 224,
+          "sha256": "95700f156f554c90edd91a1058d8bb5bfb7e9e4dbfec3eaefab3a2135b47497f",
+          "source_sha256": "267f2a3b676b21884b3c8414a6681ed1e8df51e4eb83c4399152528ff37a7627",
+          "source_file": "review_capacity.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_distribution": {
+          "columns": {
+            "model": "VARCHAR",
+            "class": "VARCHAR",
+            "quantile": "DOUBLE",
+            "score": "DOUBLE"
+          },
+          "rows": 256,
+          "sha256": "f83fddc61ab0401c93761e6f23b69e8efd2804a42487745774da933340b7dcd0",
+          "source_sha256": "df21d71da3abed9b8e5cf4f8b301002bc09fc2e1534adea27030b44eae4bf270",
+          "source_file": "score_distributions.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "anomaly_alerts": {
+          "columns": {
+            "transaction_id": "BIGINT",
+            "event_timestamp": "VARCHAR",
+            "amount_usd": "DOUBLE",
+            "model_name": "VARCHAR",
+            "model_version": "VARCHAR",
+            "raw_anomaly_score": "DOUBLE",
+            "threshold": "DOUBLE",
+            "alert_rank": "BIGINT",
+            "reason_codes": "VARCHAR"
+          },
+          "rows": 1000,
+          "sha256": "0215eaa27f063cb64af73fe7927352b3487bcf2550f1ffe8d6051fbecc07b8cb",
+          "source_sha256": "11595a952dc5e2f177812d6dd6396aa1d8310eccf896965df57952c90d568743",
+          "source_file": "alerts.parquet",
+          "first": "2015-01-05 18:30:07",
+          "last": "2024-12-30 18:26:19",
+          "domain": "scoring",
+          "sampling": "First 1000 ranked alerts"
+        },
+        "ops_runs": {
+          "columns": {
+            "model": "VARCHAR",
+            "status": "VARCHAR",
+            "run_id": "VARCHAR",
+            "fit_rows": "BIGINT",
+            "fit_seconds": "DOUBLE",
+            "score_seconds": "DOUBLE"
+          },
+          "rows": 16,
+          "sha256": "2f2ae5b37a855c3c5e2be5656247850e8f3518a4236065f5db8dcef472dc446c",
+          "source_sha256": "63ced3184bf7cf02eff5b1b2c22859a33b47af0cbf775e5393d0e9094142117d",
+          "source_file": "training_runs.csv",
+          "first": null,
+          "last": null,
+          "domain": "anomaly",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_portfolio": {
+          "columns": {
+            "cutoff": "VARCHAR",
+            "balance_usd": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "realized_loss_usd": "DOUBLE",
+            "loans": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "weighted_pd": "DOUBLE",
+            "loss_rate": "DOUBLE",
+            "segment": "VARCHAR",
+            "group": "VARCHAR"
+          },
+          "rows": 30,
+          "sha256": "bda973f01242f17c682717e0e9d1fd866d14a4d565cf8f180f19a35bf8309d64",
+          "source_sha256": "1149e52fb2384eef0df04c00b40963d01962110567d8ec6ee43e074a9c38693b",
+          "source_file": "behavioral/portfolio.csv",
+          "first": "2022-07-01",
+          "last": "2023-07-01",
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_segments": {
+          "columns": {
+            "segment": "VARCHAR",
+            "group": "VARCHAR",
+            "model": "VARCHAR",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE"
+          },
+          "rows": 54,
+          "sha256": "f238cbdb7f9da32d7e97e0fe8e58862f1a1db245a55157fe477851f79b35d9b0",
+          "source_sha256": "df2d4dbca49a41da5f070d5d015624f472e83cfdbec16aa73ff287063204fa07",
+          "source_file": "behavioral/pd_segments.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_roc": {
+          "columns": {
+            "fpr": "DOUBLE",
+            "tpr": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1422,
+          "sha256": "8f2bde07383dfee948c7660df0ce291aa7a14d039cb11bac7aca428ffb5ca606",
+          "source_sha256": "03a69b704984f30a15328acf3cbab5543206888f4f50f42d08c191cf45e604c6",
+          "source_file": "behavioral/roc.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_behavioral_pr": {
+          "columns": {
+            "recall": "DOUBLE",
+            "precision": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1419,
+          "sha256": "768908db7a6c88946e82d38400f6a92501fe18ceff34c9c63754d34e24407d1c",
+          "source_sha256": "19b1199a83839fd71dc164cdc4b0843d1193d2985ee60d851a4e3a20328e1038",
+          "source_file": "behavioral/pr.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_behavioral_calibration": {
+          "columns": {
+            "decile": "VARCHAR",
+            "predicted": "DOUBLE",
+            "observed": "DOUBLE",
+            "n": "BIGINT",
+            "model": "VARCHAR"
+          },
+          "rows": 70,
+          "sha256": "26c2dbfa8b97585a51d3034b5b4c393a556072417e9a55c43071a3b279ea4b3c",
+          "source_sha256": "72232776cce4ce93a155755034a8f6ea07dad72bbb65e634e850a59ead0201fc",
+          "source_file": "behavioral/calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_survival": {
+          "columns": {
+            "month": "BIGINT",
+            "at_risk": "BIGINT",
+            "event_free_survival": "DOUBLE",
+            "cif_defaulted": "DOUBLE",
+            "cif_prepaid": "DOUBLE",
+            "cif_paid": "DOUBLE",
+            "product": "VARCHAR"
+          },
+          "rows": 72,
+          "sha256": "fd75a484100ad040a450b2fd2262c90b2e2d8524f0d030e173c0f9afe98afbeb",
+          "source_sha256": "20f0404beee9e85c189417f8c30f227971bd1cba46ef1a3722e7a2e8496e8831",
+          "source_file": "behavioral/observed_survival.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_scorecard": {
+          "columns": {
+            "feature": "VARCHAR",
+            "bin": "VARCHAR",
+            "good": "BIGINT",
+            "bad": "BIGINT",
+            "woe": "DOUBLE",
+            "iv": "DOUBLE",
+            "points": "DOUBLE"
+          },
+          "rows": 100,
+          "sha256": "ca996fd192971ece9ce042f469083447d219b11f6688d7fa06144c24d8772088",
+          "source_sha256": "6d3e7a67ca75e062960cf3a4738578cc887fd2fb60f267b36dd97fcf2e9e120f",
+          "source_file": "behavioral/scorecard_bins.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_behavioral_conditional": {
+          "columns": {
+            "target": "VARCHAR",
+            "product": "VARCHAR",
+            "model": "VARCHAR",
+            "weighting": "VARCHAR",
+            "n": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "bias": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "094cc993ae834250c6d8dec4c7a34a011ce15f345ad65840b7fb94166dd852cd",
+          "source_sha256": "966b816446baabaefb5c2cc3c24807a0492b21e45ae2c6aea6022183450c80e4",
+          "source_file": "behavioral/conditional_errors.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_portfolio": {
+          "columns": {
+            "cutoff": "VARCHAR",
+            "balance_usd": "DOUBLE",
+            "ecl_usd": "DOUBLE",
+            "realized_loss_usd": "DOUBLE",
+            "loans": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "weighted_pd": "DOUBLE",
+            "loss_rate": "DOUBLE",
+            "segment": "VARCHAR",
+            "group": "VARCHAR"
+          },
+          "rows": 200,
+          "sha256": "347a78880492f6fa2f8942bef6ecaa784fa113c82be105b7d384207d25b6b21f",
+          "source_sha256": "74d67fddb87f80d85a37fb52a1bf8a33af11b0c2d8c05e4e967d2259d350a267",
+          "source_file": "origination/portfolio.csv",
+          "first": "2022-05-01",
+          "last": "2023-12-01",
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_segments": {
+          "columns": {
+            "segment": "VARCHAR",
+            "group": "VARCHAR",
+            "model": "VARCHAR",
+            "n": "BIGINT",
+            "events": "BIGINT",
+            "mean_pd": "DOUBLE",
+            "prevalence": "DOUBLE",
+            "roc_auc": "DOUBLE",
+            "average_precision": "DOUBLE",
+            "brier": "DOUBLE"
+          },
+          "rows": 70,
+          "sha256": "fe9238571beb6ef7feb5b014eb0d7e2fdd67d1a61c081e02ce60a68fb22fe2e3",
+          "source_sha256": "65ef602cbb61d32e766e94fff4f18a408b952d5d2cf471435467728e82fe5dab",
+          "source_file": "origination/pd_segments.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_roc": {
+          "columns": {
+            "fpr": "DOUBLE",
+            "tpr": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1357,
+          "sha256": "a0ac278a19f608cb36f8e5b30eb149a481d34c56e7a4987169632742659c7778",
+          "source_sha256": "f8e6574c8f5a92c431255beada8fec8dcec89ae6660350bf35ae3be5bac4140b",
+          "source_file": "origination/roc.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_origination_pr": {
+          "columns": {
+            "recall": "DOUBLE",
+            "precision": "DOUBLE",
+            "model": "VARCHAR"
+          },
+          "rows": 1417,
+          "sha256": "c6320f040e42ad56e10b149569379c6f690e14c4a4b529ab1be43b90d675238c",
+          "source_sha256": "d56bcdfeaa0e87ead222801430c1fbbafeb08c5cabf21ef40e23c9e5fd704f19",
+          "source_file": "origination/pr.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "Curve endpoints, peak and approximately 200 ordered points per model and curve"
+        },
+        "credit_origination_calibration": {
+          "columns": {
+            "decile": "VARCHAR",
+            "predicted": "DOUBLE",
+            "observed": "DOUBLE",
+            "n": "BIGINT",
+            "model": "VARCHAR"
+          },
+          "rows": 68,
+          "sha256": "308c35d1545a024aa8e3f41245345e366edb6d2bc1407280709e3d54f9fc2730",
+          "source_sha256": "723ac80d559a262633fb12411d6ccdfa6cee540b46c61ec3d594d1230286cc4d",
+          "source_file": "origination/calibration.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_survival": {
+          "columns": {
+            "month": "BIGINT",
+            "at_risk": "BIGINT",
+            "event_free_survival": "DOUBLE",
+            "cif_defaulted": "DOUBLE",
+            "cif_prepaid": "DOUBLE",
+            "cif_paid": "DOUBLE",
+            "product": "VARCHAR"
+          },
+          "rows": 72,
+          "sha256": "bf8e0d36507ddc815791f265704d250f8377403b9ffa6a93d71431244ba8b479",
+          "source_sha256": "c993403f01b674cd08261c3512f889701b6ff0f3b8f3a3fa7a495ed306d81b5e",
+          "source_file": "origination/observed_survival.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_scorecard": {
+          "columns": {
+            "feature": "VARCHAR",
+            "bin": "VARCHAR",
+            "good": "BIGINT",
+            "bad": "BIGINT",
+            "woe": "DOUBLE",
+            "iv": "DOUBLE",
+            "points": "DOUBLE"
+          },
+          "rows": 69,
+          "sha256": "2bb1002eff8ee507da07e1c4045d8e3b75ffd6ebec4bd00fcb1420935d7acc41",
+          "source_sha256": "21c58580fb9f28de47b1e15029b38155dd1704469df8680f6761b22a8f2ac2ae",
+          "source_file": "origination/scorecard_bins.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        },
+        "credit_origination_conditional": {
+          "columns": {
+            "target": "VARCHAR",
+            "product": "VARCHAR",
+            "model": "VARCHAR",
+            "weighting": "VARCHAR",
+            "n": "BIGINT",
+            "mae": "DOUBLE",
+            "rmse": "DOUBLE",
+            "bias": "DOUBLE"
+          },
+          "rows": 66,
+          "sha256": "566f7194d43e09a96079e0f49c40207e638d7ef1f82912ec2cba3047a0293af2",
+          "source_sha256": "7aee0c6aece4b616b440e4c150369bea637134126b54153ad792bb52b5dc354b",
+          "source_file": "origination/conditional_errors.csv",
+          "first": null,
+          "last": null,
+          "domain": "credit",
+          "sampling": "All projected rows"
+        }
+      },
+      "operations": {}
+    }
+  }
+}

@@ -8,5 +8,5 @@
 | 4. Portfolio Optimization | Constrained allocation and efficient frontiers, self-financing rebalancing, transaction costs and synthetic walk-forward benchmarks |
 | 5. Economic Forecasting and Stress Testing | Direct government snapshots, release-aware forecasting, recession onset, yield and bond analytics, and integrated synthetic stress scenarios |
 | 6. Financial Anomaly Detection and MLOps | Post-event anomaly detection, rare-event review, local MLflow versions, replay and drift monitoring |
-| 7. Financial Risk Terminal | Validated warehouse access and date-aware query contracts |
+| 7. Financial Risk Terminal | Nine same-origin React dashboards, verified Parquet projections, bounded FastAPI, synthetic and Treasury provenance, and local research integration |
 | 8. Portfolio Publication | Reproducible scripts, licensing decisions and measured reports |
